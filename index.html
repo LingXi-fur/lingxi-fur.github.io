@@ -141,7 +141,7 @@
       </header>
 
       <section class="hero">
-        <div class="hero-badge" id="heroBadge">🐾 6 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告</div>
+        <div class="hero-badge" id="heroBadge">🐾 7 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告</div>
         <h1 id="heroTitle">一站直达 LingXi Furry 开源矩阵</h1>
         <p id="heroDesc">
           专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。
@@ -275,6 +275,18 @@
           repo: 'https://github.com/LingXi-fur/furdex',
         },
         {
+          id: 'fursoul',
+          emoji: '🧬',
+          cat: ['fun', 'photo'],
+          tag: '零依赖 · 26 kB',
+          zhName: 'FurSoul · 兽魂图谱 & 破冰转盘',
+          enName: 'FurSoul · 16-Species Quiz & Wheel',
+          zhDesc: '零框架零依赖！12 题测出 16 型灵魂物种与六维雷达，支持双人 CP 兽魂契合度鉴定、1080p 高清鉴定海报 PNG 一键导出，内置毛摄拍毛 Pose & 兽聚破冰霓虹转盘与兽设灵感盲盒！',
+          enDesc: 'Zero-dependency 16-species furry personality lab, dual CP compatibility matcher, 1080p PNG poster exporter, plus 60fps furcon icebreaker & photo pose spin wheel.',
+          url: 'https://lingxi-fur.github.io/fursoul/',
+          repo: 'https://github.com/LingXi-fur/fursoul',
+        },
+        {
           id: 'pawbeats',
           emoji: '🎵',
           cat: ['fun'],
@@ -302,7 +314,7 @@
 
       function renderFilters() {
         const cats = [
-          { id: 'all', zh: '🐾 全部 6 大项目', en: '🐾 All 6 Projects' },
+          { id: 'all', zh: '🐾 全部 7 大项目', en: '🐾 All 7 Projects' },
           { id: 'tool', zh: '🛠️ 实用效率', en: '🛠️ Utilities' },
           { id: 'photo', zh: '📸 毛摄返图', en: '📸 Photography' },
           { id: 'fun', zh: '✨ 创意互动好玩', en: '✨ Fun & Creative' },
@@ -413,7 +425,7 @@
 
       $('btnShareHub').onclick = async () => {
         const blurb =
-          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱（毛选片/画框防盗/名片/吧唧拼版）、PawBoard 网页版PureRef、PawPixel 12kB零依赖像素动图工坊、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
+          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱（毛选片/画框防盗/名片/吧唧拼版）、FurSoul 16型兽魂测试&拍毛破冰转盘、PawBoard 网页版PureRef、PawPixel 12kB零依赖像素动图工坊、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
         try {
           await navigator.clipboard.writeText(blurb)
           toast('✅ 已复制全站安利文案！')
@@ -429,8 +441,8 @@
           ? '一站直达 LingXi Furry 开源矩阵'
           : 'LingXi Furry Open-Source Studio'
         $('heroBadge').textContent = isZh
-          ? '🐾 6 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告'
-          : '🐾 6 Open-Source Web Apps · 100% Browser-Local · Free Forever'
+          ? '🐾 7 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告'
+          : '🐾 7 Open-Source Web Apps · 100% Browser-Local · Free Forever'
         $('heroDesc').textContent = isZh
           ? '专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。'
           : 'Free, ad-free, zero-upload local web tools & creative playgrounds for fursuit photographers, fursuiters, artists, and makers.'
