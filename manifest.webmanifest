@@ -1,0 +1,15 @@
+{
+  "name": "LingXi Furry · 开源工具总站",
+  "short_name": "LingXi Furry",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0b0f",
+  "theme_color": "#0a0b0f",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

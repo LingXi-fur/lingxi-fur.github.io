@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0b0f" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>LingXi Furry 开源站 · 免费纯本地兽圈工具与创意矩阵</title>
     <meta
       name="description"
@@ -141,7 +143,7 @@
       </header>
 
       <section class="hero">
-        <div class="hero-badge" id="heroBadge">🐾 7 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告</div>
+        <div class="hero-badge" id="heroBadge">🐾 8 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA</div>
         <h1 id="heroTitle">一站直达 LingXi Furry 开源矩阵</h1>
         <p id="heroDesc">
           专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。
@@ -242,13 +244,25 @@
           id: 'pawpixel',
           emoji: '👾',
           cat: ['fun', 'tool'],
-          tag: '零依赖 · 12.7 kB',
-          zhName: 'PawPixel · 极简像素动图工坊',
-          enName: 'PawPixel · 12.7kB Pixel & GIF Studio',
-          zhDesc: '零框架零依赖、整站仅 12.7 kB！纯手写 LZW GIF89a 编码器导出真透明动态表情包，支持左右镜像、一键换毛色、洋葱皮动画、照片转像素、拼豆网格图纸 PNG 与 RLE 短链分享。',
-          enDesc: 'Zero-dependency 12.7 kB pixel fursona & handcrafted transparent GIF89a animator with mirror drawing, 1-click fur recolor, photo-to-pixel & Perler bead blueprints.',
+          tag: '零依赖 · 15 kB',
+          zhName: 'PawPixel · 极简像素动图 & 拼豆色号工坊',
+          enName: 'PawPixel · 15kB Pixel, GIF & Bead Studio',
+          zhDesc: '零框架零依赖、整站仅 15 kB！纯手写 LZW GIF89a 导出真透明表情包，内置 44 色 Mard/Artkal 真实拼豆色号匹配、一键吸附豆色、采购清单、6 套眨眼兽设模板与照片转像素。',
+          enDesc: 'Zero-dependency 15 kB pixel fursona & handcrafted transparent GIF89a studio with 44-shade Mard/Artkal bead matching, 1-click bead snap, shopping list & 6 animated templates.',
           url: 'https://lingxi-fur.github.io/pawpixel/',
           repo: 'https://github.com/LingXi-fur/pawpixel',
+        },
+        {
+          id: 'pawglow',
+          emoji: '✨',
+          cat: ['fun', 'tool'],
+          tag: '零依赖 · 9.7 kB',
+          zhName: 'PawGlow · 兽聚应援荧光灯牌 & 声控棒',
+          enName: 'PawGlow · 9.7kB Furcon LED & Glowstick',
+          zhDesc: '全量仅 9.75 kB！手机秒变全屏 LED 滚动应援灯牌、发光毛爪荧光棒、本地麦克风声控电音光环与暗场找人信标，支持防息屏 WakeLock、触屏毛爪粒子与团队同步链接。',
+          enDesc: '9.75 kB zero-dep fullscreen LED marquee, glowing paw stick, local mic rave visualizer, dark-hall finder beacon & screen WakeLock.',
+          url: 'https://lingxi-fur.github.io/pawglow/',
+          repo: 'https://github.com/LingXi-fur/pawglow',
         },
         {
           id: 'pawtuber',
@@ -314,7 +328,7 @@
 
       function renderFilters() {
         const cats = [
-          { id: 'all', zh: '🐾 全部 7 大项目', en: '🐾 All 7 Projects' },
+          { id: 'all', zh: '🐾 全部 8 大项目', en: '🐾 All 8 Projects' },
           { id: 'tool', zh: '🛠️ 实用效率', en: '🛠️ Utilities' },
           { id: 'photo', zh: '📸 毛摄返图', en: '📸 Photography' },
           { id: 'fun', zh: '✨ 创意互动好玩', en: '✨ Fun & Creative' },
@@ -425,7 +439,7 @@
 
       $('btnShareHub').onclick = async () => {
         const blurb =
-          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱（毛选片/画框防盗/名片/吧唧拼版）、FurSoul 16型兽魂测试&拍毛破冰转盘、PawBoard 网页版PureRef、PawPixel 12kB零依赖像素动图工坊、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
+          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱（毛选片返图/自定义PNG签名画框/排单/名片）、FurSoul 16型兽魂测试&拍毛破冰转盘、PawGlow 9.7kB兽聚LED灯牌&声控荧光棒、PawPixel 15kB像素动图&Mard拼豆色号工坊、PawBoard 网页版PureRef、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
         try {
           await navigator.clipboard.writeText(blurb)
           toast('✅ 已复制全站安利文案！')
@@ -441,8 +455,8 @@
           ? '一站直达 LingXi Furry 开源矩阵'
           : 'LingXi Furry Open-Source Studio'
         $('heroBadge').textContent = isZh
-          ? '🐾 7 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告'
-          : '🐾 7 Open-Source Web Apps · 100% Browser-Local · Free Forever'
+          ? '🐾 8 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA'
+          : '🐾 8 Open-Source Web Apps · 100% Browser-Local · Free Forever · PWA'
         $('heroDesc').textContent = isZh
           ? '专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。'
           : 'Free, ad-free, zero-upload local web tools & creative playgrounds for fursuit photographers, fursuiters, artists, and makers.'
@@ -454,6 +468,9 @@
       renderFilters()
       renderGrid()
       updateFeedback()
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {})
+      }
     </script>
   </body>
 </html>
