@@ -143,7 +143,7 @@
       </header>
 
       <section class="hero">
-        <div class="hero-badge" id="heroBadge">🐾 9 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA</div>
+        <div class="hero-badge" id="heroBadge">🐾 10 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA</div>
         <h1 id="heroTitle">一站直达 LingXi Furry 开源矩阵</h1>
         <p id="heroDesc">
           专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。
@@ -253,6 +253,18 @@
           repo: 'https://github.com/LingXi-fur/pawpixel',
         },
         {
+          id: 'furweave',
+          emoji: '🧶',
+          cat: ['tool', 'fun'],
+          tag: '零依赖 · 10.6 kB',
+          zhName: 'FurWeave · 兽设无缝印花 & 2K 壁纸',
+          enName: 'FurWeave · 10.6kB Seamless Wallpapers',
+          zhDesc: '数学 3×3 环绕绝对无缝图案工坊！拖入兽设图自动吸 4 色、7 大兽圈图腾或上传自设透明头像无缝平铺，免费无水印导出手机锁屏、2K 电脑壁纸、社媒头图与印刷级 1024px Tile！',
+          enDesc: '10.6 kB zero-dep toroidal seamless pattern & 2K wallpaper studio with auto 4-color fursona palette extraction, 7 Furry motifs, custom PNG tiling & print-ready 1024px Tile PNG.',
+          url: 'https://lingxi-fur.github.io/furweave/',
+          repo: 'https://github.com/LingXi-fur/furweave',
+        },
+        {
           id: 'pawgotchi',
           emoji: '🕹️',
           cat: ['fun'],
@@ -340,7 +352,7 @@
 
       function renderFilters() {
         const cats = [
-          { id: 'all', zh: '🐾 全部 9 大项目', en: '🐾 All 9 Projects' },
+          { id: 'all', zh: '🐾 全部 10 大项目', en: '🐾 All 10 Projects' },
           { id: 'tool', zh: '🛠️ 实用效率', en: '🛠️ Utilities' },
           { id: 'photo', zh: '📸 毛摄返图', en: '📸 Photography' },
           { id: 'fun', zh: '✨ 创意互动好玩', en: '✨ Fun & Creative' },
@@ -451,7 +463,7 @@
 
       $('btnShareHub').onclick = async () => {
         const blurb =
-          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站（9大项目）：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱、PawGotchi 13kB复古果冻掌机电子兽崽、FurSoul 16型兽魂测试&破冰转盘、PawGlow 9.7kB兽聚LED灯牌、PawPixel 15kB像素动图&Mard拼豆色号工坊、PawBoard 网页版PureRef、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
+          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站（十全十美 10 大项目）：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱、FurWeave 10kB兽设无缝印花&2K壁纸、PawGotchi 13kB复古果冻掌机电子兽崽、FurSoul 16型兽魂测试&破冰转盘、PawGlow 9.7kB兽聚LED灯牌、PawPixel 15kB像素动图&Mard拼豆色号工坊、PawBoard 网页版PureRef、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
         try {
           await navigator.clipboard.writeText(blurb)
           toast('✅ 已复制全站安利文案！')
@@ -467,8 +479,8 @@
           ? '一站直达 LingXi Furry 开源矩阵'
           : 'LingXi Furry Open-Source Studio'
         $('heroBadge').textContent = isZh
-          ? '🐾 9 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA'
-          : '🐾 9 Open-Source Web Apps · 100% Browser-Local · Free Forever · PWA'
+          ? '🐾 10 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA'
+          : '🐾 10 Open-Source Web Apps · 100% Browser-Local · Free Forever · PWA'
         $('heroDesc').textContent = isZh
           ? '专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。'
           : 'Free, ad-free, zero-upload local web tools & creative playgrounds for fursuit photographers, fursuiters, artists, and makers.'
