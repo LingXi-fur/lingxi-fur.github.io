@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>一份兽设，四种玩法 · 凌浠</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#10343e;--muted:#46636b;--border:#d5dfdd;--sea:#11655f;--p:#40c6c6;--s:#fff7ef;--a:#f37d9f;--l:#1273dd;--r:#1273dd}
+body{margin:0;color:var(--ink);background:#f3f8f6;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(100% - 56px,1000px);margin:auto;padding:28px 0 24px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid var(--border)}
+.word{font-size:20px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.word svg{width:38px;height:38px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,5vw,47px);line-height:1.2;letter-spacing:-.045em;margin:27px 0 10px}
+.lead{font-size:16px;color:var(--muted);margin-bottom:24px}.muted,small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(299px,368px) minmax(0,1fr);align-items:start;gap:24px}
+input,select,button,a{font:inherit;line-height:1.4;color:inherit;min-width:0}
+button,select,input[type=color],a{cursor:pointer}
+button,a{border:1px solid #b8d3cd;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;background:white;min-height:43px;font-weight:650;text-decoration:none}
+button:hover,a:hover{border-color:#16675d;background:#eaf7f4}
+a{background:var(--sea);color:white;border-color:var(--sea)}a:hover{background:#074f4c}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #cd8227;outline-offset:3px}
+.panel{background:white;border:1px solid var(--border);padding:18px;border-radius:21px;min-width:0}
+.poster{border-radius:15px;color:white;position:relative;overflow:hidden;background:#0b343d}
+#face{width:100%;display:block}a[aria-disabled=true],button:disabled{opacity:.5;cursor:not-allowed}
+.badge{position:absolute;background:#0b343d;top:12px;left:13px;color:#bcf2ec;font-size:11px;letter-spacing:.06em;font-weight:650}
+#label{font-weight:800;line-height:1.27;font-size:23px;overflow-wrap:anywhere;text-align:center;padding:0 8px 16px}
+.form{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:17px 0 14px}
+label{font-size:13px;font-weight:600;min-width:0}
+input[type=text],select{display:block;border:1px solid #bed2cc;border-radius:11px;padding:9px 11px;font-size:16px;width:100%;background:white;margin-top:4px;height:44px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;text-align:center}
+.palette label{position:relative}
+input[type=color]{display:block;height:43px;border-radius:10px;padding:0;border:1px solid #17324330;margin:0 0 4px;width:100%;overflow:hidden;appearance:none;background:transparent}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0}input[type=color]::-moz-color-swatch{border:0}
+.preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.preset button{font-size:13px;padding:7px 10px;flex:1 1 auto;border-radius:11px}
+#dest{display:grid;gap:12px}.tile{display:flex;gap:15px;align-items:center;padding:20px;min-width:0}
+.tile .glyph{flex:none;width:51px;height:51px;border-radius:15px;display:grid;place-items:center;background:#dcf6ed;color:#105855}
+.tile:nth-child(2) .glyph{background:#e4edff;color:#365ca6}.tile:nth-child(3) .glyph{background:#fce5ef;color:#903c63}.tile:nth-child(4) .glyph{background:#fff0cc;color:#85601c}
+.glyph svg{width:31px;height:31px}
+.tile .body{flex:1;min-width:0}.tile h2{font-size:18px;letter-spacing:-.015em}.tile h2 span{display:inline-block;color:var(--muted);font-size:12px;margin-left:7px;font-weight:560}
+.tile p{color:var(--muted);font-size:14px;margin-top:5px}
+.options{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.options button,.options a{font-size:14px;padding-inline:12px}
+.note{padding:5px 3px;font-size:13px;color:var(--muted)}
+#status{min-height:24px;color:var(--sea);font-size:14px;font-weight:650}
+#fallback{width:100%;padding:7px;border-radius:10px}
+footer{font-size:13px;color:var(--muted);margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+@media(max-width:984px){.grid{grid-template-columns: minmax(290px,36%) 1fr;gap:14px}.tile{display:grid;grid-template-columns:43px 1fr;gap:10px 13px;padding:15px}.tile .glyph{width:43px;height:43px}.options{grid-column:2;justify-content:start}.preset button{padding-inline:6px}.form{grid-template-columns:1.2fr 1fr}}
+@media(max-width:700px){main{width:calc(100% - 28px);max-width:470px;padding:17px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}header{padding-bottom:12px}.lead{font-size:14px;margin-bottom:18px}h1{margin-top:19px}.panel{padding:14px}.poster{display:flex;align-items:center}.badge{display:none}#face{width:52%;flex:none}#label{text-align:left;padding:4px 10px 4px 0}.form{margin-top:13px}.tile{padding:15px 14px}.tile p{font-size:13px}.tile h2{font-size:17px}.options a,.options button{min-height:45px;flex:1}.word{font-size:18px}.word svg{width:31px;height:31px}}
+@media(max-width:380px){.word{font-size:16px}.muted{font-size:12px}.tile{gap:8px}.options{grid-column:1/-1}.preset button{font-size:12px}.palette{gap:6px}#label{font-size:18px}}
+.tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.tools button{flex:1 1 42%;font-size:14px;line-height:1.25;padding:9px}
+#share{color:white;background:var(--sea);border-color:var(--sea)}
+#share:hover{background:#084943}#restore{display:none}
+header .row>*{font-size:13px;padding:7px 11px;min-height:38px}
+#dest .note{padding:8px 0 0}
+#status{margin:8px 0;overflow-wrap:anywhere}
+#manual{margin-top:10px}summary{cursor:pointer;font-size:13px;color:var(--sea);font-weight:700}
+#manual input{font:600 13px/1.4 ui-monospace,monospace;height:40px;min-width:0}
+.hexrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;font-size:13px;margin-top:9px}
+#manual [aria-invalid=true]{border:2px solid #b24c30}
+#public{padding:16px 18px;background:#e3f5ef;border-color:#c8e7dd}
+#public h2{font-size:18px}#public p{font-size:13px;line-height:1.5}
+#dest .options{flex-wrap:wrap}.tile .body{min-width:0}.tile h2 span{display:block;margin-left:0}
+.tile h2{line-height:1.3}.tile p{margin-top:6px}
+.tile{padding:16px}.tile .options{flex:none}
+#expression{font-size:14px}
+#copy-palette{font-size:13px;padding:7px 11px}
+@media(max-width:700px){#dest .tile .options{grid-column:1/-1}#dest .tile{gap:9px 12px}.preset{margin-top:9px}.tile h2 span{display:inline;margin-left:7px}#dest .note{order:-1}.badge{display:none}}
+@media(max-width:360px){header .row>*{font-size:12px;padding-inline:7px}.grid .panel{padding:12px}.palette label{font-size:11px}.hexrow{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#jump{display:none}
+@media(max-width:700px){#jump{display:block;flex:none;padding:7px 10px;background:#20535c;color:white;border-color:#65a8a2;font-size:13px;margin-right:10px;min-height:40px}#label{flex:1;min-width:0;font-size:17px}.poster #face{width:45%}}
+</style></head>
+<body><main>
+<header class="row"><div class="word"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#0e514f"/><path d="M6 18Q10 14 16 18T27 18T35 18M6 26Q10 22 16 26T27 26T35 26" fill="none" stroke="#a0ede1" stroke-linecap="round" stroke-width="2.8"/><circle cx="26" cy="10" r="4" fill="#ffacc4"/></svg>凌浠 · LingXi</div><div class="row"><a href="../" id="back">返回工具站</a><button id="lang">EN</button></div></header>
+<h1>一份兽设，四种玩法</h1>
+<p class="lead">改个昵称，选好毛色。带它去当桌宠、串门、做印花，或者举个灯牌。</p>
+<div class="grid">
+<section class="panel" aria-label="兽设信息">
+<div class="poster"><div class="badge">配色预览</div>
+<svg viewBox="0 0 330 229" role="img" id="face" aria-label="兽设配色示意图">
+<path fill="none" stroke="#235058" stroke-width="1.4" d="M10 211Q165 132 320 211M-5 71q79 45 148 5t207-45"/>
+<circle fill="#184850" cx="165" cy="121" r="103"/><circle fill="#20535c" cx="165" cy="122" r="89"/>
+<g fill="#84c9c6"><path d="M57 71l3 9 7 3-7 3-3 8-3-8-8-3 8-3zm222 61l4 10 8 3-8 3-4 11-3-11-8-3 8-3z"/><circle cx="268" cy="65" r="3"/><circle cx="58" cy="161" r="3"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M91 223q4-71 73-72t74 72" fill="var(--p)"/>
+<path d="M124 223q5-58 40-60t43 60" fill="var(--s)"/>
+<g id="horns" fill="var(--s)" stroke="#10343e" stroke-width="4"><path d="M112 85Q83 56 106 23Q115 54 145 59M218 85Q247 56 224 23Q215 54 185 59"/></g>
+<g id="flaps" fill="var(--p)" stroke="#10343e" stroke-width="4">
+<path id="ear1" d="M107 127Q65 115 60 75L83 78L70 54 Q115 56 126 88Z"/>
+<use href="#ear1" transform="translate(330 0) scale(-1 1)"/></g>
+<path fill="var(--p)" stroke="#10343e" stroke-width="4" d="M91 120Q94 61 145 59L136 44L167 53L191 43L187 60Q234 67 240 120L251 137L235 142L245 154Q198 194 165 187Q126 193 85 154L96 143L78 137Z"/>
+<path fill="var(--s)" d="M90 154Q116 148 126 130Q145 130 164 144Q182 130 203 129Q215 149 240 154Q164 217 90 154"/>
+<g fill="var(--s)"><ellipse cx="131" cy="116" rx="17" ry="21"/><ellipse cx="200" cy="116" rx="17" ry="21"/></g>
+<ellipse cx="135" cy="117" rx="13" ry="18" fill="var(--l)"/><ellipse cx="196" cy="117" rx="13" ry="18" fill="var(--r)"/>
+<g fill="#0d3442"><ellipse cx="136" cy="116" rx="7" ry="13"/><ellipse cx="195" cy="116" rx="7" ry="13"/><path d="M154 143Q165 138 176 143Q164 159 154 143Z"/></g>
+<g fill="white"><circle cx="131" cy="108" r="4"/><circle cx="191" cy="108" r="4"/></g>
+<g id="spots" fill="#24404d"><circle cx="140" cy="83" r="5"/><circle cx="160" cy="74" r="5"/><circle cx="187" cy="80" r="6"/><circle cx="106" cy="128" r="4"/><circle cx="222" cy="128" r="4"/></g>
+<g id="mask" fill="var(--s)"><path d="M98 116Q114 76 149 100Q125 99 98 116M231 116Q216 76 181 100Q207 99 231 116"/></g>
+<path id="mouth" d="M142 156Q164 183 188 155Q163 163 142 156" stroke="#123842" stroke-width="3" fill="var(--a)"/>
+<path d="M120 171Q167 199 211 171L218 190Q164 211 113 190Z" fill="var(--a)" stroke="#10343e" stroke-width="3"/>
+<path d="M166 190L177 182L212 217L179 213Z" fill="var(--a)" stroke="#10343e" stroke-width="3"/>
+<circle cx="165" cy="193" r="9" fill="#ffdf80" stroke="#10343e" stroke-width="3"/>
+</g>
+</svg>
+<div id="label">凌浠</div><button id="jump">去玩 ↓</button></div>
+<div class="form"><label>公开昵称<input type="text" id="name" value="凌浠" maxlength="14" autocomplete="off"></label><label>物种<select id="species"><option value="dragon">龙</option><option value="fox">狐</option><option value="bunny">兔</option><option value="shiba">柴犬</option><option value="snowleopard">雪豹</option><option value="redpanda">小熊猫</option></select></label></div>
+<div class="row" style="margin-bottom:12px"><label style="flex:1"><span id="expression-label">表情</span><select id="expression"><option value="auto">物种默认</option><option value="smile">眯笑</option><option value="blep">吐舌</option><option value="surprise">惊讶</option><option value="grin">小尖牙</option><option value="pout">鼓腮</option></select></label><button id="copy-palette">复制色号</button></div>
+<div class="palette">
+<label><input type="color" id="p" value="#40c6c6">主毛</label>
+<label><input type="color" id="s" value="#fff7ef">副毛</label>
+<label><input type="color" id="l" value="#1273dd">左眼</label>
+<label><input type="color" id="r" value="#1273dd">右眼</label>
+<label><input type="color" id="a" value="#f37d9f">配饰</label></div>
+<details id="manual"><summary>输入 HEX 色号</summary><div class="hexrow"></div></details>
+<div class="preset" role="group" aria-label="试试预设"><button id="dragon">海绿小龙</button><button id="fox">日落赤狐</button><button id="bunny">紫藤小兔</button><button id="shiba">焦糖柴犬</button><button id="snowleopard">云雪豹</button><button id="redpanda">小熊猫</button></div>
+<section class="tools"><button id="share">复制整套链接</button><button id="png">保存配色卡 PNG</button><button id="save">导出设定</button><button id="open">导入设定</button><input type="file" id="restore" accept="application/json,.json"></section>
+<div id="status" aria-live="polite"></div><input type="text" id="fallback" hidden readonly aria-label="手动复制"></section>
+<section id="dest" aria-label="可打开的项目"></section>
+</div>
+<footer><p id="privacy">链接和设定文件只带公开昵称、物种、表情与五个色号，任何拿到链接的人都能读取。请不要填联系方式。照片和本地存档不会随链接发送。</p><a href="../?app=studio#feedback" id="feedback">反馈和建议</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const options=['p','s','l','r','a']
+const templates={
+ dragon:['凌浠','#40c6c6','#fff7ef','#1273dd','#1273dd','#f37d9f'],
+ fox:['栗子','#ed8239','#fff3d4','#05745d','#84432b','#198166'],
+ shiba:['麦糖','#d39349','#fff1d3','#674128','#674128','#194439'],
+ snowleopard:['初雪','#cbd7e3','#fefbff','#0d789e','#8972c6','#85aadb'],
+ redpanda:['莓果','#d66740','#fff0d9','#573735','#573735','#267566'],
+ bunny:['小芋','#bba6f3','#fffafd','#395fc9','#be485f','#f1a26d']
+}
+const cards=[
+ ['pawtuber','直播桌宠','PawTuber','相机和领巾都带上。点点舞台，让它和你互动。','<path d="M4 9h7l3-4h8l3 4h7v20H4Z"/><circle cx="18" cy="19" r="6"/>'],
+ ['pawgotchi','兽崽串门','PawGotchi','以访客身份见见同色小兽崽，摸摸它的头。','<rect x="8" y="3" width="20" height="30" rx="7"/><rect x="12" y="9" width="12" height="9" rx="2"/><path d="M13 25h1m4 0h1m4 0h1"/>'],
+ ['furweave','定制印花','FurWeave','沿用主毛、副毛、配饰和左眼色，适配纹样。','<path d="M18 2l7 8-7 7-7-7ZM10 11l7 7-7 7-7-7ZM26 11l7 7-7 7-7-7ZM18 19l7 7-7 8-7-8Z"/>'],
+ ['pawglow','兽聚灯牌','PawGlow','把昵称打上灯牌，用内置的近似色系。默认不开麦。','<rect x="3" y="7" width="30" height="20" rx="4"/><path d="m11 31 2-4m12 4-2-4M9 16h1m4 0h1m4 0h1m4 0h1M12 21h12"/>']
+]
+for(const [id,title,app,desc,path] of cards){
+ const box=document.createElement('article');box.className='panel tile'
+ box.innerHTML='<div class="glyph"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg></div><div class="body"><h2>'+title+'<span>'+app+'</span></h2><p>'+desc+'</p></div><div class="options"><a id="'+id+'" target="_blank" rel="noopener noreferrer" aria-label="打开'+title+'">打开 ↗</a><button id="copy-'+id+'" aria-label="复制'+title+'链接">复制链接</button></div>'
+ $('dest').append(box)
+ $('copy-'+id).onclick=()=>copy(id,title)
+}
+$('dest').insertAdjacentHTML('beforeend','<p class="note">表情用于这里的配色卡。各工具会读取支持的设定，实际造型以打开后的效果为准。</p>')
+const token=obj=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(obj)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+const root=location.protocol==='file:'?'https://lingxi-fur.github.io/':location.origin+'/'
+const lamps=[['cyber','#22d3ee','#ec4899'],['amber','#fbbf24','#f97316'],['mint','#5eead4','#38bdf8'],['violet','#c084fc','#6366f1'],['sakura','#f9a8d4','#fb7185'],['lime','#a3e635','#22d3ee'],['white','#ffffff','#cbd5e1']]
+const dist=(x,y)=>[1,3,5].reduce((s,i)=>s+(parseInt(x.slice(i,i+2),16)-parseInt(y.slice(i,i+2),16))**2,0)
+const lamp=(p,a)=>lamps.map(([id,x,y])=>[id,dist(p,x)+dist(a,y)]).sort((x,y)=>x[1]-y[1])[0][0]
+const ears={snowleopard:'M95 111C47 64 89 8 137 64L131 95Z',redpanda:'M103 111C76 102 58 74 75 43Q111 39 137 75Z',fox:'M96 119Q67 74 87 26Q113 34 139 73Z',bunny:'M102 120Q48 66 82 15Q133 33 129 79Z',shiba:'M95 109Q76 80 97 45Q121 54 137 85Z',dragon:'M107 127Q65 115 60 75L83 78L70 54Q115 56 126 88Z'}
+const mouths={smile:'M142 154Q165 178 188 154',blep:'M147 155Q165 161 183 155M156 158V166Q165 180 174 166V158Z',surprise:'M155 162A10 11 0 1 0 175 162A10 11 0 1 0 155 162',grin:'M139 154Q165 168 191 154Q165 188 139 154ZM150 160L156 169L160 161',pout:'M151 162Q165 151 179 162',snowleopard:'M141 152Q154 165 165 153Q176 165 189 152M148 157L154 165L157 158Z',redpanda:'M143 154Q165 168 187 154Q182 171 165 171Q148 171 143 154Z',dragon:'M142 156Q164 183 188 155Q163 163 142 156Z',bunny:'M165 151Q161 165 150 160M165 151Q170 165 179 160',fox:'M140 154Q168 172 189 149Q171 161 165 159Q152 160 140 154Z',shiba:'M146 156Q165 164 184 156Q183 171 165 173Q148 171 146 156Z'}
+const zhNames=['主毛','副毛','左眼','右眼','配饰']
+const enNames=['Fur','Trim','Left eye','Right eye','Accent']
+const speciesNames={dragon:'Dragon',fox:'Fox',bunny:'Bunny',shiba:'Shiba',snowleopard:'Snow leopard',redpanda:'Red panda'}
+const en=new URLSearchParams(location.search).get('lang')==='en'
+const tr=(cn,eng)=>en?eng:cn
+const expressions=['auto','smile','blep','surprise','grin','pout']
+const validName=s=>typeof s==='string'&&s.trim()&&s.length<=14&&!/[<>&"'\u0000-\u001f\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u.test(s)
+const isHex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)
+const labels=en?enNames:zhNames
+let active=null
+const note=s=>{$('status').textContent=s}
+function shape(){
+ return {v:1,name:$('name').value.trim()||tr('小毛球','Fluff'),species:$('species').value,expression:$('expression').value,colors:options.map(id=>$(id).value)}
+}
+function checked(o){
+ if(o?.v!==1||!validName(o.name)||typeof o.species!=='string'||!Object.hasOwn(speciesNames,o.species)||!expressions.includes(o.expression)||!Array.isArray(o.colors)||o.colors.length!==5||!o.colors.every(isHex))throw Error('profile')
+ return o
+}
+function refresh(){
+ const model=shape()
+ const {name:n,species:sp,colors,expression}=model
+ const [p,s,l,r,a]=colors
+ options.forEach(id=>{
+  document.documentElement.style.setProperty('--'+id,$(id).value)
+  $('hex-'+id).value=$(id).value.toUpperCase()
+  $('hex-'+id).removeAttribute('aria-invalid')
+ })
+ $('label').textContent=n
+ $('horns').style.display=sp==='dragon'?'':'none'
+ $('spots').style.display=sp==='snowleopard'?'':'none'
+ $('mask').style.display=sp==='redpanda'?'':'none'
+ $('ear1').setAttribute('d',ears[sp])
+ const mouth=expression==='auto'?sp:expression
+ $('mouth').setAttribute('d',mouths[mouth])
+ $('mouth').setAttribute('fill',['smile','pout','bunny'].includes(mouth)?'none':a)
+ $('status').textContent='';$('fallback').hidden=true
+ const ok=!!validName(n)
+ for(const [id] of cards){
+  $('copy-'+id).disabled=!ok
+  if(!ok){$(id).removeAttribute('href');$(id).setAttribute('aria-disabled','true')}
+  else $(id).removeAttribute('aria-disabled')
+ }
+ for(const id of ['save','share','png'])$(id).disabled=!ok
+ active=ok?model:null
+ if(!ok){note(tr('请去掉特殊符号，昵称最多 14 个字符。','Use a short public name without markup.'));return}
+ const profile={name:n,species:sp,primaryColor:p,secondaryColor:s,earInnerColor:a,leftEyeColor:l,rightEyeColor:r,noseColor:'#163642',accentColor:a,accessory:'scarf',deskProp:'camera',showCheekTufts:true,showBlush:true,showNameplate:true}
+ $('pawtuber').href=root+'pawtuber/?stage=1&bg=cream-desk#p='+token(profile)
+ $('pawgotchi').href=root+'pawgotchi/#pet='+token({n,s:sp==='snowleopard'?'leopard':sp,f:p,a,l,r,h:'ice-cyan',e:0,b:0})
+ $('furweave').href=root+'furweave/#w='+token({m:{dragon:'scales',fox:'fox',bunny:'ribbon',shiba:'paw',snowleopard:'leopard',redpanda:'argyle'}[sp],l:'brick',b:s,1:p,2:l,3:a,t:184,z:70,r:0,f:0,s:3217})
+ $('pawglow').href=root+'pawglow/#g='+token({m:'marquee',p:lamp(p,a),s:4,f:0,t:n,b:'FURRY · '+speciesNames[sp].toUpperCase()})
+}
+function apply(o){
+ checked(o)
+ $('name').value=o.name
+ $('species').value=o.species
+ $('expression').value=o.expression
+ options.forEach((id,i)=>$(id).value=o.colors[i])
+ refresh()
+}
+async function copyText(text,ok){
+ try{
+  await navigator.clipboard.writeText(text)
+  note(ok)
+ }catch{
+  $('fallback').hidden=false;$('fallback').value=text;$('fallback').focus();$('fallback').select()
+  note(tr('请选中下面的内容复制。','Select and copy below.'))
+ }
+}
+function copy(id,title){
+ if(!active)return
+ return copyText($(id).href,tr(title+'链接已复制。','Link copied.'))
+}
+function saveFile(blob,ext){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob)
+ a.download='LingXi-'+active.species+ext
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+async function png(){
+ const config=active
+ if(!config)return
+ $('png').disabled=true
+ try{
+  const svg=$('face').cloneNode(true)
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg')
+  svg.setAttribute('width','660');svg.setAttribute('height','458')
+  const image=new Image()
+  const xml=new XMLSerializer().serializeToString(svg).replace(/var\(--([pslra])\)/g,(_,id)=>$(id).value)
+  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)
+  await image.decode()
+  const c=document.createElement('canvas');c.width=1000;c.height=920
+  const g=c.getContext('2d')
+  g.fillStyle='#f3f8f6';g.fillRect(0,0,c.width,c.height)
+  g.fillStyle='#0b343d';g.fillRect(0,0,c.width,584)
+  g.drawImage(image,170,20,660,458)
+  g.textAlign='center';g.fillStyle='white';g.font='bold 52px system-ui'
+  g.fillText(config.name,500,540,900)
+  for(let i=0;i<5;i++){
+   const x=40+i*188
+   g.fillStyle=config.colors[i];g.fillRect(x,628,168,118)
+   g.strokeStyle='#16364240';g.strokeRect(x,628,168,118)
+   g.fillStyle='#163642';g.font='600 23px system-ui';g.fillText(labels[i],x+84,784)
+   g.font='bold 28px monospace';g.fillText(config.colors[i].toUpperCase(),x+84,825)
+  }
+  g.font='500 20px system-ui';g.fillText('LingXi    /    '+speciesNames[config.species]+'    ·    sRGB',500,885)
+  const file=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
+  if(!file||active!==config)throw Error()
+  saveFile(file,'.png')
+  note(tr('已生成含五个色号的 PNG。','PNG ready with five swatches.'))
+ }catch{note(tr('未能生成配色卡，请重试或导出设定。','Could not create PNG. Retry or export your profile.'))}
+ finally{$('png').disabled=!active}
+}
+options.forEach((id,i)=>{
+ const label=document.createElement('label');label.textContent=labels[i]
+ const input=document.createElement('input')
+ input.type='text';input.autocomplete='off';input.maxLength=7;input.id='hex-'+id
+ input.onchange=()=>{
+  const v='#'+input.value.replace(/^#/,'')
+  if(isHex(v)){$(id).value=v;refresh()}
+  else{input.setAttribute('aria-invalid','true');note(tr('请输入六位色号，预览仍使用上次有效颜色。','Enter six hex digits. The last valid color is still in use.'))}
+ }
+ label.append(input);document.querySelector('.hexrow').append(label)
+})
+Object.entries(templates).forEach(([species,t])=>{$(species).onclick=()=>apply({v:1,name:t[0],species,expression:'auto',colors:t.slice(1)})})
+;['name','species','expression',...options].forEach(id=>$(id).addEventListener('input',refresh))
+$('copy-palette').onclick=()=>copyText(options.map((id,i)=>labels[i]+' '+$(id).value.toUpperCase()).join('  ·  '),tr('已复制五个色号。','Palette copied.'))
+$('png').onclick=png
+$('save').onclick=()=>{if(active)saveFile(new Blob([JSON.stringify(active,null,2)],{type:'application/json'}),'.fursona.json')}
+$('open').onclick=()=>$('restore').click()
+$('restore').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return
+ try{
+  if(f.size>4096)throw Error()
+  apply(JSON.parse(await f.text()))
+  note(tr('设定已载入，当前不会自动保存。','Loaded in this tab only.'))
+ }catch{note(tr('设定文件无效，原配色已保留。','Invalid profile. Your current palette was kept.'))}
+ e.target.value=''
+}
+$('share').onclick=()=>{if(active)copyText(root+'studio/'+(en?'?lang=en':'')+'#v1='+token(active),tr('整套链接已复制，任何拿到链接的人都能读取。','Copied. Anyone with the link can see your profile.'))}
+$('lang').onclick=()=>{location.href=root+'studio/'+(en?'':'?lang=en')+(active?'#v1='+token(active):'')}
+if(en){
+ document.documentElement.lang='en';document.title='One fursona, four ways · LingXi'
+ $('back').textContent='All tools';$('lang').textContent='中文';$('feedback').textContent='Feedback'
+ const write=(sel,text)=>document.querySelector(sel).textContent=text
+ write('h1','One fursona, four ways')
+ write('.lead','Pick a name and colors. Try a desk pet, visit a friend, design a pattern or light up a sign.')
+ write('.badge','Palette preview');write('#manual summary','Enter HEX colors')
+ document.querySelectorAll('.form label').forEach((label,i)=>label.firstChild.data=['Public name','Species'][i])
+ document.querySelectorAll('.palette label').forEach((label,i)=>label.lastChild.data=labels[i])
+ for(const option of $('species').options){option.textContent=speciesNames[option.value];$(option.value).textContent=option.textContent}
+ Array.from($('expression').options).forEach((o,i)=>o.textContent=['Species default','Smile','Blep','Surprised','Fangs','Pout'][i])
+ const strings={'expression-label':'Expression','copy-palette':'Copy colors',share:'Copy profile link',png:'Download PNG',save:'Export profile',open:'Import profile',privacy:'Links and files contain only public name, species, expression and five colors. Anyone with the link can read it. Keep contact details out. No photos or personal saves are transferred.'}
+ for(const [id,value] of Object.entries(strings))$(id).textContent=value
+ write('.note','Expressions appear on the palette card. Each destination uses its own artwork and supported settings.')
+ const english=[['Desk pet','A scarf, a camera and an interactive stage.'],['Pet visit','Visit as a guest without replacing your pet.'],['Print design','Turn your palette into a matching seamless pattern.'],['LED sign','An approximate palette and your name. Mic off by default.']]
+ cards.forEach(([id],i)=>{
+  const tile=$(id).closest('article')
+  tile.querySelector('h2').firstChild.data=english[i][0];tile.querySelector('p').textContent=english[i][1]
+  $(id).textContent='Open ↗';$(id).setAttribute('aria-label','Open '+id)
+  $('copy-'+id).textContent='Copy link';$('copy-'+id).setAttribute('aria-label','Copy '+id+' link')
+ })
+}
+$('jump').textContent=tr('去玩 ↓','Play ↓')
+$('jump').onclick=()=>{$('dest').scrollIntoView();$('pawtuber').focus({preventScroll:true})}
+function readShared(){
+ try{
+  if(!location.hash)return
+  const code=location.hash.match(/^#v1=([A-Za-z0-9_-]{1,1800})$/)?.[1]
+  if(!code)throw Error()
+  const bytes=Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+  apply(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))
+  note(tr('已从链接载入，只在当前页使用。','Loaded the profile from this link.'))
+ }catch{note(tr('链接不完整，保留当前配色。','Incomplete link. Your palette was kept.'))}
+}
+window.addEventListener('hashchange',readShared)
+refresh()
+readShared()
+</script></body></html>

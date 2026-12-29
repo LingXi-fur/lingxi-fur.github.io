@@ -1,8 +1,8 @@
-const CACHE_NAME = 'lingxi-hub-v5'
+const CACHE_NAME = 'lingxi-hub-v6'
 self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(
-    caches.open(CACHE_NAME).then((c) => c.addAll(['./', './index.html', './favicon.svg', './manifest.webmanifest']).catch(() => {})),
+    caches.open(CACHE_NAME).then((c) => c.addAll(['./index.html', './studio/', './favicon.svg', './manifest.webmanifest']).catch(() => {})),
   )
 })
 self.addEventListener('activate', (e) => {
@@ -20,9 +20,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return
   const u = new URL(e.request.url)
-  const allowed = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest']
+  const allowed = ['/', '/index.html', '/studio/', '/studio/index.html', '/favicon.svg', '/manifest.webmanifest']
   if (u.origin !== self.location.origin || !allowed.includes(u.pathname)) return
-  const path = u.pathname === '/' ? '/index.html' : u.pathname
+  const path = u.pathname === '/' ? '/index.html' : u.pathname === '/studio/index.html' ? '/studio/' : u.pathname
   e.respondWith(
     fetch(e.request)
       .then((res) => {

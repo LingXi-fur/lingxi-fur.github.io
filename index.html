@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#0a0b0f" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <title>LingXi Furry 开源站 · 免费纯本地兽圈工具与创意矩阵</title>
+    <title>LingXi Furry · 兽聚、毛摄与兽设创作工具</title>
     <meta
       name="description"
-      content="永久免费、无广告、免登录、100% 浏览器本地运行的 Furry 兽圈开源网站合集：FurKit 12合1工具箱、PawBoard 网页版PureRef、PawTuber 直播桌宠、FurDex 3D镭射闪卡、PawBeats 毛毛乐队与 PawPixel 12kB零依赖像素动图工坊。"
+      content="免费的 Furry 开源工具。按人选片与返图、制作兽设配色卡、安排兽聚日历、设计闪卡、拼豆和印花。无需注册，在本地处理文件。"
     />
     <style>
       :root {
@@ -125,6 +125,37 @@
         padding: 9px 18px; border-radius: 99px; opacity: 0; pointer-events: none; transition: .2s; z-index: 40;
       }
       .toast.show { opacity: 1; }
+      .hero { padding: 32px 0 28px; }
+      #tasks { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:10px; }
+      #tasks a { background:#252239; padding:15px 16px; border-radius:18px; color:#fff; border:1px solid #48435e; text-align:left; }
+      #tasks a:first-child { background:#123c3e; border-color:#297570; }
+      #tasks a:hover { border-color:#fcd34d; }
+      #tasks b, #tasks small {display:block;}
+      #tasks b{font-size:15px;line-height:1.35} #tasks small{font-size:12px;color:#d8d7e6;margin-top:4px}
+      #tasks a:first-child small{color:#ade9df}
+      #tasks b:after{content:'↗';font-weight:500;margin-left:6px}
+      .finder{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+      #query{font:inherit;font-size:15px;flex:1 1 300px;min-width:0;padding:12px 16px;border-radius:14px;background:#151623;border:1px solid #46465a;color:#fafafa}
+      #query::placeholder{color:#b0b1c4}
+      .filters{gap:6px;margin:0;justify-content:flex-start}
+      .filter-btn{padding:10px 12px}
+      #shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      #shortcuts a{padding:8px 13px;border:1px solid #447363;border-radius:11px;background:#152f2d;color:#adf4df;font-size:13px;font-weight:700}
+      #count,.hint{font-size:12px;color:#bfc0d0}
+      #nothing{text-align:center;padding:24px}
+      .fb-grid>div, .diag { min-width:0; overflow-wrap:anywhere; }
+      .diag{user-select:text}
+      .fb-actions button,.fb-actions a,.btn-open,.btn-ghost {min-height:42px}
+      .btn-open,.btn-ghost {display:flex;align-items:center;justify-content:center}
+      .toast{opacity:0;max-width:90%;width:max-content;text-align:center}
+      :focus-visible{outline:3px solid #fcd34d;outline-offset:3px}
+      @media(max-width:720px){#tasks{grid-template-columns:1fr 1fr}.hero{padding:22px 0}.hero h1{font-size:clamp(22px,6.5vw,36px)}.hero p{font-size:13px;margin-bottom:14px}.wrap{padding-inline:13px}
+      .finder{gap:10px}#query{font-size:16px;flex-basis:100%}.filters{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;width:100%}.filter-btn{padding:9px 3px;min-height:42px;line-height:1.25;border-radius:12px}
+      .nav{gap:9px;padding-bottom:12px}.nav .pill{padding:7px 10px;min-height:38px}.nav>div{width:100%}#tasks a{padding:12px}.card{padding:16px}
+      select,textarea {font-size:16px}.feedback-section{padding:16px}.fb-actions{display:flex;flex-wrap:wrap}}
+      @media(max-width:380px){#tasks small{font-size:11px}#tasks b{font-size:14px}.pill{font-size:11px}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.card:hover{transform:none}}
+      [hidden]{display:none!important}
     </style>
   </head>
   <body>
@@ -132,7 +163,7 @@
       <header class="nav">
         <a href="./" class="brand">
           <img src="./favicon.svg" alt="LingXi" />
-          <span>LingXi Furry · 开源总站</span>
+          <span>LingXi Furry</span>
         </a>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
           <a href="#feedback" class="pill primary" id="navFeedback">💬 反馈与许愿池</a>
@@ -142,16 +173,23 @@
         </div>
       </header>
 
+      <main>
       <section class="hero">
-        <div class="hero-badge" id="heroBadge">🐾 11 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA</div>
-        <h1 id="heroTitle">一站直达 LingXi Furry 开源矩阵</h1>
-        <p id="heroDesc">
-          专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。
-        </p>
+        <div class="hero-badge" id="heroBadge">免费开源 · 免登录 · 在你的设备上处理</div>
+        <h1 id="heroTitle">今天想给毛毛做点什么？</h1>
+        <p id="heroDesc">拍摄返图、做一张兽设色卡，或是安排下一次兽聚。手机和电脑打开就能用。</p>
+        <div id="tasks"></div>
       </section>
 
-      <div class="filters" id="filters"></div>
+      <div class="finder">
+        <input id="query" type="search" autocomplete="off" maxlength="60" placeholder="搜工具或用途，例如 选片、拼豆、打包、灯牌" aria-label="查找工具">
+        <div class="filters" id="filters"></div>
+      </div>
+      <div id="shortcuts"></div>
+      <p id="count" aria-live="polite"></p>
       <section class="grid" id="appsGrid"></section>
+      <div id="nothing" hidden><span id="emptyText">没有匹配项，试试其他关键词。</span> <button type="button" class="pill" id="clear">查看全部</button></div>
+      </main>
 
       <!-- UNIFIED FEEDBACK & WISHLIST CENTER -->
       <section class="feedback-section" id="feedback">
@@ -182,8 +220,10 @@
             </label>
             <label class="field">
               <span id="lblNote">3. 写下你的建议、遇到的问题或机型（可留空直接跳转）</span>
-              <textarea id="fbNote" rows="3" placeholder="例如：希望 PawTuber 加雪豹耳型 / 某型号 .ARW 无法出预览 / 想要某个兽聚小工具..."></textarea>
+              <textarea maxlength="600" id="fbNote" rows="3" placeholder="例如：希望 PawTuber 加雪豹耳型 / 某型号 .ARW 无法出预览 / 想要某个兽聚小工具..."></textarea>
             </label>
+            <label class="hint"><input type="checkbox" id="withDevice"> <span id="deviceLabel">附上环境</span></label>
+            <p class="hint" id="fbHint"></p>
           </div>
 
           <div style="display:flex;flex-direction:column;justify-content:space-between">
@@ -194,6 +234,7 @@
               <pre class="diag" id="diagPreview"></pre>
             </div>
             <div class="fb-actions">
+              <button id="btnNative" class="pill" type="button" hidden>分享反馈单</button>
               <a id="btnOpenIssue" href="#" target="_blank" rel="noopener noreferrer" class="btn-open" style="flex:1">
                 🚀 提交到 GitHub Issue（自动预填）
               </a>
@@ -205,13 +246,11 @@
         </div>
       </section>
 
-      <footer class="footer">
-        <div>🐾 <strong>lingxi-fur.github.io</strong> — 零框架纯静态总站（&lt;5 kB gzip）· 全部项目基于 MIT 协议开源</div>
-        <div>欢迎在 GitHub 点一个免费的 ⭐ Star 支持持续迭代！</div>
-      </footer>
+      <textarea id="manualCopy" hidden aria-label="Manual copy" rows="4" readonly></textarea>
+      <footer class="footer"><div id="foot1"></div><div id="foot2"></div></footer>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status"></div>
 
     <script>
       const APPS = [
@@ -223,8 +262,8 @@
           tag: '12 合 1 · PWA',
           zhName: 'FurKit · 毛毛工具箱',
           enName: 'FurKit · 12-in-1 Furry Toolbox',
-          zhDesc: '12 大兽圈刚需本地工具：毛选片（4分区视觉自动分毛 + RAW 预览 + 捞毛拼图 + LR .XMP）、画框防盗、约稿排单、电子名片、兽聚日程、毛料色号配对、兽设卡、毛爪板、无料拼版、护耳头像、出毛清单与养护。',
-          enDesc: '12 offline-ready tools: FurSelect photo proofing, Leica frames & anti-steal shield, commission queues, suiter ID cards, con schedules, faux-fur matching, ref sheets, freebie imposition & more.',
+          zhDesc: '现场亮短码，按人收回复，合照只修一次。还有兽聚日历、约稿排单、出毛清单与 A4 拼版。出发前可下载离线包。',
+          enDesc: 'Field codes, photo proofing and per-person delivery. Includes calendars, commissions, packing and print sheets. Download the offline pack before a con.',
           url: 'https://lingxi-fur.github.io/furkit/',
           repo: 'https://github.com/LingXi-fur/furkit',
         },
@@ -232,11 +271,11 @@
           id: 'pawsnap',
           emoji: '🎞️',
           cat: ['photo', 'fun'],
-          tag: '零依赖 · 10.8 kB',
+          tag: 'CCD · PNG',
           zhName: 'PawSnap · 复古 CCD 拍立得 & 人生四格',
-          enName: 'PawSnap · 10.8kB CCD & 4-Cut Film',
+          enName: 'PawSnap · CCD & 4-Cut Film',
           zhDesc: '拖入 1~4 张毛片一键应用 6 款千禧 CCD / 富士 / 柯达 / 宝丽来胶片滤镜，体验搓热摇一摇显影与橙红日期钢印，免费导出高清拍立得与 35mm 齿孔人生四格长条 PNG！',
-          enDesc: '10.8 kB zero-dep vintage CCD & Polaroid studio with 6 film recipes, rub/shake-to-develop animation, quartz date stamps & 35mm 4-cut photo strips.',
+          enDesc: 'zero-dep vintage CCD & Polaroid studio with 6 film recipes, rub/shake-to-develop animation, quartz date stamps & 35mm 4-cut photo strips.',
           url: 'https://lingxi-fur.github.io/pawsnap/',
           repo: 'https://github.com/LingXi-fur/pawsnap',
         },
@@ -244,7 +283,7 @@
           id: 'pawboard',
           emoji: '🎨',
           cat: ['tool', 'photo'],
-          tag: 'v1.1 · .GPL色板',
+          tag: '画板 · GPL',
           zhName: 'PawBoard · 无限视觉灵感板',
           enName: 'PawBoard · Web PureRef Canvas',
           zhDesc: '开源网页版 PureRef！支持 ⌘V 直接贴图、无限缩放、水平镜像 (H)、灰度明度 (G)、三分构图辅助网 (T)、点图吸色一键导出 Krita/GIMP 通用 .GPL 色板与 2400px 合图！',
@@ -256,11 +295,11 @@
           id: 'pawpixel',
           emoji: '👾',
           cat: ['fun', 'tool'],
-          tag: '零依赖 · 15 kB',
+          tag: 'GIF · 拼豆',
           zhName: 'PawPixel · 极简像素动图 & 拼豆色号工坊',
-          enName: 'PawPixel · 15kB Pixel, GIF & Bead Studio',
-          zhDesc: '零框架零依赖、整站仅 15 kB！纯手写 LZW GIF89a 导出真透明表情包，内置 44 色 Mard/Artkal 真实拼豆色号匹配、一键吸附豆色、采购清单、6 套眨眼兽设模板与照片转像素。',
-          enDesc: 'Zero-dependency 15 kB pixel fursona & handcrafted transparent GIF89a studio with 44-shade Mard/Artkal bead matching, 1-click bead snap, shopping list & 6 animated templates.',
+          enName: 'PawPixel · Pixel, GIF & Bead Studio',
+          zhDesc: '纯手写 LZW GIF89a 导出真透明表情包，内置 44 色 Mard/Artkal 真实拼豆色号匹配、一键吸附豆色、采购清单、6 套眨眼兽设模板与照片转像素。',
+          enDesc: 'Zero-dependency pixel fursona & handcrafted transparent GIF89a studio with 44-shade Mard/Artkal bead matching, 1-click bead snap, shopping list & 6 animated templates.',
           url: 'https://lingxi-fur.github.io/pawpixel/',
           repo: 'https://github.com/LingXi-fur/pawpixel',
         },
@@ -268,11 +307,11 @@
           id: 'furweave',
           emoji: '🧶',
           cat: ['tool', 'fun'],
-          tag: '零依赖 · 10.6 kB',
+          tag: '印花 · 2K',
           zhName: 'FurWeave · 兽设无缝印花 & 2K 壁纸',
-          enName: 'FurWeave · 10.6kB Seamless Wallpapers',
+          enName: 'FurWeave · Seamless Wallpapers',
           zhDesc: '数学 3×3 环绕绝对无缝图案工坊！拖入兽设图自动吸 4 色、7 大兽圈图腾或上传自设透明头像无缝平铺，免费无水印导出手机锁屏、2K 电脑壁纸、社媒头图与印刷级 1024px Tile！',
-          enDesc: '10.6 kB zero-dep toroidal seamless pattern & 2K wallpaper studio with auto 4-color fursona palette extraction, 7 Furry motifs, custom PNG tiling & print-ready 1024px Tile PNG.',
+          enDesc: 'zero-dep toroidal seamless pattern & 2K wallpaper studio with auto 4-color fursona palette extraction, 7 Furry motifs, custom PNG tiling & print-ready 1024px Tile PNG.',
           url: 'https://lingxi-fur.github.io/furweave/',
           repo: 'https://github.com/LingXi-fur/furweave',
         },
@@ -280,11 +319,11 @@
           id: 'pawgotchi',
           emoji: '🕹️',
           cat: ['fun'],
-          tag: '零依赖 · 13.7 kB',
+          tag: '宠物 · 分享',
           zhName: 'PawGotchi · 掌上电子兽崽养成机',
           enName: 'PawGotchi · Retro Furry Virtual Pet',
           zhDesc: '复古透明果冻掌机 Furry 电子宠物！6 物种自由换毛色与异瞳、全彩/复古绿屏切换、喂珍珠奶茶与刷毛、内置 8-bit 接星星小游戏、三阶进化戴皇冠、导出 1080p 领养证书与好友云串门！',
-          enDesc: '13.7 kB zero-dep translucent retro handheld Furry Tamagotchi with 6 customizable species, 8-bit star-catcher mini-game, 3-stage evolution, 1080p adoption certificate & visit links.',
+          enDesc: 'zero-dep translucent retro handheld Furry Tamagotchi with 6 customizable species, 8-bit star-catcher mini-game, 3-stage evolution, 1080p adoption certificate & visit links.',
           url: 'https://lingxi-fur.github.io/pawgotchi/',
           repo: 'https://github.com/LingXi-fur/pawgotchi',
         },
@@ -292,11 +331,11 @@
           id: 'pawglow',
           emoji: '✨',
           cat: ['fun', 'tool'],
-          tag: '零依赖 · 9.7 kB',
+          tag: 'LED · 节奏',
           zhName: 'PawGlow · 兽聚应援荧光灯牌 & 声控棒',
-          enName: 'PawGlow · 9.7kB Furcon LED & Glowstick',
-          zhDesc: '全量仅 9.75 kB！手机秒变全屏 LED 滚动应援灯牌、发光毛爪荧光棒、本地麦克风声控电音光环与暗场找人信标，支持防息屏 WakeLock、触屏毛爪粒子与团队同步链接。',
-          enDesc: '9.75 kB zero-dep fullscreen LED marquee, glowing paw stick, local mic rave visualizer, dark-hall finder beacon & screen WakeLock.',
+          enName: 'PawGlow · Furcon LED & Glowstick',
+          zhDesc: '手机秒变全屏 LED 滚动应援灯牌、发光毛爪荧光棒、本地麦克风声控电音光环与暗场找人信标，支持防息屏 WakeLock、触屏毛爪粒子与团队同步链接。',
+          enDesc: 'zero-dep fullscreen LED marquee, glowing paw stick, local mic rave visualizer, dark-hall finder beacon & screen WakeLock.',
           url: 'https://lingxi-fur.github.io/pawglow/',
           repo: 'https://github.com/LingXi-fur/pawglow',
         },
@@ -304,7 +343,7 @@
           id: 'pawtuber',
           emoji: '🎙️',
           cat: ['fun'],
-          tag: 'v1.1 · 8 物种 OBS',
+          tag: '8 物种 · OBS',
           zhName: 'PawTuber · 毛爪互动直播桌宠',
           enName: 'PawTuber · OBS Bongo Fursona',
           zhDesc: '8 物种矢量捏脸 Bongo 桌宠（新增雪豹/小熊猫！）、异瞳配色、鼻子可 Boop 害羞、本地麦克风声控开口、5 款拍爪道具、1~6 键直播切表情与透明底 OBS 浏览器源。',
@@ -316,7 +355,7 @@
           id: 'furdex',
           emoji: '🃏',
           cat: ['fun', 'photo'],
-          tag: 'v1.1 · A4九宫格',
+          tag: '闪卡 · A4',
           zhName: 'FurDex · 3D 兽设镭射闪卡',
           enName: 'FurDex · 3D Holographic TCG Cards',
           zhDesc: '8 款限定 3D 彩虹全息卡框（含机甲/和风/极光）+ 180° 翻转雷达档案！支持精确 63×88mm 单卡与 A4 九宫格正反面镜像对位拼版打印 PNG、基因融合抽卡与 WebM 扫光录制。',
@@ -328,7 +367,7 @@
           id: 'fursoul',
           emoji: '🧬',
           cat: ['fun', 'photo'],
-          tag: '零依赖 · 26 kB',
+          tag: '测试 · Pose',
           zhName: 'FurSoul · 兽魂图谱 & 破冰转盘',
           enName: 'FurSoul · 16-Species Quiz & Wheel',
           zhDesc: '零框架零依赖！12 题测出 16 型灵魂物种与六维雷达，支持双人 CP 兽魂契合度鉴定、1080p 高清鉴定海报 PNG 一键导出，内置毛摄拍毛 Pose & 兽聚破冰霓虹转盘与兽设灵感盲盒！',
@@ -340,7 +379,7 @@
           id: 'pawbeats',
           emoji: '🎵',
           cat: ['fun'],
-          tag: '39 kB · WAV',
+          tag: 'BPM · WAV',
           zhName: 'PawBeats · 毛毛节奏乐队',
           enName: 'PawBeats · Furry Beatbox Sequencer',
           zhDesc: '5 只动效兽耳乐手随节拍蹦迪张嘴！内置 4 套五声音阶怎么点都好听，支持 A~G 键实时即兴弹奏、随机洗脑神曲、一键导出 44.1kHz 立体声 WAV 音频与神曲分享链接。',
@@ -350,7 +389,7 @@
         },
       ]
 
-      let isZh = true
+      let isZh = new URLSearchParams(location.search).get('lang') !== 'en'
       let activeCat = 'all'
       const $ = (id) => document.getElementById(id)
 
@@ -364,15 +403,15 @@
 
       function renderFilters() {
         const cats = [
-          { id: 'all', zh: '🐾 全部 11 大项目', en: '🐾 All 11 Projects' },
-          { id: 'tool', zh: '🛠️ 实用效率', en: '🛠️ Utilities' },
-          { id: 'photo', zh: '📸 毛摄返图', en: '📸 Photography' },
-          { id: 'fun', zh: '✨ 创意互动好玩', en: '✨ Fun & Creative' },
+          { id: 'all', zh: '全部', en: 'All' },
+          { id: 'tool', zh: '实用', en: 'Tools' },
+          { id: 'photo', zh: '拍摄', en: 'Photo' },
+          { id: 'fun', zh: '创意', en: 'Play' },
         ]
         $('filters').innerHTML = cats
           .map(
             (c) =>
-              `<button type="button" class="filter-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${isZh ? c.zh : c.en}</button>`,
+              `<button type="button" aria-pressed="${activeCat === c.id}" class="filter-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${isZh ? c.zh : c.en}</button>`,
           )
           .join('')
         $('filters').querySelectorAll('button').forEach((b) => {
@@ -384,8 +423,39 @@
         })
       }
 
+      const englishTags={furkit:'12 tools · PWA',pawsnap:'CCD · PNG',pawboard:'Boards · GPL',pawpixel:'GIF · Beads',furweave:'Pattern · 2K',pawgotchi:'Virtual pets',pawglow:'LED · Sound',pawtuber:'8 species · OBS',furdex:'Cards · A4',fursoul:'Quiz · Pose',pawbeats:'BPM · WAV'}
+      const HUB = {id:'hub',zhName:'总站',enName:'Home',emoji:'🐾',url:'https://lingxi-fur.github.io/',repo:'https://github.com/LingXi-fur/lingxi-fur.github.io'}
+      const TARGETS = [...APPS, {...HUB,id:'studio',zhName:'兽设联动',enName:'Fursona Studio',url:HUB.url+'studio/'},HUB]
+      const tools = [
+        ['studio/','兽设联动','Fursona Studio','一份配色，四种玩法','One palette, four apps','桌宠 兽设 捏脸 色卡 fursona colors'],
+        ['furkit/#furselect','拍摄与返图','Photo picks','现场亮码，按人选片','Field codes and picks','选片 找人 认领 Lightroom 相机 返图 RAW 摄影'],
+        ['furkit/#furcon','规划兽聚','Con planner','查撞期，导出日历','Conflicts and calendar','行程 档期 约拍 AA 预算 拼房 活动 ics'],
+        ['furkit/#furprint','打印无料','Print sheets','徽章、闪卡排上 A4','Badges and cards on A4','打印 拼版 排版 吧唧 名片'],
+        ['furkit/#furframe','画框防盗','Watermarks','水印','Frame','署名 GPS 隐私'],
+        ['furkit/#furcomm','排单与报价','Commissions','约稿','Queue','价格 定金 稿件'],
+        ['furkit/#furcard','电子名片','Badge','二维码','ID','返图认领'],
+        ['furkit/#furpalette','毛料配色','Fabric','色号','Colors','毛料 色卡 毛色'],
+        ['furkit/#furref','兽设说明书','Ref sheet','约稿','Reference','参考 设定'],
+        ['furkit/#pawtalk','毛爪大字板','PawTalk','交流','Communication','语音 不说话 翻译'],
+        ['furkit/#furavatar','护耳头像','Avatar','头像裁剪','Crop','圆形'],
+        ['furkit/#furpack','出毛清单','Packing list','打包','Pack','行李 防忘带'],
+        ['furkit/#furcare','兽装养护','Suit care','清洗','Cleaning','洗毛 养护 毛料 估算']
+      ]
+      const t=(zh,en)=>isZh?zh:en
+      function renderTasks() {
+        $('tasks').innerHTML=tools.slice(0,4).map(([href,zh,en,small,detail])=>
+          '<a href="./'+href+(!isZh&&href==='studio/'?'?lang=en':'')+'"><b>'+t(zh,en)+'</b><small>'+t(small,detail)+'</small></a>').join('')
+      }
       function renderGrid() {
-        const list = activeCat === 'all' ? APPS : APPS.filter((a) => a.cat.includes(activeCat))
+        const q=$('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+        const match=text=>q.every(term=>text.toLowerCase().includes(term))
+        const sections=q.length&&['all','tool','photo'].includes(activeCat)?tools.filter(row=>match(row.join(' '))):[]
+        const list=APPS.filter(a=>(activeCat==='all'||a.cat.includes(activeCat))&&
+          (match([a.id,a.zhName,a.enName,a.tag,a.zhDesc,a.enDesc].join(' ')) ||
+            (a.id==='furkit'&&sections.some(row=>row[0].startsWith('furkit/')))))
+        $('shortcuts').innerHTML=sections.map(([path,zh,en])=>'<a href="./'+path+'">'+t(zh,en)+' ↗</a>').join('')
+        $('nothing').hidden=!!(list.length+sections.length)
+        $('count').textContent=t('找到 '+list.length+' 个项目','Projects: '+list.length)+(sections.length?t(' · '+sections.length+' 个直达入口',' · Shortcuts: '+sections.length):'')
         $('appsGrid').innerHTML = list
           .map(
             (a) => `
@@ -393,7 +463,7 @@
             <div>
               <div class="card-top">
                 <div class="icon-box">${a.emoji}</div>
-                <span class="tag">${a.tag}</span>
+                <span class="tag">${t(a.tag,englishTags[a.id]||a.id)}</span>
               </div>
               <h2>${isZh ? a.zhName : a.enName}</h2>
               <p>${isZh ? a.zhDesc : a.enDesc}</p>
@@ -402,7 +472,7 @@
               <a class="btn-open" href="${a.url}" target="_blank" rel="noopener noreferrer">
                 ${isZh ? '立即打开 →' : 'Launch →'}
               </a>
-              <button type="button" class="btn-ghost" data-fb="${a.id}" title="${isZh ? '提建议/反馈' : 'Feedback'}">💬</button>
+              <button type="button" class="btn-ghost" aria-label="${a.id} ${t('反馈','feedback')}" data-fb="${a.id}" title="${isZh ? '提建议/反馈' : 'Feedback'}">💬</button>
               <a class="btn-ghost" href="${a.repo}" target="_blank" rel="noopener noreferrer" title="GitHub">GitHub</a>
             </div>
           </article>`,
@@ -412,98 +482,84 @@
           btn.onclick = () => {
             $('fbApp').value = btn.dataset.fb
             updateFeedback()
-            $('feedback').scrollIntoView({ behavior: 'smooth' })
+            $('feedback').scrollIntoView({ block:'start' })
+            $('fbNote').focus({preventScroll:true})
           }
         })
       }
 
       function initFeedbackSelector() {
-        $('fbApp').innerHTML = APPS.map(
-          (a) => `<option value="${a.id}">${a.emoji} ${a.zhName} (${a.id})</option>`,
-        ).join('')
-        const params = new URLSearchParams(location.search)
-        const appParam = (params.get('app') || '').toLowerCase()
-        if (APPS.some((a) => a.id === appParam)) {
-          $('fbApp').value = appParam
-        }
+        const prior=$('fbApp').value || (new URLSearchParams(location.search).get('app')||'').toLowerCase()
+        $('fbApp').innerHTML=TARGETS.map(a=>'<option value="'+a.id+'">'+a.emoji+' '+t(a.zhName,a.enName)+'</option>').join('')
+        $('fbApp').value=TARGETS.some(a=>a.id===prior)?prior:'hub'
       }
-
       function updateFeedback() {
-        const app = APPS.find((a) => a.id === $('fbApp').value) || APPS[0]
-        const type = $('fbType').value
-        const note = $('fbNote').value.trim()
-        const typeLabel = {
-          idea: '💡 功能建议 / 许愿',
-          bug: '🐛 Bug 反馈',
-          raw: '📷 相机 RAW 兼容报告',
-          chat: '💬 使用体验 / 想法',
-        }[type]
-        const ua = navigator.userAgent.slice(0, 120)
-        const vp = `${window.innerWidth}x${window.innerHeight}`
-
-        const text = [
-          `【${app.zhName} · ${typeLabel}】`,
-          `项目地址：${app.url}`,
-          `反馈内容：${note || '（请在这里补充你的想法、建议或遇到的问题~）'}`,
-          `设备环境：${ua} (${vp})`,
-        ].join('\n')
-
-        $('diagPreview').textContent = text
-        $('fbDiscLink').href = `${app.repo}/discussions`
-
-        const titlePrefix = type === 'bug' || type === 'raw' ? '[Bug]' : '[许愿]'
-        const title = `${titlePrefix} ${note ? note.slice(0, 40) : ''}`.trim()
-        const issueParams = new URLSearchParams({
-          title,
-          body: `### 反馈详情\n${note || '（请在此补充说明）'}\n\n### 环境信息\n- 项目：\`${app.id}\`\n- 浏览器：\`${ua}\`\n- 分辨率：\`${vp}\``,
-        })
-        $('btnOpenIssue').href = `${app.repo}/issues/new?${issueParams.toString()}`
+        const app=TARGETS.find(a=>a.id===$('fbApp').value)||HUB
+        const type=$('fbType').value
+        const note=$('fbNote').value.trim()
+        const label=$('fbType').selectedOptions[0].textContent
+        const env=$('withDevice').checked?[navigator.userAgent.slice(0,120),window.innerWidth+'×'+window.innerHeight].join(' · '):''
+        const text=[t(app.zhName,app.enName)+' · '+label, app.url,note||t('请补充你的想法','Describe your request'),env].filter(Boolean).join('\n')
+        $('diagPreview').textContent=text
+        $('fbDiscLink').href=app.repo+'/discussions'
+        const title=(type==='bug'||type==='raw'?'[Bug] ':'[Idea] ')+app.id+' · '+(Array.from(note).slice(0,36).join('')||label)
+        $('btnOpenIssue').href=app.repo+'/issues/new?'+new URLSearchParams({title,body:text})
       }
-
-      $('fbApp').onchange = updateFeedback
-      $('fbType').onchange = updateFeedback
-      $('fbNote').oninput = updateFeedback
-
-      $('btnCopyDiag').onclick = async () => {
+      $('fbApp').onchange=updateFeedback
+      $('fbType').onchange=updateFeedback
+      $('fbNote').oninput=updateFeedback
+      $('withDevice').onchange=updateFeedback
+      $('query').oninput=renderGrid
+      $('clear').onclick=()=>{$('query').value='';activeCat='all';renderFilters();renderGrid();$('query').focus()}
+      async function copyText(text) {
         try {
-          await navigator.clipboard.writeText($('diagPreview').textContent)
-          toast(isZh ? '✅ 已复制反馈单！可直接粘贴发 QQ/小红书/B站' : '✅ Copied feedback card!')
+          await navigator.clipboard.writeText(text)
+          toast(t('已复制，可以粘贴转发。','Copied. Ready to share.'))
         } catch {
-          toast('复制失败，请手动选中复制')
+          $('manualCopy').hidden=false
+          $('manualCopy').value=text
+          $('manualCopy').focus()
+          $('manualCopy').select()
+          toast(t('请手动复制选中的文字。','Copy the selected text.'))
         }
       }
-
-      $('btnShareHub').onclick = async () => {
-        const blurb =
-          '🐾 分享一个永久免费、无广告、100% 浏览器本地零上传的 Furry 开源宝藏合集站（11 大项目）：https://lingxi-fur.github.io/\n包含 FurKit 12合1工具箱、PawSnap 复古CCD拍立得&人生四格、FurWeave 10kB兽设无缝印花&2K壁纸、PawGotchi 电子兽崽掌机、FurSoul 16型兽魂测试&破冰转盘、PawGlow 兽聚LED灯牌、PawPixel 像素动图&Mard拼豆色号工坊、PawBoard 网页PureRef、PawTuber 8物种直播桌宠、FurDex 3D镭射闪卡(A4九宫格)、PawBeats 毛毛节奏乐队，手机电脑打开即用！'
-        try {
-          await navigator.clipboard.writeText(blurb)
-          toast('✅ 已复制全站安利文案！')
-        } catch {
-          toast('复制失败')
-        }
+      $('btnCopyDiag').onclick=()=>copyText($('diagPreview').textContent)
+      const intro=()=>t(
+        '做了一组免费的 Furry 小工具。兽聚现场可以亮码，回家按人选片、核对返图。也能用同一份兽设做桌宠、印花和灯牌。手机电脑都能直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
+        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona in four apps. No account needed.\nhttps://lingxi-fur.github.io/\nFeedback → https://lingxi-fur.github.io/#feedback')
+      $('btnShareHub').onclick=()=>copyText(intro())
+      $('btnNative').hidden=!navigator.share
+      $('btnNative').onclick=async()=>{
+        try{ await navigator.share({title:'LingXi',text:$('diagPreview').textContent}) }
+        catch(e){ if(e.name!=='AbortError')await copyText($('diagPreview').textContent) }
       }
-
-      $('btnLang').onclick = () => {
-        isZh = !isZh
-        $('btnLang').textContent = isZh ? 'EN' : '中文'
-        $('heroTitle').textContent = isZh
-          ? '一站直达 LingXi Furry 开源矩阵'
-          : 'LingXi Furry Open-Source Studio'
-        $('heroBadge').textContent = isZh
-          ? '🐾 11 大开源项目 · 100% 浏览器本地零上传 · 永久免费无广告 · 支持主屏 PWA'
-          : '🐾 11 Open-Source Web Apps · 100% Browser-Local · Free Forever · PWA'
-        $('heroDesc').textContent = isZh
-          ? '专为毛摄、毛毛、画师与兽装装师打造的纯前端免费开源网站合集：无需注册、无需安装、手机电脑即开即用，你的原片、兽设图与麦克风音频绝不上传任何服务器。'
-          : 'Free, ad-free, zero-upload local web tools & creative playgrounds for fursuit photographers, fursuiters, artists, and makers.'
-        renderFilters()
-        renderGrid()
+      const language={
+        navFeedback:['反馈','Feedback'],btnShareHub:['复制介绍','Copy intro'],btnLang:['EN','中文'],
+        heroBadge:['免费开源 · 免登录 · 在你的设备上处理','Open source · No account · Local processing'],
+        heroTitle:['今天想给毛毛做点什么？','What would you like to make?'],
+        heroDesc:['拍摄返图、做一张兽设色卡，或是安排下一次兽聚。手机和电脑打开就能用。','Deliver photos, make a palette card or plan your next convention on any device.'],
+        fbBadge:['留下使用反馈','Tell us about your experience'],fbTitle:['哪一步不顺手，或者还想做什么？','What could work better?'],
+        fbDiscLink:['打开讨论区 ↗','Discussions ↗'],lblApp:['1. 选择项目','1. Choose an app'],lblType:['2. 反馈类型','2. Topic'],
+        lblNote:['3. 当时在做什么？希望怎样改进？','3. What did you try? What did you expect?'],
+        deviceLabel:['附上浏览器版本和窗口尺寸','Include browser version and window size'],
+        lblDiag:['发送前预览','Review before sharing'],btnCopyDiag:['复制反馈单','Copy feedback'],
+        btnOpenIssue:['在 GitHub 打开草稿 ↗','Draft a GitHub issue ↗'],btnNative:['分享反馈单','Share feedback'],
+        fbHint:['打开草稿会将内容交给 GitHub，提交后公开。也可直接复制或分享，请不要附上私人联系方式或取件码。','Opening a draft sends this text to GitHub. Submitted issues are public. Omit private contacts and access codes.'],
+        emptyText:['没有匹配项，试试其他关键词。','No matches. Try another term.'],clear:['查看全部','Show all'],
+        foot1:['LingXi · 纯静态网站 · MIT 开源','LingXi · Static web apps · MIT license'],
+        foot2:['欢迎在 GitHub 分享用法与建议。','Feedback is welcome on GitHub.']
       }
-
-      initFeedbackSelector()
-      renderFilters()
-      renderGrid()
-      updateFeedback()
+      function render() {
+        document.documentElement.lang=t('zh-CN','en')
+        for(const [id,labels] of Object.entries(language))$(id).textContent=t(...labels)
+        $('query').placeholder=t('搜工具或用途，如选片、拼豆、行李','Find picks, beads, packing lists, signs...')
+        $('query').setAttribute('aria-label',t('查找工具','Find a tool'))
+        $('fbNote').placeholder=t('例如：希望能把这份拼豆清单带到手机上。','Example: Can I take this bead list to my phone?')
+        Array.from($('fbType').options).forEach((o,i)=>o.textContent=t(['新功能建议','问题报告','相机兼容情况','使用体验'][i],['Feature request','Bug report','Camera compatibility','Experience'][i]))
+        initFeedbackSelector();renderTasks();renderFilters();renderGrid();updateFeedback()
+      }
+      $('btnLang').onclick=()=>{isZh=!isZh;render()}
+      render()
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {})
       }
