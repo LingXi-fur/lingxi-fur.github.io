@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e101a">
+<meta name="description" content="用一张合照、两套兽设和一份拼豆清单试试凌浠的开源 Furry 工具。浏览器直接用，免注册。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23F59E0B%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2224%22%20rx%3D%225.2%22%20ry%3D%226.8%22%20transform%3D%22rotate(-14%2020%2024)%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2218.5%22%20rx%3D%225.2%22%20ry%3D%227%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2224%22%20rx%3D%225.2%22%20ry%3D%226.8%22%20transform%3D%22rotate(14%2044%2024)%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cellipse%20cx%3D%2213.5%22%20cy%3D%2236%22%20rx%3D%224.5%22%20ry%3D%226%22%20transform%3D%22rotate(-30%2013.5%2036)%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cellipse%20cx%3D%2250.5%22%20cy%3D%2236%22%20rx%3D%224.5%22%20ry%3D%226%22%20transform%3D%22rotate(30%2050.5%2036)%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M32%2030C23.5%2030%2018%2037%2018.5%2044C19%2049%2023.5%2051.5%2028%2050.5C30.4%2050%2031.2%2049.5%2032%2049.5C32.8%2049.5%2033.6%2050%2036%2050.5C40.5%2051.5%2045%2049%2045.5%2044C46%2037%2040.5%2030%2032%2030Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3C%2Fsvg%3E">
+<title>选一件小事试试 · LingXi Furry</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#b0b5c8;--line:#363a50;--gold:#ffc562;--mint:#70dfc2}
+body{margin:0;min-height:100vh;color:#faf9fc;background:#0e101a;font:16px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{width:min(860px,100% - 32px);margin:auto;padding:20px 0 40px}
+header,footer,nav,.row,.actions,.slot,.metrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.row,.metrics{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+input,button,.btn,nav a,.home,summary{min-height:44px}
+button,.btn,nav a,.home,summary{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.4}
+button,.btn,nav a,input{font-weight:650;border:1px solid #474c64;background:#202334;color:inherit;border-radius:12px;padding:9px 15px}
+button:hover,.btn:hover,nav a:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.home{font-weight:850;letter-spacing:-.025em;font-size:17px}
+.home svg{width:31px;height:31px}
+h1,h2,p{margin:0}
+h1{margin-top:28px;font-size:clamp(26px,5vw,40px);letter-spacing:-.04em;line-height:1.25}
+h2{font-size:clamp(20px,4vw,27px);letter-spacing:-.025em;line-height:1.3}
+p,footer,.small{font-size:14px;color:var(--muted)}
+.lead{margin:10px 0 22px}
+nav{margin-bottom:13px;gap:8px;align-items:stretch}
+nav a{flex:1;min-width:0;padding-inline:7px;color:#d0d4de}
+nav [aria-current]{background:#fff0ca;color:#311e07;border-color:#fff0ca}
+section{border:1px solid var(--line);border-radius:24px;background:#151825;padding:clamp(16px,3.8vw,32px)}
+section>p{margin-top:10px}
+.frames,.people,.form,.looks{display:grid;gap:12px;margin:20px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+figure{margin:0;padding:12px 0 8px;text-align:center;background:#242b3c;border-radius:16px}
+figure:first-child{background:#273c43}
+figure svg{display:block;width:100%;max-height:116px;aspect-ratio:1.5}
+figcaption{font-weight:650;font-size:14px;color:#e9e9f8;margin-top:8px}
+.people>div{min-width:0}
+.slot{margin-top:8px;gap:6px;align-items:stretch}
+.slot button{flex:1;padding:7px;font-size:14px;display:block}
+.slot button span{display:block;font-weight:450;font-size:13px}
+[aria-pressed=true]{color:#092821;background:var(--mint);border-color:var(--mint)}
+[aria-pressed=true] b:before{content:"✓ "}
+.metrics{border-block:1px solid var(--line);padding:15px 0;gap:6px}
+output{overflow-wrap:anywhere;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mint);font-size:clamp(17px,3vw,21px)}
+.link,summary,footer a{color:var(--gold);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.link{background:none;border:0;padding:4px 2px}
+details{margin-top:8px}
+summary:before{content:'＋';font-size:16px}details[open] summary:before{content:'−'}
+details p{max-width:62ch}
+.actions{margin-top:20px}
+.actions .main{background:var(--gold);color:#251801;border-color:var(--gold)}
+.form{gap:14px}
+label{font-size:14px;color:#d8d9e7}
+input{display:block;width:100%;min-width:0;margin-top:5px;color:#fff;font-size:18px}
+input[aria-invalid=true]{border-color:#ffae8a}
+.looks button{flex-direction:column;padding:14px 5px}
+.swatch{display:flex;width:88%;height:38px;border-radius:9px;overflow:hidden}
+.swatch i{flex:1}
+footer{margin-top:20px}footer a{display:inline-flex;align-items:center;min-height:44px}
+#url{font-size:16px}
+[hidden]{display:none!important}
+@media(max-width:540px){
+main{width:calc(100% - 24px);padding-top:10px}
+header{gap:6px;padding-bottom:9px}.home{font-size:15px}.home svg{width:26px;height:26px}
+header button,header a.btn,nav a{font-size:14px;padding:7px}.actions a{flex:auto;font-size:14px;padding:10px}
+h1{margin-top:20px}section{border-radius:18px}
+.people{grid-template-columns:1fr;gap:9px}.people>div{display:flex;align-items:center;gap:10px}.people strong{flex:0 0 58px}
+html[lang=en] .people strong{flex-basis:76px;font-size:14px}
+.slot{margin:0;flex:1}.slot button{min-width:0;padding-inline:4px}
+figure{padding:6px 0;border-radius:10px}figcaption{margin-top:3px;font-size:12px}
+.frames,.people{margin:15px 0}.frames{gap:5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="home" id="home" href="../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#F59E0B"/><ellipse cx="20" cy="24" rx="5.2" ry="6.8" transform="rotate(-14 20 24)" fill="#FFFFFF"/><ellipse cx="32" cy="18.5" rx="5.2" ry="7" fill="#FFFFFF"/><ellipse cx="44" cy="24" rx="5.2" ry="6.8" transform="rotate(14 44 24)" fill="#FFFFFF"/><ellipse cx="13.5" cy="36" rx="4.5" ry="6" transform="rotate(-30 13.5 36)" fill="#FFFFFF"/><ellipse cx="50.5" cy="36" rx="4.5" ry="6" transform="rotate(30 50.5 36)" fill="#FFFFFF"/><path d="M32 30C23.5 30 18 37 18.5 44C19 49 23.5 51.5 28 50.5C30.4 50 31.2 49.5 32 49.5C32.8 49.5 33.6 50 36 50.5C40.5 51.5 45 49 45.5 44C46 37 40.5 30 32 30Z" fill="#FFFFFF"/></svg>LingXi Furry</a>
+  <div class="row"><button id="copy" data-en="Copy link">复制入口</button><a class="btn" id="lang" href="?lang=en" data-en="中文">EN</a></div>
+</header>
+<p id="status" role="status"></p>
+<input readonly hidden id="url" aria-label="Link">
+<h1 data-en="Try a furry tool">选一件小事试试</h1>
+<p class="lead" data-en="Three hands-on examples. No account or photos needed. Your inputs stay on this page.">不用注册，也不用准备照片。下面的小练习只在当前页面计算。</p>
+<nav aria-label="Examples">
+  <a href="#picks" data-en="Photos">合照返图</a>
+  <a href="#look" data-en="Fursona">兽设联动</a>
+  <a href="#beads" data-en="Beads">拼豆补货</a>
+</nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="fox" stroke="#442339" stroke-width="2.8" stroke-linejoin="round">
+      <path fill="#ffae53" d="M11 50 6 10Q5 3 12 6L36 22Q50 18 64 22L88 6Q95 3 94 10L89 50 96 62Q52 108 4 62Z"/>
+      <path fill="#fc7881" stroke="none" d="M15 15 31 26 17 38M85 15 69 26 83 38"/>
+      <path fill="#fff3d3" stroke="none" d="M7 62Q29 51 50 65Q71 51 93 62Q50 106 7 62"/>
+      <path d="M22 50Q29 41 35 50M65 50Q72 41 78 50M38 68Q49 80 62 67" fill="none" stroke-linecap="round"/>
+      <path d="M45 60H55L50 64Z" fill="#442339"/>
+    </g>
+    <g id="cat" stroke="#143647" stroke-width="2.7" stroke-linejoin="round">
+      <path d="M12 39Q-5 28 11 10Q27 -3 39 19Q50 17 61 19Q73 -3 89 10Q105 28 88 39Q111 89 50 87Q-11 89 12 39Z" fill="#81e5ce"/>
+      <path d="M18 27Q9 17 21 14Q27 14 29 22M82 27Q91 17 79 14Q73 14 71 22" stroke="none" fill="#e98ba8"/>
+      <g stroke="#197d77" stroke-width="3.8" fill="none" stroke-linecap="round">
+        <path d="M17 42q0-5 6-6M82 42q0-5-6-6M14 56q3-4 6-3M86 56q-3-4-6-3M16 66l3 3M84 66l-3 3"/>
+      </g>
+      <ellipse cx="50" cy="67" rx="25" ry="17" stroke="none" fill="#edfffa"/>
+      <path fill="#143647" d="M43 57Q50 53 57 57L50 62Z M36 30 42 27 45 33Z M57 34 59 27 65 29Z"/>
+      <path d="M22 49Q27 58 34 46M71 46Q74 56 80 48M50 62V66M39 65Q44 71 50 66Q57 71 62 65" stroke-linecap="round" fill="none"/>
+      <path d="M46 68Q50 83 57 69" fill="#fd88a9"/>
+    </g>
+  </defs></svg>
+<section id="example-picks" aria-labelledby="picks-title">
+  <h2 id="picks-title" data-en="Two people pick the same photo. Edit it once.">合照两人都要，修一次，发两份。</h2>
+  <p data-en="Try picking 001 for B too. Both get the group photo. Their 002s refer to different portraits.">试着给 B 也选上 001。两人的 001 都是合照，002 则是各自的单人照。</p>
+  <div class="frames">
+    <figure><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#fox" transform="translate(0 5) scale(.84)"/><use href="#cat" transform="translate(66 14) scale(.84)"/></svg><figcaption data-en="001 · Both">001 · 合照</figcaption></figure>
+    <figure><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#fox" x="25" y="4"/></svg><figcaption data-en="002 · A">002 · A 单人</figcaption></figure>
+    <figure><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#cat" x="25" y="4"/></svg><figcaption data-en="002 · B">002 · B 单人</figcaption></figure>
+  </div>
+  <div class="people">
+    <div><strong data-en="A · Fox">A 狐狸</strong><div class="slot">
+      <button id="A1" aria-pressed="true"><b>001</b><span data-en="Both">合照</span></button>
+      <button id="A2" aria-pressed="false"><b>002</b><span data-en="Portrait">单人</span></button>
+    </div></div>
+    <div><strong data-en="B · Snow leopard">B 雪豹</strong><div class="slot">
+      <button id="B1" aria-pressed="false"><b>001</b><span data-en="Both">合照</span></button>
+      <button id="B2" aria-pressed="true"><b>002</b><span data-en="Portrait">单人</span></button>
+    </div></div>
+  </div>
+  <div class="metrics"><output id="totals"></output><button class="link" id="reset" data-en="Reset">重置选择</button></div>
+  <details>
+    <summary data-en="Take these picks into FurKit">带着当前选择去 FurKit 核对</summary>
+    <p data-en="Keep this exercise separate. In a new private window open FurSelect, import the downloaded project and check step 4. It has filenames and picks only. Importing can replace your autosave.">请另开无痕窗口，在毛选片点「导入分组工程」，到第 4 步核对返图单。文件只有虚构分组、文件名和选择记录，没有照片。导入可能覆盖浏览器中原来的自动保存。</p>
+    <button id="download" class="link" data-en="Download this practice project">下载当前练习工程</button>
+  </details>
+  <div class="actions">
+    <a class="btn main" href="../furkit/#furselect" data-en="Open FurSelect ↗">打开毛选片 ↗</a>
+    <a class="btn" href="../?app=furkit#feedback" data-en="Give feedback">反馈选片体验</a>
+  </div>
+</section>
+<section id="example-look" aria-labelledby="look-title" hidden>
+  <h2 id="look-title" data-en="One look, four tools">一套毛色，四种玩法。</h2>
+  <p data-en="Pick an example. In Studio, adjust the colors, then try the avatar, pet, pattern or sign.">挑一只试用兽设。到联动页改名字和配色，打开桌宠、电子兽崽、印花或灯牌。</p>
+  <div class="looks">
+    <button id="amber" aria-pressed="true"><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><use href="#fox"/></svg><strong data-en="Apricot · Fox">杏子 · 赤狐</strong><span class="swatch" aria-hidden="true"></span></button>
+    <button id="mint" aria-pressed="false"><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><use href="#cat"/></svg><strong data-en="Mint · Snow leopard">薄荷 · 雪豹</strong><span class="swatch" aria-hidden="true"></span></button>
+  </div>
+  <output id="picked"></output>
+  <p data-en="The avatar keeps the expression. The sign uses a similar preset. Pet visits leave existing progress alone. Links contain the sample settings.">桌宠会带上嘴型，灯牌匹配接近的内置配色。兽崽以访客身份串门，自己的进度保留。链接带有试用设定。</p>
+  <div class="actions">
+    <a id="studio" class="btn main" href="../studio/" data-en="Take this look to Studio ↗">带着这套设定去联动 ↗</a>
+    <a class="btn" href="../?app=studio#feedback" data-en="Give feedback">反馈联动体验</a>
+  </div>
+</section>
+<section id="example-beads" aria-labelledby="bead-title" hidden>
+  <h2 id="bead-title" data-en="How many beads do you still need?">算算这个色号还缺几颗。</h2>
+  <p data-en="Try two beads per piece and make three. Allow 10% extra, round up, then subtract what you have.">比如一份用两颗，做三份。加 10% 备用量，往上取整，再扣掉已有库存。</p>
+  <div class="form">
+    <label><span data-en="Beads per piece">每份用量（颗）</span><input id="units" type="number" inputmode="numeric" min="1" max="100000" value="2"></label>
+    <label><span data-en="Copies · 1–100">份数 · 1–100</span><input id="copies" type="number" inputmode="numeric" min="1" max="100" value="3"></label>
+    <label><span data-en="Extra % · 0–50">备用量 % · 0–50</span><input id="extra" type="number" inputmode="numeric" min="0" max="50" value="10"></label>
+    <label><span data-en="In stock">已有库存（颗）</span><input id="stock" type="number" inputmode="numeric" min="0" max="99999999" value="5"></label>
+    <label><span data-en="Beads per bag (optional)">每包颗数（选填）</span><input id="bag" type="number" inputmode="numeric" min="1" max="100000" placeholder="500"></label>
+  </div>
+  <div class="metrics"><output id="needed"></output><button class="link" id="defaults" data-en="Reset">还原示例</button></div>
+  <p data-en="For more than one color, open PawPixel and draw or import a pattern. The numbers here stay on this page.">有多个色号时，去拼豆工坊画图或导入参考图，按色号算整张图的用量。这里的试算数字只留在本页。</p>
+  <div class="actions">
+    <a class="btn main" href="../pawpixel/" data-en="Open PawPixel ↗">打开拼豆工坊 ↗</a>
+    <a class="btn" href="../?app=pawpixel#feedback" data-en="Give feedback">反馈补货体验</a>
+  </div>
+</section>
+<footer>
+  <a id="back" href="../" data-en="← All 11 tools">← 全部 11 个工具</a>
+  <span data-en="The copied link opens this example with defaults.">复制入口只分享示例，不带你的修改。</span>
+</footer>
+<noscript>试算需要开启 JavaScript。也可直接<a href="../furkit/#furselect">打开毛选片</a>。</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const english=new URLSearchParams(location.search).get('lang')==='en'
+const t=(zh,en)=>english?en:zh
+if(english) {
+  document.documentElement.lang='en'
+  document.title='Try a furry tool · LingXi Furry'
+  for(const el of document.querySelectorAll('[data-en]'))el.textContent=el.dataset.en
+  for(const id of ['back','home'])$(id).href='../?lang=en'
+  for(const el of document.querySelectorAll('a[href*="app="]')) {
+    const url=new URL(el.href)
+    url.searchParams.set('lang','en')
+    el.href=url.href
+  }
+}
+const topics=['picks','look','beads']
+const where=()=>topics.includes(location.hash.slice(1))?location.hash.slice(1):'picks'
+function show(){
+  const tab=where()
+  for(const id of topics) {
+    const nav=document.querySelector('nav a[href="#'+id+'"]')
+    if(tab===id)nav.setAttribute('aria-current','page')
+    else nav.removeAttribute('aria-current')
+    $('example-'+id).hidden=tab!==id
+  }
+  $('lang').href=(english?'./':'?lang=en')+'#'+tab
+  $('status').textContent=''
+  $('url').hidden=true
+}
+addEventListener('hashchange',show)
+show()
+$('copy').onclick=async()=>{
+  const url=new URL('./',location.href)
+  if(english)url.searchParams.set('lang','en')
+  url.hash=where()
+  try{
+    await navigator.clipboard.writeText(url.href)
+    $('status').textContent=t('已复制这个示例的入口。','Link copied.')
+    $('url').hidden=true
+  }catch{
+    $('url').value=url.href
+    $('url').hidden=false
+    $('url').select()
+    $('status').textContent=t('请手动复制链接。','Please copy the link manually.')
+  }
+}
+const picks=['A1','A2','B1','B2']
+const on=id=>$(id).getAttribute('aria-pressed')==='true'
+const shots=[['A','B'],['A'],['B']]
+const groupsOf=()=>shots.map((group,i)=>group.filter(id=>on(id+(i===0?1:2))))
+function update(){
+  const selected=groupsOf()
+  const edit=selected.filter(x=>x.length).length
+  const send=selected.flat().length
+  $('totals').textContent=t(edit+' 张待修 · 按人返图 '+send+' 份',edit+' to edit · '+send+' to deliver')
+}
+for(const id of picks){
+  const who=id[0]+' '+(id[0]==='A'?t('狐狸','Fox'):t('雪豹','Snow leopard'))
+  $(id).setAttribute('aria-label',who+' 00'+id[1]+' '+(id[1]==='1'?t('合照','Together'):t('单人','Portrait')))
+  $(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(!on(id)));update()}
+}
+$('reset').onclick=()=>{
+  for(const id of picks)$(id).setAttribute('aria-pressed',String(id==='A1'||id==='B2'))
+  update()
+}
+update()
+$('download').onclick=()=>{
+  const selected=groupsOf()
+  const groups=['A','B'].map((id,i)=>({
+    id,name:t('测试','Test ')+id,characterName:'',maker:'',color:i?'#cc7900':'#047857',
+    notes:'',contacts:[],permission:'ask',status:'selecting',
+    replyInput:[1,2].filter(n=>on(id+n)).map(n=>'00'+n).join(' '),
+  }))
+  const photos=shots.map((groupIds,i)=>{
+    const stem='DSC_0'+(i+1)+'0'
+    const pickedBy=selected[i]
+    return {stem,jpgName:stem+'.jpg',directory:'cam',rawNames:[],rawFormats:[],index:i+1,code:'00'+(i+1),
+      groupIds,selected:pickedBy.length>0,pickedBy,manualPick:false,lastModified:1748000000000+i}
+  })
+  const data={version:2,savedAt:new Date().toISOString(),eventName:t('合照练习','Practice'),photographer:'',
+    sortMode:'name-asc',numbering:{startAt:1,prefix:'',minDigits:3},groups,photos}
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  link.download='practice.furselect.json'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+const looks={
+  amber:{v:1,name:t('杏子','Apricot'),species:'fox',expression:'smile',colors:['#ffae53','#fff3d3','#4e3350','#4e3350','#fc7881']},
+  mint:{v:1,name:t('薄荷','Mint'),species:'snowleopard',expression:'blep',colors:['#81e5ce','#edfffa','#13798a','#3073b0','#e98ba8']}
+}
+function wear(key){
+  for(const id of Object.keys(looks))$(id).setAttribute('aria-pressed',String(id===key))
+  const preset=looks[key]
+  const token=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(preset))))
+    .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+  $('studio').href='../studio/'+(english?'?lang=en':'')+'#v1='+token
+  $('picked').textContent=preset.name+' · '+preset.colors[0].toUpperCase()+' · '+
+    (key==='amber'?t('微笑','Smile'):t('吐舌','Tongue out'))
+}
+for(const [id,look] of Object.entries(looks)){
+  for(const color of look.colors){
+    const swatch=document.createElement('i')
+    swatch.style.background=color
+    $(id).querySelector('.swatch').append(swatch)
+  }
+  $(id).onclick=()=>wear(id)
+}
+wear('amber')
+
+const fields=[...document.querySelectorAll('.form input')]
+function calculate(){
+  let problem=''
+  for(const f of fields){
+    const optional=f.id==='bag'&&!f.value&&!f.validity.badInput
+    const valid=optional||(/^\d+$/.test(f.value)&&f.validity.valid)
+    f.setAttribute('aria-invalid',String(!valid))
+    if(!valid&&!problem)problem=f.labels[0].textContent.trim()+t(' 请填整数 ',' · enter an integer ')+f.min+'–'+f.max
+  }
+  if(problem){$('needed').textContent=problem;return}
+  const [units,copies,extra,stock,bag]=fields.map(f=>Number(f.value))
+  const need=Math.ceil(units*copies*(100+extra)/100)
+  const gap=Math.max(0,need-stock)
+  const bags=bag?Math.ceil(gap/bag):0
+  const left=stock+bags*bag-need
+  $('needed').textContent=t('需备 '+need+' 颗 · 还缺 '+gap+' 颗','Need '+need+' · Short '+gap)+
+    (bag?t(' · 买 '+bags+' 包 · 余 '+left+' 颗',' · Buy '+bags+' bags · '+left+' left'):'')
+}
+for(const f of fields)f.addEventListener('input',calculate)
+$('defaults').onclick=()=>{for(const f of fields)f.value=f.defaultValue;calculate()}
+calculate()
+</script>
+</body>
+</html>

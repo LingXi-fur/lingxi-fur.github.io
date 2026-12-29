@@ -177,7 +177,9 @@
       <section class="hero">
         <div class="hero-badge" id="heroBadge">免费开源 · 免登录 · 在你的设备上处理</div>
         <h1 id="heroTitle">今天想给毛毛做点什么？</h1>
-        <p id="heroDesc">拍摄返图、做一张兽设色卡，或是安排下一次兽聚。手机和电脑打开就能用。</p>
+        <p><span id="heroDesc">拍摄返图、做一张兽设色卡，或是安排下一次兽聚。手机和电脑打开就能用。</span>
+          <a id="trial" href="./try/" style="display:inline-flex;align-items:center;color:#fcd34d;font-weight:750;text-decoration:underline;text-underline-offset:4px;min-height:36px">试试三个例子 →</a>
+        </p>
         <div id="tasks"></div>
       </section>
 
@@ -554,8 +556,8 @@
       }
       $('btnCopyDiag').onclick=()=>copyText($('diagPreview').textContent)
       const intro=()=>t(
-        '我做了 11 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，回家可以做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色就能做桌宠、兽崽、壁纸和灯牌。手机电脑直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
-        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona in four apps. No account needed.\nhttps://lingxi-fur.github.io/\nFeedback → https://lingxi-fur.github.io/#feedback')
+        '我做了 11 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，回家可以做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色就能做桌宠、兽崽、壁纸和灯牌。手机电脑直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n直接试试合照返图、兽设联动和拼豆补货 → https://lingxi-fur.github.io/try/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
+        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona in four apps. No account needed.\nhttps://lingxi-fur.github.io/\nTry photos, palettes and beads → https://lingxi-fur.github.io/try/?lang=en\nFeedback → https://lingxi-fur.github.io/#feedback')
       $('btnShareHub').onclick=()=>copyText(intro())
       $('btnNative').hidden=!navigator.share
       $('btnNative').onclick=async()=>{
@@ -563,7 +565,7 @@
         catch(e){ if(e.name!=='AbortError')await copyText($('diagPreview').textContent) }
       }
       const language={
-        navFeedback:['反馈','Feedback'],btnShareHub:['复制介绍','Copy intro'],btnLang:['EN','中文'],
+        trial:['试试三个例子 →','Try three examples →'],navFeedback:['反馈','Feedback'],btnShareHub:['复制介绍','Copy intro'],btnLang:['EN','中文'],
         heroBadge:['免费开源 · 免登录 · 在你的设备上处理','Open source · No account · Local processing'],
         heroTitle:['今天想给毛毛做点什么？','What would you like to make?'],
         heroDesc:['拍摄返图、做一张兽设色卡，或是安排下一次兽聚。手机和电脑打开就能用。','Deliver photos, make a palette card or plan your next convention on any device.'],
@@ -580,6 +582,7 @@
       }
       function render() {
         document.documentElement.lang=t('zh-CN','en')
+        $('trial').href=t('./try/','./try/?lang=en')
         for(const [id,labels] of Object.entries(language))$(id).textContent=t(...labels)
         $('query').placeholder=t('搜工具或用途，如选片、拼豆、行李','Find picks, beads, packing lists, signs...')
         $('query').setAttribute('aria-label',t('查找工具','Find a tool'))

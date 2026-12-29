@@ -1,6 +1,6 @@
 # LingXi Furry
 
-[打开工具站](https://lingxi-fur.github.io/) · [兽设联动](https://lingxi-fur.github.io/studio/) · [反馈与建议](https://lingxi-fur.github.io/#feedback)
+[打开工具站](https://lingxi-fur.github.io/) · [三个上手练习](https://lingxi-fur.github.io/try/) · [兽设联动](https://lingxi-fur.github.io/studio/) · [反馈与建议](https://lingxi-fur.github.io/#feedback)
 
 这是一个用原生 HTML、CSS 和 JavaScript 实现的静态导航站。搜索用途或项目名，可以直接打开具体工具。
 
@@ -23,6 +23,14 @@
 从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可打开桌宠舞台、访客兽崽、印花和灯牌。桌宠会带入自选嘴型，兽崽先以访客身份打开，印花沿用选定颜色，灯牌会匹配接近的内置配色。
 
 公开链接的片段里包含可读设定，收到链接的人都能看到。请不要放入联系方式。这里不需要账号或后端，导入设定只影响当前页面。
+
+## 转给第一次来的朋友
+
+- [合照返图](https://lingxi-fur.github.io/try/#picks)让 A、B 各选两张小样，看看去重后的待修张数和按人返图份数。可以下载当前练习工程，到新开的无痕窗口导入毛选片核对。工程只含虚构分组、文件名和选择记录。
+- [试用兽设](https://lingxi-fur.github.io/try/#look)从杏子和薄荷里挑一个，带到联动页打开其他工具。
+- [拼豆补货](https://lingxi-fur.github.io/try/#beads)填每份用量、制作份数、备用量和库存。还可以按每包颗数算采购包数及余量。
+
+试用链接只保留语言和选择的练习。所有计算都在浏览器内完成，首页不预先加载练习。
 
 ## 出发前试一遍
 
