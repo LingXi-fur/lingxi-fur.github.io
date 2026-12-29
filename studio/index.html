@@ -147,7 +147,7 @@ for(const [id,title,app,desc,path] of cards){
  $('dest').append(box)
  $('copy-'+id).onclick=()=>copy(id,title)
 }
-$('dest').insertAdjacentHTML('beforeend','<p class="note">表情用于这里的配色卡。各工具会读取支持的设定，实际造型以打开后的效果为准。</p>')
+$('dest').insertAdjacentHTML('beforeend','<p class="note">桌宠会带上你选的嘴型，其他工具会读取各自支持的配色和设定。</p>')
 const token=obj=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(obj)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 const root=location.protocol==='file:'?'https://lingxi-fur.github.io/':location.origin+'/'
 const lamps=[['cyber','#22d3ee','#ec4899'],['amber','#fbbf24','#f97316'],['mint','#5eead4','#38bdf8'],['violet','#c084fc','#6366f1'],['sakura','#f9a8d4','#fb7185'],['lime','#a3e635','#22d3ee'],['white','#ffffff','#cbd5e1']]
@@ -200,7 +200,7 @@ function refresh(){
  for(const id of ['save','share','png'])$(id).disabled=!ok
  active=ok?model:null
  if(!ok){note(tr('请去掉特殊符号，昵称最多 14 个字符。','Use a short public name without markup.'));return}
- const profile={name:n,species:sp,primaryColor:p,secondaryColor:s,earInnerColor:a,leftEyeColor:l,rightEyeColor:r,noseColor:'#163642',accentColor:a,accessory:'scarf',deskProp:'camera',showCheekTufts:true,showBlush:true,showNameplate:true}
+ const profile={name:n,species:sp,mouthStyle:expression,primaryColor:p,secondaryColor:s,earInnerColor:a,leftEyeColor:l,rightEyeColor:r,noseColor:'#163642',accentColor:a,accessory:'scarf',deskProp:'camera',showCheekTufts:true,showBlush:true,showNameplate:true}
  $('pawtuber').href=root+'pawtuber/?stage=1&bg=cream-desk#p='+token(profile)
  $('pawgotchi').href=root+'pawgotchi/#pet='+token({n,s:sp==='snowleopard'?'leopard':sp,f:p,a,l,r,h:'ice-cyan',e:0,b:0})
  $('furweave').href=root+'furweave/#w='+token({m:{dragon:'scales',fox:'fox',bunny:'ribbon',shiba:'paw',snowleopard:'leopard',redpanda:'argyle'}[sp],l:'brick',b:s,1:p,2:l,3:a,t:184,z:70,r:0,f:0,s:3217})
@@ -309,7 +309,7 @@ if(en){
  Array.from($('expression').options).forEach((o,i)=>o.textContent=['Species default','Smile','Blep','Surprised','Fangs','Pout'][i])
  const strings={'expression-label':'Expression','copy-palette':'Copy colors',share:'Copy profile link',png:'Download PNG',save:'Export profile',open:'Import profile',privacy:'Links and files contain only public name, species, expression and five colors. Anyone with the link can read it. Keep contact details out. No photos or personal saves are transferred.'}
  for(const [id,value] of Object.entries(strings))$(id).textContent=value
- write('.note','Expressions appear on the palette card. Each destination uses its own artwork and supported settings.')
+ write('.note','PawTuber follows your mouth choice. Other tools use their supported colors and settings.')
  const english=[['Desk pet','A scarf, a camera and an interactive stage.'],['Pet visit','Visit as a guest without replacing your pet.'],['Print design','Turn your palette into a matching seamless pattern.'],['LED sign','An approximate palette and your name. Mic off by default.']]
  cards.forEach(([id],i)=>{
   const tile=$(id).closest('article')

@@ -7,26 +7,32 @@
 | 想做什么 | 去哪里 |
 | --- | --- |
 | 现场亮码、选片返图、排日程、印无料 | [FurKit](https://lingxi-fur.github.io/furkit/) |
-| 拍立得与人生四格 | [PawSnap](https://lingxi-fur.github.io/pawsnap/) |
-| 约稿参考和画板 | [PawBoard](https://lingxi-fur.github.io/pawboard/) |
-| 像素、动图和拼豆 | [PawPixel](https://lingxi-fur.github.io/pawpixel/) |
-| 无缝印花和壁纸 | [FurWeave](https://lingxi-fur.github.io/furweave/) |
-| 电子兽崽 | [PawGotchi](https://lingxi-fur.github.io/pawgotchi/) |
-| 现场灯牌 | [PawGlow](https://lingxi-fur.github.io/pawglow/) |
-| 直播挂件和桌宠 | [PawTuber](https://lingxi-fur.github.io/pawtuber/) |
-| 双面闪卡和打印 | [FurDex](https://lingxi-fur.github.io/furdex/) |
-| 拍照姿势和破冰游戏 | [FurSoul](https://lingxi-fur.github.io/fursoul/) |
-| 节奏创作 | [PawBeats](https://lingxi-fur.github.io/pawbeats/) |
+| 逐格调构图、保留完整毛耳、冲印人生四格 | [PawSnap](https://lingxi-fur.github.io/pawsnap/) |
+| 整理约稿需求、排除私密参考、交付色板 | [PawBoard](https://lingxi-fur.github.io/pawboard/) |
+| 像素动图、拼豆库存和补货清单 | [PawPixel](https://lingxi-fur.github.io/pawpixel/) |
+| 无缝印花和自定义尺寸壁纸 | [FurWeave](https://lingxi-fur.github.io/furweave/) |
+| 电子兽崽串门、备份和恢复 | [PawGotchi](https://lingxi-fur.github.io/pawgotchi/) |
+| 现场多行灯牌和静态 PNG | [PawGlow](https://lingxi-fur.github.io/pawglow/) |
+| 自选嘴型的直播挂件和表情包 | [PawTuber](https://lingxi-fur.github.io/pawtuber/) |
+| 双面闪卡混排和含图备份 | [FurDex](https://lingxi-fur.github.io/furdex/) |
+| 拍照姿势和破冰游戏 | [FurSoul](https://lingxi-fur.github.io/fursoul/#pose) |
+| 节奏创作和无声排练 | [PawBeats](https://lingxi-fur.github.io/pawbeats/?practice=1) |
 
 ## 一份兽设，四种玩法
 
-从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可打开桌宠舞台、访客兽崽、印花和灯牌。每个工具只使用它支持的字段，灯牌会匹配最接近的内置配色。
+从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可打开桌宠舞台、访客兽崽、印花和灯牌。桌宠会带入自选嘴型，兽崽先以访客身份打开，印花沿用选定颜色，灯牌会匹配接近的内置配色。
 
 公开链接的片段里包含可读设定，收到链接的人都能看到。请不要放入联系方式。这里不需要账号或后端，导入设定只影响当前页面。
 
+## 出发前试一遍
+
+1. [选片](https://lingxi-fur.github.io/furkit/#furselect)试一张合照。两位朋友都要它时，修片只看一次，返图要给两个人。
+2. [动作转盘](https://lingxi-fur.github.io/fursoul/#pose=2&sit=1&touch=0)选双人坐姿，打开无接触筛选。抽两条加进清单并保存。
+3. 用[反馈单](https://lingxi-fur.github.io/#feedback)告诉我卡在哪一步。可以直接复制文字，或登录 GitHub 公开提交。请别把照片、联系人和取件码贴进反馈。
+
 ## 可以直接转发
 
-做了一组免费的 Furry 小工具。兽聚现场可以亮码，回家按人选片、核对返图。也能用同一份兽设做桌宠、印花和灯牌。手机电脑打开就能用，免注册。
+我做了 11 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，回家可以做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色就能做桌宠、兽崽、壁纸和灯牌。手机电脑直接打开，不用注册。
 
 [来玩](https://lingxi-fur.github.io/) · [告诉我哪里不顺手](https://lingxi-fur.github.io/#feedback)
 
