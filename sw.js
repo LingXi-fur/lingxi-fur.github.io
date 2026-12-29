@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lingxi-hub-v4'
+const CACHE_NAME = 'lingxi-hub-v5'
 self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(
@@ -7,19 +7,29 @@ self.addEventListener('install', (e) => {
 })
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((key) => /^lingxi-hub-v[0-9]+$/.test(key) && key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   )
 })
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return
   const u = new URL(e.request.url)
-  if (u.origin !== self.location.origin || u.pathname !== '/' && !u.pathname.startsWith('/index') && !u.pathname.endsWith('favicon.svg') && !u.pathname.endsWith('manifest.webmanifest')) return
+  const allowed = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest']
+  if (u.origin !== self.location.origin || !allowed.includes(u.pathname)) return
+  const path = u.pathname === '/' ? '/index.html' : u.pathname
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        if (res.ok) caches.open(CACHE_NAME).then((c) => c.put(e.request, res.clone()))
-        return res
+        if (!res.ok || res.redirected || u.search) return res
+        const copy = res.clone()
+        return caches.open(CACHE_NAME).then(c => c.put(path, copy)).catch(() => {}).then(() => res)
       })
-      .catch(() => caches.match(e.request)),
+      .catch(() => caches.match(path, { cacheName: CACHE_NAME })),
   )
 })
