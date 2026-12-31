@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lingxi-hub-v8'
+const CACHE_NAME = 'lingxi-hub-v9'
 self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(
@@ -20,7 +20,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return
   const u = new URL(e.request.url)
-  const allowed = ['/', '/index.html', '/studio/', '/studio/index.html', '/try/', '/try/index.html', '/favicon.svg', '/manifest.webmanifest']
+  const allowed = ['/', '/index.html', '/studio/', '/studio/index.html', '/try/', '/try/index.html',
+    '/try/art/together.webp', '/try/art/apricot.webp', '/try/art/mint.webp',
+    '/favicon.svg', '/manifest.webmanifest']
   if (u.origin !== self.location.origin || !allowed.includes(u.pathname)) return
   const path = u.pathname === '/' ? '/index.html' : u.pathname.replace(/^\/(studio|try)\/index\.html$/, '/$1/')
   e.respondWith(

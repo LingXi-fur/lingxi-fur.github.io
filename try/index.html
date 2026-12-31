@@ -12,10 +12,9 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--muted:#b0b5c8;--line:#363a50;--gold:#ffc562;--mint:#70dfc2}
 body{margin:0;min-height:100vh;color:#faf9fc;background:#0e101a;font:16px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
-main{width:min(860px,100% - 32px);margin:auto;padding:20px 0 40px}
+main{width:min(860px,100% - 32px);margin:auto;padding:16px 0 40px}
 header,footer,nav,.row,.actions,.slot,.metrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 header,footer,.row,.metrics{justify-content:space-between}
-header{padding-bottom:16px;border-bottom:1px solid var(--line)}
 a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 input,button,.btn,nav a,.home,summary{min-height:44px}
 button,.btn,nav a,.home,summary{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.4}
@@ -24,27 +23,85 @@ button:hover,.btn:hover,nav a:hover{border-color:var(--gold)}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .home{font-weight:850;letter-spacing:-.025em;font-size:17px}
 .home svg{width:31px;height:31px}
-h1,h2,p{margin:0}
-h1{margin-top:28px;font-size:clamp(26px,5vw,40px);letter-spacing:-.04em;line-height:1.25}
-h2{font-size:clamp(20px,4vw,27px);letter-spacing:-.025em;line-height:1.3}
+h1,p{margin:0}
+h1{font-size:clamp(20px,4vw,27px);letter-spacing:-.025em;line-height:1.3}
 p,footer,.small{font-size:14px;color:var(--muted)}
-.lead{margin:10px 0 22px}
-nav{margin-bottom:13px;gap:8px;align-items:stretch}
+nav{margin:12px 0;gap:8px;align-items:stretch}
 nav a{flex:1;min-width:0;padding-inline:7px;color:#d0d4de}
 nav [aria-current]{background:#fff0ca;color:#311e07;border-color:#fff0ca}
 section{border:1px solid var(--line);border-radius:24px;background:#151825;padding:clamp(16px,3.8vw,32px)}
 section>p{margin-top:10px}
 .frames,.people,.form,.looks{display:grid;gap:12px;margin:20px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-.frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-figure{margin:0;padding:12px 0 8px;text-align:center;background:#242b3c;border-radius:16px}
-figure:first-child{background:#273c43}
-figure svg{display:block;width:100%;max-height:116px;aspect-ratio:1.5}
-figcaption{font-weight:650;font-size:14px;color:#e9e9f8;margin-top:8px}
+.album-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.album-title span{font-size:13px;color:var(--muted)}
+.frames{grid-template-columns:minmax(0,2.04fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;aspect-ratio:2/1}
+.shot{position:relative;background:#252936;min-height:0;min-width:0;padding:0;border:0;overflow:hidden;display:block;text-align:left;cursor:zoom-in}
+.shot:first-child{grid-row:span 2}
+.shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 10%}
+.shot:hover{box-shadow:0 0 0 2px var(--gold)}
+.shot span{position:absolute;bottom:8px;left:8px;background:#fff6e9;color:#4e332b;border-radius:6px;padding:3px 8px;font-size:13px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.shot:last-child span{left:auto;right:8px;background:#e4f9f1;color:#144638}
+.shot:nth-child(2) span{background:#ffead8;color:#6b301c}
+.shot img:not([src]){visibility:hidden}
+.shot.broken img,.looks .broken img{visibility:hidden}
+.shot.broken::after{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;padding-bottom:13px;font-size:12px;color:var(--muted)}
+.looks img{display:block;width:100%;aspect-ratio:4/3;height:auto;border-radius:8px}
+.looks button{min-width:0;align-items:center;flex-direction:column;padding:8px}
+.looks strong{font-size:clamp(14px,2vw,17px);padding-block:2px}
+.looks [aria-pressed=true],.slot [aria-pressed=true],.viewer-options [aria-pressed=true]{background:#0d3935;border-color:var(--mint);color:#a0f5df}
+.looks [aria-pressed=true] strong:before{content:"✓ "}
+.viewer{padding:0;width:min(95vw,960px);max-width:none;background:#10131c;border-radius:18px;border:1px solid #40475d;color:inherit;overscroll-behavior:contain}
+.viewer::backdrop{background:rgb(4 6 13 / 90%)}
+.viewer .row{padding:9px 14px}
+.viewer .row strong{font-size:16px}
+.viewer button{font-size:14px;min-width:44px;padding:8px 12px}
+.viewer .canvas{position:relative;background:#080a10;display:grid;place-items:center;touch-action:pan-y pinch-zoom}
+.canvas img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;max-height:68vh;max-height:68dvh}
+.canvas img:not([src]){visibility:hidden}
+#preview-alt{position:absolute;max-width:35ch;text-align:center;line-height:1.8;padding:0 12px}
+.viewer .lower{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px}
+.viewer .lower>button{font-size:24px;padding:0}
+.viewer-options{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.viewer-options button::before{content:"+"}
+.viewer-options [aria-pressed=true]::before{content:"✓"}
+.viewer-note{min-height:32px;padding:0 12px 12px;text-align:center;font-size:13px}
+html:has(.viewer[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .slot button,.viewer-options button,.looks button{transition:background-color .14s,border-color .14s,color .14s}
+}
+@media(max-width:540px){
+  .album-title h1{font-size:19px}
+  .album-title span{font-size:12px}
+  .frames{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;aspect-ratio:auto}
+  .shot{aspect-ratio:4/3;width:100%;border-radius:8px}
+  .shot:first-child{grid-row:auto;grid-column:span 2}
+  .shot:last-child span{right:4px}
+  .shot span{font-size:12px;bottom:4px;left:4px;padding:2px 5px;border-radius:4px}
+  .shot:first-child span{font-size:12px;bottom:7px;left:7px;padding:3px 7px}
+  .viewer .lower{padding:9px 7px;gap:5px}
+  .viewer-options{gap:5px}
+  .viewer-options button{padding-inline:7px;font-size:13px;gap:4px}
+  .viewer .row{padding:8px}
+  .viewer .row strong{font-size:14px}
+}
+@media(min-width:545px) and (max-height:500px) and (orientation:landscape){
+  .viewer[open]{display:grid;width:min(96vw,124vh + 222px);max-height:96vh;grid-template-columns:minmax(0,1fr) 222px;grid-template-rows:auto 1fr auto}
+  .viewer .canvas{grid-column:1;grid-row:1/-1;min-width:0}
+  .canvas img{max-height:93vh}
+  .viewer .row{flex-wrap:nowrap;padding:10px}
+  .viewer .row strong{font-size:14px}
+  .viewer .lower{grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+  .viewer-options{grid-row:1;grid-column:1/-1}
+  .viewer-options button{width:100%}
+  .viewer-note{padding:12px}
+}
 .people>div{min-width:0}
+.people strong{font-size:15px}
+.people>div:first-child strong{color:#ffbf96}
+.people>div:last-child strong{color:#a5e9da}
 .slot{margin-top:8px;gap:6px;align-items:stretch}
 .slot button{flex:1;padding:7px;font-size:14px;display:block}
 .slot button span{display:block;font-weight:450;font-size:13px}
-[aria-pressed=true]{color:#092821;background:var(--mint);border-color:var(--mint)}
 [aria-pressed=true] b:before{content:"✓ "}
 .metrics{border-block:1px solid var(--line);padding:15px 0;gap:6px}
 output{overflow-wrap:anywhere;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mint);font-size:clamp(17px,3vw,21px)}
@@ -59,22 +116,20 @@ details p{max-width:62ch}
 label{font-size:14px;color:#d8d9e7}
 input{display:block;width:100%;min-width:0;margin-top:5px;color:#fff;font-size:18px}
 input[aria-invalid=true]{border-color:#ffae8a}
-.looks button{flex-direction:column;padding:14px 5px}
-.swatch{display:flex;width:88%;height:38px;border-radius:9px;overflow:hidden}
+.swatch{display:flex;width:100%;height:24px;border-radius:6px;overflow:hidden}
 .swatch i{flex:1}
 footer{margin-top:20px}footer a{display:inline-flex;align-items:center;min-height:44px}
 #url{font-size:16px}
 [hidden]{display:none!important}
 @media(max-width:540px){
 main{width:calc(100% - 24px);padding-top:10px}
-header{gap:6px;padding-bottom:9px}.home{font-size:15px}.home svg{width:26px;height:26px}
+header{gap:6px}.home{font-size:15px}.home svg{width:26px;height:26px}
 header button,header a.btn,nav a{font-size:14px;padding:7px}.actions a{flex:auto;font-size:14px;padding:10px}
-h1{margin-top:20px}section{border-radius:18px}
+section{border-radius:18px}
 .people{grid-template-columns:1fr;gap:9px}.people>div{display:flex;align-items:center;gap:10px}.people strong{flex:0 0 58px}
 html[lang=en] .people strong{flex-basis:76px;font-size:14px}
 .slot{margin:0;flex:1}.slot button{min-width:0;padding-inline:4px}
-figure{padding:6px 0;border-radius:10px}figcaption{margin-top:3px;font-size:12px}
-.frames,.people{margin:15px 0}.frames{gap:5px}
+.frames,.people{margin:12px 0}.metrics{padding:8px 0}
 }
 </style>
 </head>
@@ -86,47 +141,37 @@ figure{padding:6px 0;border-radius:10px}figcaption{margin-top:3px;font-size:12px
 </header>
 <p id="status" role="status"></p>
 <input readonly hidden id="url" aria-label="Link">
-<h1 data-en="Try a furry tool">选一件小事试试</h1>
-<p class="lead" data-en="Three hands-on examples. No account or photos needed. Your inputs stay on this page.">不用注册，也不用准备照片。下面的小练习只在当前页面计算。</p>
-<nav aria-label="Examples">
+<nav aria-label="试用项目">
   <a href="#picks" data-en="Photos">合照返图</a>
   <a href="#look" data-en="Fursona">兽设联动</a>
   <a href="#beads" data-en="Beads">拼豆补货</a>
 </nav>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <g id="fox" stroke="#442339" stroke-width="2.8" stroke-linejoin="round">
-      <path fill="#ffae53" d="M11 50 6 10Q5 3 12 6L36 22Q50 18 64 22L88 6Q95 3 94 10L89 50 96 62Q52 108 4 62Z"/>
-      <path fill="#fc7881" stroke="none" d="M15 15 31 26 17 38M85 15 69 26 83 38"/>
-      <path fill="#fff3d3" stroke="none" d="M7 62Q29 51 50 65Q71 51 93 62Q50 106 7 62"/>
-      <path d="M22 50Q29 41 35 50M65 50Q72 41 78 50M38 68Q49 80 62 67" fill="none" stroke-linecap="round"/>
-      <path d="M45 60H55L50 64Z" fill="#442339"/>
-    </g>
-    <g id="cat" stroke="#143647" stroke-width="2.7" stroke-linejoin="round">
-      <path d="M12 39Q-5 28 11 10Q27 -3 39 19Q50 17 61 19Q73 -3 89 10Q105 28 88 39Q111 89 50 87Q-11 89 12 39Z" fill="#81e5ce"/>
-      <path d="M18 27Q9 17 21 14Q27 14 29 22M82 27Q91 17 79 14Q73 14 71 22" stroke="none" fill="#e98ba8"/>
-      <g stroke="#197d77" stroke-width="3.8" fill="none" stroke-linecap="round">
-        <path d="M17 42q0-5 6-6M82 42q0-5-6-6M14 56q3-4 6-3M86 56q-3-4-6-3M16 66l3 3M84 66l-3 3"/>
-      </g>
-      <ellipse cx="50" cy="67" rx="25" ry="17" stroke="none" fill="#edfffa"/>
-      <path fill="#143647" d="M43 57Q50 53 57 57L50 62Z M36 30 42 27 45 33Z M57 34 59 27 65 29Z"/>
-      <path d="M22 49Q27 58 34 46M71 46Q74 56 80 48M50 62V66M39 65Q44 71 50 66Q57 71 62 65" stroke-linecap="round" fill="none"/>
-      <path d="M46 68Q50 83 57 69" fill="#fd88a9"/>
-    </g>
-  </defs></svg>
 <section id="example-picks" aria-labelledby="picks-title">
-  <h2 id="picks-title" data-en="Two people pick the same photo. Edit it once.">合照两人都要，修一次，发两份。</h2>
-  <p data-en="Try picking 001 for B too. Both get the group photo. Their 002s refer to different portraits.">试着给 B 也选上 001。两人的 001 都是合照，002 则是各自的单人照。</p>
-  <div class="frames">
-    <figure><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#fox" transform="translate(0 5) scale(.84)"/><use href="#cat" transform="translate(66 14) scale(.84)"/></svg><figcaption data-en="001 · Both">001 · 合照</figcaption></figure>
-    <figure><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#fox" x="25" y="4"/></svg><figcaption data-en="002 · A">002 · A 单人</figcaption></figure>
-    <figure><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#cat" x="25" y="4"/></svg><figcaption data-en="002 · B">002 · B 单人</figcaption></figure>
+  <div class="album-title">
+    <h1 id="picks-title" data-en="Apricot and Mint at the park">杏子和薄荷的春游照</h1>
+    <span data-en="Tap to view &amp; pick">点图放大选片</span>
   </div>
+  <div class="frames">
+    <button type="button" class="shot" aria-haspopup="dialog">
+      <img data-art="together" width="528" height="396" alt="杏子挥爪，薄荷歪头，两只贴着脸合影" data-alt="Apricot waves as Mint leans in for a cheek-to-cheek photo" fetchpriority="high">
+      <span data-en="001 · Together">001 · 合照</span>
+    </button>
+    <button type="button" class="shot" aria-haspopup="dialog">
+      <img data-art="apricot" width="272" height="204" alt="赤狐杏子的鼻尖上落了一片柳叶" data-alt="Apricot the fox balances a willow leaf on their nose">
+      <span>A · 002</span>
+    </button>
+    <button type="button" class="shot" aria-haspopup="dialog">
+      <img data-art="mint" width="272" height="204" alt="雪豹薄荷眨着一只眼，捧起小相机" data-alt="Mint the snow leopard winks and holds up a camera">
+      <span>B · 002</span>
+    </button>
+  </div>
+  <p id="tip"></p>
   <div class="people">
-    <div><strong data-en="A · Fox">A 狐狸</strong><div class="slot">
+    <div><strong data-en="A · Apricot">A 杏子</strong><div class="slot">
       <button id="A1" aria-pressed="true"><b>001</b><span data-en="Both">合照</span></button>
       <button id="A2" aria-pressed="false"><b>002</b><span data-en="Portrait">单人</span></button>
     </div></div>
-    <div><strong data-en="B · Snow leopard">B 雪豹</strong><div class="slot">
+    <div><strong data-en="B · Mint">B 薄荷</strong><div class="slot">
       <button id="B1" aria-pressed="false"><b>001</b><span data-en="Both">合照</span></button>
       <button id="B2" aria-pressed="true"><b>002</b><span data-en="Portrait">单人</span></button>
     </div></div>
@@ -143,11 +188,11 @@ figure{padding:6px 0;border-radius:10px}figcaption{margin-top:3px;font-size:12px
   </div>
 </section>
 <section id="example-look" aria-labelledby="look-title" hidden>
-  <h2 id="look-title" data-en="One look, four tools">一套毛色，四种玩法。</h2>
+  <h1 id="look-title" data-en="One look, four tools">一套毛色，四种玩法。</h1>
   <p data-en="Pick an example. In Studio, adjust the colors, then try the avatar, pet, pattern or sign.">挑一只试用兽设。到联动页改名字和配色，打开桌宠、电子兽崽、印花或灯牌。</p>
   <div class="looks">
-    <button id="amber" aria-pressed="true"><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><use href="#fox"/></svg><strong data-en="Apricot · Fox">杏子 · 赤狐</strong><span class="swatch" aria-hidden="true"></span></button>
-    <button id="mint" aria-pressed="false"><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><use href="#cat"/></svg><strong data-en="Mint · Snow leopard">薄荷 · 雪豹</strong><span class="swatch" aria-hidden="true"></span></button>
+    <button id="amber" aria-pressed="true"><img data-art="apricot" width="272" height="204" alt=""><strong data-en="Apricot · Fox">杏子 · 赤狐</strong><span class="swatch" aria-hidden="true"></span></button>
+    <button id="mint" aria-pressed="false"><img data-art="mint" width="272" height="204" alt=""><strong data-en="Mint · Snow leopard">薄荷 · 雪豹</strong><span class="swatch" aria-hidden="true"></span></button>
   </div>
   <output id="picked"></output>
   <p data-en="The avatar keeps the expression. The sign uses a similar preset. Pet visits leave existing progress alone. Links contain the sample settings.">桌宠会带上嘴型，灯牌匹配接近的内置配色。兽崽以访客身份串门，自己的进度保留。链接带有试用设定。</p>
@@ -157,7 +202,7 @@ figure{padding:6px 0;border-radius:10px}figcaption{margin-top:3px;font-size:12px
   </div>
 </section>
 <section id="example-beads" aria-labelledby="bead-title" hidden>
-  <h2 id="bead-title" data-en="How many beads do you still need?">算算这个色号还缺几颗。</h2>
+  <h1 id="bead-title" data-en="How many beads do you still need?">算算这个色号还缺几颗。</h1>
   <p data-en="Try two beads per piece and make three. Allow 10% extra, round up, then subtract what you have.">比如一份用两颗，做三份。加 10% 备用量，往上取整，再扣掉已有库存。</p>
   <div class="form">
     <label><span data-en="Beads per piece">每份用量（颗）</span><input id="units" type="number" inputmode="numeric" min="1" max="100000" value="2"></label>
@@ -175,10 +220,30 @@ figure{padding:6px 0;border-radius:10px}figcaption{margin-top:3px;font-size:12px
 </section>
 <footer>
   <a id="back" href="../" data-en="← All 11 tools">← 全部 11 个工具</a>
-  <span data-en="The copied link opens this example with defaults.">复制入口只分享示例，不带你的修改。</span>
+  <span data-en="No sign-in or uploads. Copied links only share the example.">免注册，不用传照片。复制入口只分享示例。</span>
+  <span id="credits" data-en="AI-generated sample illustrations">示例插画由 AI 生成</span>
 </footer>
 <noscript>试算需要开启 JavaScript。也可直接<a href="../furkit/#furselect">打开毛选片</a>。</noscript>
 </main>
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+  <div class="row">
+    <strong id="viewer-title" aria-live="polite"></strong>
+    <button type="button" id="viewer-close" autofocus data-en="Close">关闭</button>
+  </div>
+  <div class="canvas">
+    <img id="preview" alt="">
+    <span id="preview-alt" hidden></span>
+  </div>
+  <div class="lower">
+    <button id="backward" type="button" aria-label="上一张">‹</button>
+    <div id="viewer-options" class="viewer-options">
+      <button type="button" id="pick-A" aria-pressed="false" data-en="Apricot">给杏子</button>
+      <button type="button" id="pick-B" aria-pressed="false" data-en="Mint">给薄荷</button>
+    </div>
+    <button id="forward" type="button" aria-label="下一张">›</button>
+  </div>
+  <p class="viewer-note" id="viewer-note" role="status"></p>
+</dialog>
 <script>
 const $=id=>document.getElementById(id)
 const english=new URLSearchParams(location.search).get('lang')==='en'
@@ -186,6 +251,7 @@ const t=(zh,en)=>english?en:zh
 if(english) {
   document.documentElement.lang='en'
   document.title='Try a furry tool · LingXi Furry'
+  document.querySelector('nav').setAttribute('aria-label','Examples')
   for(const el of document.querySelectorAll('[data-en]'))el.textContent=el.dataset.en
   for(const id of ['back','home'])$(id).href='../?lang=en'
   for(const el of document.querySelectorAll('a[href*="app="]')) {
@@ -196,6 +262,17 @@ if(english) {
 }
 const topics=['picks','look','beads']
 const where=()=>topics.includes(location.hash.slice(1))?location.hash.slice(1):'picks'
+const artUrl=(key,large=false)=>'./art/'+key+(large?'-lg':'')+'.webp'
+function showPhotos(tab){
+  for(const img of $('example-'+tab).querySelectorAll('img[data-art]')){
+    if(img.hasAttribute('src')&&!img.parentNode.classList.contains('broken'))continue
+    if(english&&img.dataset.alt)img.alt=img.dataset.alt
+    img.parentNode.dataset.fallback=t('点图预览','Open photo')
+    img.onload=()=>img.parentNode.classList.remove('broken')
+    img.onerror=()=>img.parentNode.classList.add('broken')
+    img.src=artUrl(img.dataset.art)
+  }
+}
 function show(){
   const tab=where()
   for(const id of topics) {
@@ -204,6 +281,9 @@ function show(){
     else nav.removeAttribute('aria-current')
     $('example-'+id).hidden=tab!==id
   }
+  if($('viewer').open)$('viewer').close()
+  $('credits').hidden=tab==='beads'
+  showPhotos(tab)
   $('lang').href=(english?'./':'?lang=en')+'#'+tab
   $('status').textContent=''
   $('url').hidden=true
@@ -225,6 +305,7 @@ $('copy').onclick=async()=>{
     $('status').textContent=t('请手动复制链接。','Please copy the link manually.')
   }
 }
+const character=id=>id==='A'?t('杏子','Apricot'):t('薄荷','Mint')
 const picks=['A1','A2','B1','B2']
 const on=id=>$(id).getAttribute('aria-pressed')==='true'
 const shots=[['A','B'],['A'],['B']]
@@ -233,10 +314,15 @@ function update(){
   const selected=groupsOf()
   const edit=selected.filter(x=>x.length).length
   const send=selected.flat().length
+  const shared=selected[0].length===2
+  $('tip').textContent=shared
+    ?t('两人都选了 001，修一次就能发两份。002 是各自的单人照。','Both picked 001. Edit it once and send it to both friends. Each 002 is a different portrait.')
+    :t('试试给两人都选上合照 001。两人的 002 是不同的单人照。','Pick 001 for both friends. Each 002 is a different portrait.')
   $('totals').textContent=t(edit+' 张待修 · 按人返图 '+send+' 份',edit+' to edit · '+send+' to deliver')
+  if(viewer.open)syncViewer()
 }
 for(const id of picks){
-  const who=id[0]+' '+(id[0]==='A'?t('狐狸','Fox'):t('雪豹','Snow leopard'))
+  const who=id[0]+' '+character(id[0])
   $(id).setAttribute('aria-label',who+' 00'+id[1]+' '+(id[1]==='1'?t('合照','Together'):t('单人','Portrait')))
   $(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(!on(id)));update()}
 }
@@ -244,11 +330,102 @@ $('reset').onclick=()=>{
   for(const id of picks)$(id).setAttribute('aria-pressed',String(id==='A1'||id==='B2'))
   update()
 }
+// The same four pick buttons drive the album, the preview and the exported project.
+const photos=[...document.querySelectorAll('.shot')]
+const viewer=$('viewer')
+let preview=$('preview')
+const canvas=viewer.querySelector('.canvas')
+const order=['A','B']
+let current=0
+let activeImage
+function syncViewer(){
+  const focused=document.activeElement
+  for(const id of order){
+    const button=$('pick-'+id)
+    button.hidden=!shots[current].includes(id)
+    button.setAttribute('aria-pressed',String(on(id+(current===0?1:2))))
+  }
+  if($('viewer-options').contains(focused)&&focused.hidden){
+    $('pick-'+shots[current][0]).focus({preventScroll:true})
+  }
+  $('viewer-note').textContent=$('totals').textContent
+}
+function displayPhoto(index){
+  current=(index+photos.length)%photos.length
+  const shot=photos[current]
+  const source=shot.querySelector('img')
+  const name=shot.querySelector('span').textContent
+  $('viewer-title').textContent=name+(current?' · '+character(order[current-1]):'')
+  const missing=shot.classList.contains('broken')
+  // A new node keeps previous requests from changing the current photo.
+  const thumb=new Image()
+  thumb.id='preview'
+  thumb.alt=source.alt
+  if(!missing)thumb.src=source.src
+  preview.replaceWith(thumb)
+  preview=thumb
+  $('preview-alt').textContent=source.alt
+  $('preview-alt').hidden=!missing
+  syncViewer()
+  if(!viewer.open)viewer.showModal()
+  // Keep the small photo available on slow or offline connections.
+  if(activeImage)activeImage.removeAttribute('src')
+  const large=new Image()
+  activeImage=large
+  large.onload=()=>{
+    if(activeImage!==large)return
+    large.id='preview'
+    large.alt=source.alt
+    preview.replaceWith(large)
+    preview=large
+    activeImage=null
+    $('preview-alt').hidden=true
+  }
+  large.onerror=()=>{
+    if(activeImage!==large)return
+    activeImage=null
+    $('viewer-title').textContent+=missing?t(' · 加载失败',' · Unavailable'):t(' · 小图',' · Thumbnail')
+  }
+  large.src=artUrl(source.dataset.art,true)
+}
+photos.forEach((photo,index)=>photo.onclick=()=>displayPhoto(index))
+for(const id of order){
+  $('pick-'+id).setAttribute('aria-label',t('给'+character(id)+'选这张','Pick for '+character(id)))
+  $('pick-'+id).onclick=()=>$(id+(current===0?1:2)).click()
+}
+$('viewer-close').onclick=()=>viewer.close()
+viewer.onclose=()=>{
+  if(viewer.open)return
+  if(activeImage)activeImage.removeAttribute('src')
+  activeImage=null
+  preview.removeAttribute('src')
+}
+for(const [id,direction,label] of [['backward',-1,t('上一张','Previous photo')],['forward',1,t('下一张','Next photo')]]){
+  $(id).setAttribute('aria-label',label)
+  $(id).onclick=()=>displayPhoto(current+direction)
+}
+viewer.onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    displayPhoto(current+(e.key==='ArrowLeft'?-1:1))
+  }
+}
+let start
+canvas.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+canvas.addEventListener('touchcancel',()=>{start=null})
+canvas.addEventListener('touchend',e=>{
+  if(!start||e.touches.length)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  const dy=e.changedTouches[0].clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5)displayPhoto(current+(dx<0?1:-1))
+},{passive:true})
 update()
 $('download').onclick=()=>{
   const selected=groupsOf()
   const groups=['A','B'].map((id,i)=>({
-    id,name:t('测试','Test ')+id,characterName:'',maker:'',color:i?'#cc7900':'#047857',
+    id,name:t('测试','Test ')+id,characterName:character(id),maker:'',color:i?'#047857':'#cc7900',
     notes:'',contacts:[],permission:'ask',status:'selecting',
     replyInput:[1,2].filter(n=>on(id+n)).map(n=>'00'+n).join(' '),
   }))
