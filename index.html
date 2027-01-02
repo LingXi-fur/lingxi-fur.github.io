@@ -454,7 +454,7 @@
       const HUB = {id:'hub',zhName:'总站',enName:'Home',emoji:'🐾',url:'https://lingxi-fur.github.io/',repo:'https://github.com/LingXi-fur/lingxi-fur.github.io'}
       const TARGETS = [...APPS, {...HUB,id:'studio',zhName:'兽设联动',enName:'Fursona Studio',url:HUB.url+'studio/'},HUB]
       const tools = [
-        ['studio/','兽设联动','Fursona Studio','一份配色，四种玩法','One palette, four apps','桌宠 兽设 捏脸 色卡 fursona colors'],
+        ['studio/','兽设联动','Fursona Studio','一份配色，七种玩法','One palette, seven apps','桌宠 兽设 捏脸 色卡 像素 闪卡 毛料 fursona colors'],
         ['furkit/#furselect','拍摄与返图','Photo picks','现场亮码，按人选片','Field codes and picks','选片 找人 认领 Lightroom 相机 返图 RAW 摄影 毛摄 合照 挑图 短码 现场码牌 一人一份 交片 收片'],
         ['furkit/#furcon','规划兽聚','Con planner','查撞期，导出日历','Conflicts and calendar','行程 档期 约拍 AA 预算 拼房 活动 ics'],
         ['furkit/#furprint','打印无料','Print sheets','徽章、闪卡排上 A4','Badges and cards on A4','打印 拼版 排版 吧唧 名片'],
@@ -571,8 +571,8 @@
       }
       $('btnCopyDiag').onclick=()=>copyText($('diagPreview').textContent)
       const intro=()=>t(
-        '我做了 11 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，回家可以做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色就能做桌宠、兽崽、壁纸和灯牌。手机电脑直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n直接试试合照返图、兽设联动和拼豆补货 → https://lingxi-fur.github.io/try/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
-        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona in four apps. No account needed.\nhttps://lingxi-fur.github.io/\nTry photos, palettes and beads → https://lingxi-fur.github.io/try/?lang=en\nFeedback → https://lingxi-fur.github.io/#feedback')
+        '我做了 11 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，回家可以做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色就能直通桌宠、兽崽、壁纸、灯牌、像素拼豆、3D 闪卡和毛料配对。手机电脑直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n直接试试合照返图、兽设联动和拼豆补货 → https://lingxi-fur.github.io/try/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
+        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona across seven apps. No account needed.\nhttps://lingxi-fur.github.io/\nTry photos, palettes and beads → https://lingxi-fur.github.io/try/?lang=en\nFeedback → https://lingxi-fur.github.io/#feedback')
       $('btnShareHub').onclick=()=>copyText(intro())
       $('btnNative').hidden=!navigator.share
       $('btnNative').onclick=async()=>{

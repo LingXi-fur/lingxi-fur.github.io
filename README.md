@@ -18,9 +18,9 @@
 | 拍照姿势和破冰游戏 | [FurSoul](https://lingxi-fur.github.io/fursoul/#pose) |
 | 节奏创作和无声排练 | [PawBeats](https://lingxi-fur.github.io/pawbeats/?practice=1) |
 
-## 一份兽设，四种玩法
+## 一份兽设，七种玩法
 
-从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可打开桌宠舞台、访客兽崽、印花和灯牌。桌宠会带入自选嘴型，兽崽先以访客身份打开，印花沿用选定颜色，灯牌会匹配接近的内置配色。
+从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可一键直通桌宠舞台、访客兽崽、无缝印花、应援灯牌、2 帧眨眼像素拼豆（[PawPixel](https://lingxi-fur.github.io/pawpixel/)）、3D 矢量立绘闪卡（[FurDex](https://lingxi-fur.github.io/furdex/)）与装师毛料色号配对（[FurKit 毛料库](https://lingxi-fur.github.io/furkit/#furpalette)）。桌宠与 3D 闪卡会带入自选嘴型，兽崽先以访客身份打开，像素、印花与毛料库直接读取五个色号，灯牌会匹配接近的内置配色。
 
 公开链接的片段里包含可读设定，收到链接的人都能看到。请不要放入联系方式。这里不需要账号或后端，导入设定只影响当前页面。
 
