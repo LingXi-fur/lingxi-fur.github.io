@@ -11,6 +11,20 @@
       name="description"
       content="免费的 Furry 开源工具。按人选片与返图、制作兽设配色卡、安排兽聚日历、设计闪卡、拼豆和印花。无需注册，在本地处理文件。"
     />
+    <link rel="canonical" href="https://lingxi-fur.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LingXi Furry" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="LingXi Furry · 兽聚、毛摄与兽设创作工具" />
+    <meta property="og:description" content="11 个免费开源、免登录、100% 浏览器本地运行的 Furry 工具：按人选片返图、兽设配色联动、闪卡拼版、拼豆备料与兽聚灯牌。" />
+    <meta property="og:url" content="https://lingxi-fur.github.io/" />
+    <meta property="og:image" content="https://lingxi-fur.github.io/og/hub.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LingXi Furry · 兽聚、毛摄与兽设创作工具" />
+    <meta name="twitter:description" content="11 个免费开源、免登录、浏览器本地运行的 Furry 工具与兽设联动站。" />
+    <meta name="twitter:image" content="https://lingxi-fur.github.io/og/hub.png" />
     <style>
       :root {
         --bg: #0a0b0f;
@@ -154,7 +168,8 @@
       .nav{gap:9px;padding-bottom:12px}.nav .pill{padding:7px 10px;min-height:38px}.nav>div{width:100%}#tasks a{padding:12px}.card{padding:16px}
       select,textarea {font-size:16px}.feedback-section{padding:16px}.fb-actions{display:flex;flex-wrap:wrap}}
       @media(max-width:380px){#tasks small{font-size:11px}#tasks b{font-size:14px}.pill{font-size:11px}}
-      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.card:hover{transform:none}}
+      .pill:active, .filter-btn:active, .btn-open:active, .btn-ghost:active, #tasks a:active { transform: scale(.98); }
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.card:hover,.pill:active,.filter-btn:active,.btn-open:active,.btn-ghost:active,#tasks a:active{transform:none}}
       [hidden]{display:none!important}
     </style>
   </head>
@@ -166,8 +181,8 @@
           <span>LingXi Furry</span>
         </a>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-          <a href="#feedback" class="pill primary" id="navFeedback">💬 反馈与许愿池</a>
-          <button type="button" class="pill" id="btnShareHub">📤 复制总站安利文案</button>
+          <a href="#feedback" class="pill primary" id="navFeedback">反馈</a>
+          <button type="button" class="pill" id="btnShareHub">复制介绍</button>
           <button type="button" class="pill" id="btnLang">EN</button>
           <a href="https://github.com/LingXi-fur" target="_blank" rel="noopener noreferrer" class="pill">GitHub ↗</a>
         </div>
@@ -197,51 +212,51 @@
       <section class="feedback-section" id="feedback">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
           <div>
-            <div style="font-size:12px;font-weight:800;color:#fcd34d" id="fbBadge">💬 全站统一反馈 · 报 Bug · 新工具许愿池</div>
-            <h2 style="margin:4px 0 0;font-size:20px;font-weight:900" id="fbTitle">有想法、遇到 Bug 或想加新物种/新功能？随时告诉我！</h2>
+            <div style="font-size:12px;font-weight:800;color:#fcd34d" id="fbBadge">留下使用反馈</div>
+            <h2 style="margin:4px 0 0;font-size:20px;font-weight:900" id="fbTitle">哪一步不顺手，或者还想做什么？</h2>
           </div>
           <a id="fbDiscLink" href="https://github.com/LingXi-fur/furkit/discussions" target="_blank" rel="noopener noreferrer" class="pill">
-            🗣️ 前往 Discussions 自由交流 ↗
+            打开讨论区 ↗
           </a>
         </div>
 
         <div class="fb-grid">
           <div>
             <label class="field">
-              <span id="lblApp">1. 选择对应的项目</span>
+              <span id="lblApp">1. 选择项目</span>
               <select id="fbApp"></select>
             </label>
             <label class="field">
               <span id="lblType">2. 反馈类型</span>
               <select id="fbType">
-                <option value="idea">💡 新功能 / 新工具 / 新物种许愿</option>
-                <option value="bug">🐛 反馈 Bug / 界面异常</option>
-                <option value="raw">📷 相机 RAW 预览 / EXIF 兼容报告</option>
-                <option value="chat">💬 使用体验 / 晒图 / 其他想法</option>
+                <option value="idea">新功能建议</option>
+                <option value="bug">问题报告</option>
+                <option value="raw">相机兼容情况</option>
+                <option value="chat">使用体验</option>
               </select>
             </label>
             <label class="field">
-              <span id="lblNote">3. 写下你的建议、遇到的问题或机型（可留空直接跳转）</span>
-              <textarea maxlength="600" id="fbNote" rows="3" placeholder="例如，在手机上换到第四张照片后，找不到返回预览的按钮。"></textarea>
+              <span id="lblNote">3. 当时在做什么？希望怎样改进？</span>
+              <textarea maxlength="600" id="fbNote" rows="3" placeholder="你想完成什么？操作到哪一步时遇到了困难？"></textarea>
             </label>
-            <label class="hint"><input type="checkbox" id="withDevice"> <span id="deviceLabel">附上环境</span></label>
+            <label class="hint"><input type="checkbox" id="withDevice"> <span id="deviceLabel">附上浏览器版本和窗口尺寸</span></label>
             <p class="hint" id="fbHint"></p>
           </div>
 
           <div style="display:flex;flex-direction:column;justify-content:space-between">
             <div>
               <div style="font-size:12px;font-weight:800;color:#d4d4d8;margin-bottom:6px" id="lblDiag">
-                📋 自动生成的极简诊断反馈单（没有 GitHub 账号也能一键复制发给作者！）
+                发送前预览
               </div>
               <pre class="diag" id="diagPreview"></pre>
             </div>
             <div class="fb-actions">
               <button id="btnNative" class="pill" type="button" hidden>分享反馈单</button>
               <a id="btnOpenIssue" href="#" target="_blank" rel="noopener noreferrer" class="btn-open" style="flex:1">
-                🚀 提交到 GitHub Issue（自动预填）
+                在 GitHub 打开草稿 ↗
               </a>
               <button type="button" id="btnCopyDiag" class="btn-ghost" style="border-color:rgba(16,185,129,.5);color:#6ee7b7">
-                📋 一键复制免账号反馈单
+                复制反馈单
               </button>
             </div>
           </div>
@@ -589,7 +604,21 @@
         Array.from($('fbType').options).forEach((o,i)=>o.textContent=t(['新功能建议','问题报告','相机兼容情况','使用体验'][i],['Feature request','Bug report','Camera compatibility','Experience'][i]))
         initFeedbackSelector();renderTasks();renderFilters();renderGrid();updateFeedback()
       }
-      $('btnLang').onclick=()=>{isZh=!isZh;render()}
+      $('btnLang').onclick=()=>{
+        isZh=!isZh
+        const u=new URL(location.href)
+        if(isZh)u.searchParams.delete('lang');else u.searchParams.set('lang','en')
+        history.replaceState(null,'',u.pathname+u.search+u.hash)
+        render()
+      }
+      document.addEventListener('keydown',(e)=>{
+        const tag=document.activeElement?.tagName
+        if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){
+          e.preventDefault();$('query').focus();$('query').select()
+        }else if(e.key==='Escape'&&document.activeElement===$('query')&&$('query').value){
+          $('query').value='';renderGrid()
+        }
+      })
       render()
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {})
