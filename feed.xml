@@ -5,11 +5,19 @@
   <link href="https://lingxi-fur.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lingxi-fur.github.io/" rel="alternate" type="text/html"/>
   <id>https://lingxi-fur.github.io/</id>
-  <updated>2027-01-02T14:20:00Z</updated>
+  <updated>2027-01-02T15:25:00Z</updated>
   <author>
     <name>LingXi-fur</name>
     <uri>https://github.com/LingXi-fur</uri>
   </author>
+
+  <entry>
+    <title>PawMenu v1.0.0 · 画师/装师约稿价目表 &amp; 离线互动报价单工坊上线</title>
+    <link href="https://lingxi-fur.github.io/pawmenu/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawmenu/releases/tag/v1.0.0</id>
+    <updated>2027-01-02T15:23:00Z</updated>
+    <summary>零依赖上线：内置画师/装师/Q版无料 3 套模板，拖入例图秒出 1200px 高清约稿价目表 PNG，并支持导出单文件离线互动报价网页 (.html)，自动算加急/商用/定金并生成标准约稿申请单。</summary>
+  </entry>
 
   <entry>
     <title>FurMeasure v1.0.0 · 约毛量体引导 &amp; 装师标准化尺寸卡上线</title>

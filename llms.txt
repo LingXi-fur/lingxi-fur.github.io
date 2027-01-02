@@ -1,9 +1,9 @@
 # LingXi Furry · 开源兽圈与二次元创意本地工具生态
 
-> 14 款永久免费、MIT 开源、免登录、无广告、100% 浏览器本地处理（零上传服务器）的纯前端网页工具，覆盖痛包排阵、兽聚摄影返图、集邮署名拼贴、约毛量体、兽设说明书与毛料配对、闪卡/拼豆/印花/直播挂件等高频刚需场景。
+> 15 款永久免费、MIT 开源、免登录、无广告、100% 浏览器本地处理（零上传服务器）的纯前端网页工具，覆盖痛包排阵、画师/装师约稿价目表与离线报价单、兽聚摄影返图、集邮署名拼贴、约毛量体、兽设说明书与毛料配对、闪卡/拼豆/印花/直播挂件等高频刚需场景。
 
 - 总站导航 / Hub: https://lingxi-fur.github.io/
-- 一份兽设，十种玩法 / Fursona Studio (10-app palette hub): https://lingxi-fur.github.io/studio/
+- 一份兽设，十一种玩法 / Fursona Studio (11-app palette hub): https://lingxi-fur.github.io/studio/
 - 免素材上手练习 / Interactive Try Sandbox: https://lingxi-fur.github.io/try/
 - 统一反馈与许愿池 / Feedback Center: https://lingxi-fur.github.io/#feedback
 - GitHub 主页 / Open Source Repos: https://github.com/LingXi-fur
@@ -12,6 +12,7 @@
 ## 破圈高频实用工具 / Core Utility Apps
 
 - [PawBag · 痛包排阵模拟器 & 吧唧矩阵算量器](https://lingxi-fur.github.io/pawbag/): 毫米级精确对比 A4/A3/迷你/B5/双肩/心形痛包可放多少枚 58mm/75mm/44mm 吧唧、心形吧唧、63×88mm 闪卡或拍立得；一键切换整齐矩阵、蜂窝错位、10%–35% 重叠食量排阵，拖图试摆并输出扎板裁切尺寸（-6mm）与 1200×1600 晒包预览卡 PNG。适用于谷圈、二次元痛包与 Furry 兽聚无料。
+- [PawMenu · 画师/装师约稿价目表 & 互动报价单工坊](https://lingxi-fur.github.io/pawmenu/): 面向 Furry 画师、兽装娘与二次元创作者的价目表排版与自助算价工具。内置 3 套模板与 4 套配色，拖入本地例图生成 1200px 高清价目表 PNG，并一键导出单文件离线互动报价网页 (`.html`)，让金主选档勾加急/商用/复杂设定实时算总价与定金，同意条款后一键复制标准约稿申请单。
 - [FurKit · 毛毛工具箱 (12 合 1 PWA)](https://lingxi-fur.github.io/furkit/): 专为毛摄、Cos/漫展摄影师与兽装玩家打造的 12 合 1 离线工具箱。包含：
   - **FurSelect 毛选片**: 现场亮短码、生成带编号小样、解析 QQ/微信选片回复、自动匹配同名 RAW (NEF/CR3/ARW/RAF) 与分组复制脚本，合照只修一次按人返图。
   - **FurRef 兽设说明书**: 点图吸色、标记易画反的左右不对称图钉、导出 2400×1600 高清 PNG 以及**单文件离线互动 HTML 设卡**（画师点击色块一键复制 HEX）。

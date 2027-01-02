@@ -24,7 +24,7 @@ jobs:
 
           OWNER = "LingXi-fur"
           REPOS = [
-              "furkit", "pawbag", "pawstamp", "furmeasure", "pawsnap",
+              "furkit", "pawbag", "pawmenu", "pawstamp", "furmeasure", "pawsnap",
               "pawboard", "pawpixel", "furdex", "furweave", "pawtuber",
               "pawglow", "pawgotchi", "fursoul", "pawbeats",
           ]

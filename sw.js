@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lingxi-hub-v14'
+const CACHE_NAME = 'lingxi-hub-v15'
 self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(
