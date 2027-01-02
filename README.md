@@ -6,12 +6,16 @@
 
 | 想做什么 | 去哪里 |
 | --- | --- |
-| 现场亮码、选片返图、排日程、印无料 | [FurKit](https://lingxi-fur.github.io/furkit/) |
-| 毫米级算痛包吧唧排阵、扎板尺寸与晒包图 | [PawBag](https://lingxi-fur.github.io/pawbag/) |
+| 现场亮码、选片返图、排日程、印无料、单文件互动兽设卡 | [FurKit](https://lingxi-fur.github.io/furkit/) |
+| 毫米级算痛包吧唧排阵（A4/法棍/圆饼）、扎板尺寸与晒包图 | [PawBag](https://lingxi-fur.github.io/pawbag/) |
+| 画师/装师高清约稿价目表 PNG 与离线单文件互动报价网页 | [PawMenu](https://lingxi-fur.github.io/pawmenu/) |
+| 零 AI 纯手工矢量兽设捏脸、98,000+ 组合、贴纸与 SVG 导出 | [FurDoll](https://lingxi-fur.github.io/furdoll/) |
+| 兽聚打卡宾果、认亲集章连线与发群空白题卡链接 | [PawBingo](https://lingxi-fur.github.io/pawbingo/) |
 | 兽聚合影集邮墙拼贴与一键 @ 署名文案 | [PawStamp](https://lingxi-fur.github.io/pawstamp/) |
+| 约毛交互量体引导、双单位鞋码换算与 8 步 DTD 安全卡 | [FurMeasure](https://lingxi-fur.github.io/furmeasure/) |
 | 逐格调构图、保留完整毛耳、冲印人生四格 | [PawSnap](https://lingxi-fur.github.io/pawsnap/) |
 | 整理约稿需求、排除私密参考、交付色板 | [PawBoard](https://lingxi-fur.github.io/pawboard/) |
-| 像素动图、拼豆库存和补货清单 | [PawPixel](https://lingxi-fur.github.io/pawpixel/) |
+| 像素动图、拼豆库存、补货清单与 1:1 缩略图拼豆蓝图 | [PawPixel](https://lingxi-fur.github.io/pawpixel/) |
 | 无缝印花和自定义尺寸壁纸 | [FurWeave](https://lingxi-fur.github.io/furweave/) |
 | 电子兽崽串门、备份和恢复 | [PawGotchi](https://lingxi-fur.github.io/pawgotchi/) |
 | 现场多行灯牌和静态 PNG | [PawGlow](https://lingxi-fur.github.io/pawglow/) |
@@ -20,9 +24,9 @@
 | 拍照姿势和破冰游戏 | [FurSoul](https://lingxi-fur.github.io/fursoul/#pose) |
 | 节奏创作和无声排练 | [PawBeats](https://lingxi-fur.github.io/pawbeats/?practice=1) |
 
-## 一份兽设，九种玩法
+## 一份兽设，十三种玩法
 
-从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可一键直通桌宠舞台、访客兽崽、无缝印花、应援灯牌、2 帧眨眼像素拼豆（[PawPixel](https://lingxi-fur.github.io/pawpixel/)）、3D 矢量立绘闪卡（[FurDex](https://lingxi-fur.github.io/furdex/)）、装师毛料色号配对（[FurKit 毛料库](https://lingxi-fur.github.io/furkit/#furpalette)）、同色痛包排阵（[PawBag](https://lingxi-fur.github.io/pawbag/)）与兽聚集邮墙（[PawStamp](https://lingxi-fur.github.io/pawstamp/)）。桌宠与 3D 闪卡会带入自选嘴型，兽崽先以访客身份打开，像素、印花与毛料库直接读取五个色号，灯牌会匹配接近的内置配色。
+从 [Studio](https://lingxi-fur.github.io/studio/) 选择龙、狐、兔、柴犬、雪豹或小熊猫，自定义五个颜色和表情，导出 PNG 色卡或设定文件。可一键直通 13 个工具：桌宠舞台（[PawTuber](https://lingxi-fur.github.io/pawtuber/)）、访客兽崽（[PawGotchi](https://lingxi-fur.github.io/pawgotchi/)）、无缝印花（[FurWeave](https://lingxi-fur.github.io/furweave/)）、应援灯牌（[PawGlow](https://lingxi-fur.github.io/pawglow/)）、2 帧眨眼像素拼豆（[PawPixel](https://lingxi-fur.github.io/pawpixel/)）、3D 矢量立绘闪卡（[FurDex](https://lingxi-fur.github.io/furdex/)）、装师毛料色号配对（[FurKit 毛料库](https://lingxi-fur.github.io/furkit/#furpalette)）、同色痛包排阵（[PawBag](https://lingxi-fur.github.io/pawbag/)）、兽聚集邮墙（[PawStamp](https://lingxi-fur.github.io/pawstamp/)）、约毛量体卡（[FurMeasure](https://lingxi-fur.github.io/furmeasure/)）、约稿价目表（[PawMenu](https://lingxi-fur.github.io/pawmenu/)）、零 AI 矢量捏脸（[FurDoll](https://lingxi-fur.github.io/furdoll/)）与兽聚打卡宾果（[PawBingo](https://lingxi-fur.github.io/pawbingo/)）。桌宠与 3D 闪卡会带入自选嘴型，兽崽先以访客身份打开，像素、印花与毛料库直接读取五个色号，灯牌会匹配接近的内置配色。
 
 公开链接的片段里包含可读设定，收到链接的人都能看到。请不要放入联系方式。这里不需要账号或后端，导入设定只影响当前页面。
 
@@ -44,9 +48,9 @@
 
 ## 可以直接转发
 
-我做了 13 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，回家可以做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色就能做桌宠、兽崽、壁纸和灯牌。手机电脑直接打开，不用注册。
+我做了 17 个免费开源的 Furry 与二次元小工具。兽聚拍照能抽动作、亮短码、按人选片匹配 RAW、拼集邮墙和玩打卡宾果；画师装师能排高清价目表、生成离线报价单、填约毛量体 DTD 卡；回家还能零 AI 矢量捏脸、算 A4/法棍/圆饼痛包排阵、做人生四格、3D 闪卡和拼豆缺口清单。选一次兽设配色可直通 13 个工具，手机电脑直接打开，免登录且不传图。
 
-[来玩](https://lingxi-fur.github.io/) · [告诉我哪里不顺手](https://lingxi-fur.github.io/#feedback)
+[来玩](https://lingxi-fur.github.io/) · [RSS 订阅](https://lingxi-fur.github.io/feed.xml) · [告诉我哪里不顺手](https://lingxi-fur.github.io/#feedback)
 
 ## 本地预览
 

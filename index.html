@@ -70,7 +70,15 @@
                 "name": "A4 痛包能放多少个 58mm 或 75mm 吧唧？怎么算扎板尺寸？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "打开 PawBag 痛包排阵模拟器 (https://lingxi-fur.github.io/pawbag/)，选择 A4（280×200mm）或输入任意痛包窗口尺寸，可毫米级实时对比整齐矩阵、蜂窝错位与重叠食量排阵数量，并自动给出内缩 6mm 的扎板裁切尺寸与晒包预览图。"
+                  "text": "打开 PawBag 痛包排阵模拟器 (https://lingxi-fur.github.io/pawbag/)，选择 A4（280×200mm）、法棍长条痛、圆饼圆形痛或输入任意痛包窗口尺寸，可毫米级实时对比整齐矩阵、蜂窝错位与重叠食量排阵数量，并自动给出内缩 6mm 的扎板裁切尺寸与晒包预览图。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "画师或兽装娘怎么免费做约稿价目表？有没有零 AI 的兽设捏脸工具？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "用 PawMenu (https://lingxi-fur.github.io/pawmenu/) 拖入本地例图可一键生成 1200px 价目表 PNG 并导出单文件离线互动报价网页；用 FurDoll (https://lingxi-fur.github.io/furdoll/) 可用纯手工矢量部件自由捏出 8 物种兽设头像，支持异瞳、透明贴纸与 SVG 导出，不含任何生成式 AI。"
                 }
               },
               {
@@ -94,7 +102,7 @@
                 "name": "上传的照片、兽设图或身材数据会被发送到服务器吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "绝不上传。LingXi Furry 全部 14 个工具均为 MIT 开源纯前端网页，所有图片渲染、算量与导出均在你的设备浏览器本地完成，免登录且零广告。"
+                  "text": "绝不上传。LingXi Furry 全部 17 个工具均为 MIT 开源纯前端网页，所有图片渲染、算量与导出均在你的设备浏览器本地完成，免登录且零广告。"
                 }
               }
             ]
@@ -241,7 +249,7 @@
       .toast{opacity:0;max-width:90%;width:max-content;text-align:center}
       :focus-visible{outline:3px solid #fcd34d;outline-offset:3px}
       @media(max-width:720px){#tasks{grid-template-columns:1fr 1fr}.hero{padding:22px 0}.hero h1{font-size:clamp(22px,6.5vw,36px)}.hero p{font-size:13px;margin-bottom:14px}.wrap{padding-inline:13px}
-      .finder{gap:10px}#query{font-size:16px;flex-basis:100%}.filters{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;width:100%}.filter-btn{padding:9px 3px;min-height:42px;line-height:1.25;border-radius:12px}
+      .finder{gap:10px}#query{font-size:16px;flex-basis:100%}.filters{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.filter-btn{padding:9px 3px;min-height:42px;line-height:1.25;border-radius:12px}
       .nav{gap:9px;padding-bottom:12px}.nav .pill{padding:7px 10px;min-height:38px}.nav>div{width:100%}#tasks a{padding:12px}.card{padding:16px}
       select,textarea {font-size:16px}.feedback-section{padding:16px}.fb-actions{display:flex;flex-wrap:wrap}}
       @media(max-width:380px){#tasks small{font-size:11px}#tasks b{font-size:14px}.pill{font-size:11px}}
@@ -351,33 +359,33 @@
         {
           id: 'furkit',
           emoji: '🐾',
-          cat: ['tool', 'photo'],
+          cat: ['con', 'photo', 'comm', 'merch'],
           featured: true,
           tag: '12 合 1 · PWA',
           zhName: 'FurKit · 毛毛工具箱',
           enName: 'FurKit · 12-in-1 Furry Toolbox',
-          zhDesc: '现场亮短码，按人收回复，合照只修一次。还有兽聚日历、约稿排单、出毛清单与 A4 拼版。出发前可下载离线包。',
-          enDesc: 'Field codes, photo proofing and per-person delivery. Includes calendars, commissions, packing and print sheets. Download the offline pack before a con.',
+          zhDesc: '现场亮短码，按人收回复，合照只修一次。还有单文件互动 HTML 兽设卡、兽聚日历、约稿排单、出毛清单与 A4 拼版。出发前可下载离线包。',
+          enDesc: 'Field codes, photo proofing and per-person delivery. Includes interactive HTML ref sheets, calendars, commissions, packing and print sheets.',
           url: 'https://lingxi-fur.github.io/furkit/',
           repo: 'https://github.com/LingXi-fur/furkit',
         },
         {
           id: 'pawbag',
           emoji: '🎒',
-          cat: ['tool', 'fun'],
+          cat: ['merch'],
           tag: '痛包 · mm',
           zhName: 'PawBag · 痛包排阵模拟器 & 吧唧算量器',
           enName: 'PawBag · Itabag Pin Layout Studio',
-          zhDesc: '输入痛包窗口尺寸，毫米级对比整齐、蜂窝错位与重叠食量排阵各放几枚 58mm/75mm 吧唧或闪卡，拖图试摆并导出 1080p 晒包图与扎板尺寸。',
-          enDesc: 'Compare exact grid, staggered and overlap counts for 58mm/75mm pins or TCG cards in millimeters, drop local photos and export spec posters.',
-          keywords: '痛包 排阵 吧唧 徽章 扎板 谷子 食量痛 蜂窝错位 58mm 75mm B8 卡套 itabag pin badge layout matrix',
+          zhDesc: '支持 A4、法棍长条痛、圆饼圆形痛与任意尺寸，毫米级对比整齐、蜂窝错位与重叠食量排阵各放几枚吧唧或闪卡，拖图试摆并导出 1080p 晒包图与扎板尺寸。',
+          enDesc: 'Compare exact grid, staggered and overlap counts across A4, baguette, round cookie or custom windows in mm, drop photos and export spec posters.',
+          keywords: '痛包 排阵 吧唧 徽章 扎板 谷子 食量痛 蜂窝错位 法棍痛 圆饼痛 圆形痛 58mm 75mm B8 卡套 itabag pin badge layout matrix',
           url: 'https://lingxi-fur.github.io/pawbag/',
           repo: 'https://github.com/LingXi-fur/pawbag',
         },
         {
           id: 'pawmenu',
           emoji: '🧾',
-          cat: ['tool'],
+          cat: ['comm'],
           tag: '约稿 · 报价',
           zhName: 'PawMenu · 约稿价目表 & 互动报价单工坊',
           enName: 'PawMenu · Commission Menu & Quote Studio',
@@ -390,7 +398,7 @@
         {
           id: 'furdoll',
           emoji: '🦊',
-          cat: ['fun', 'tool'],
+          cat: ['oc'],
           tag: '零 AI · 捏脸',
           zhName: 'FurDoll · 零 AI 纯手工矢量兽设捏脸工坊',
           enName: 'FurDoll · Zero-AI Vector Fursona Maker',
@@ -403,7 +411,7 @@
         {
           id: 'pawbingo',
           emoji: '🎲',
-          cat: ['fun'],
+          cat: ['con'],
           tag: '宾果 · 打卡',
           zhName: 'PawBingo · 兽聚打卡宾果 & 认亲集章卡',
           enName: 'PawBingo · Furcon & Fandom Bingo Studio',
@@ -416,7 +424,7 @@
         {
           id: 'pawstamp',
           emoji: '📮',
-          cat: ['photo', 'fun'],
+          cat: ['photo', 'con'],
           tag: '集邮 · 署名',
           zhName: 'PawStamp · 兽聚集邮墙 & 返图署名拼贴',
           enName: 'PawStamp · Con Photo Stamp Wall',
@@ -429,7 +437,7 @@
         {
           id: 'furmeasure',
           emoji: '📏',
-          cat: ['tool'],
+          cat: ['comm'],
           tag: '约毛 · DTD',
           zhName: 'FurMeasure · 约毛量体引导 & 装师规格卡',
           enName: 'FurMeasure · Fursuit Sizing & DTD Card',
@@ -442,7 +450,7 @@
         {
           id: 'pawsnap',
           emoji: '🎞️',
-          cat: ['photo', 'fun'],
+          cat: ['photo'],
           tag: 'CCD · PNG',
           zhName: 'PawSnap · 复古 CCD 拍立得 & 人生四格',
           enName: 'PawSnap · CCD & 4-Cut Film',
@@ -455,7 +463,7 @@
         {
           id: 'pawboard',
           emoji: '🎨',
-          cat: ['tool', 'photo'],
+          cat: ['comm'],
           tag: '画板 · GPL',
           zhName: 'PawBoard · 无限视觉灵感板',
           enName: 'PawBoard · Web PureRef Canvas',
@@ -468,12 +476,12 @@
         {
           id: 'pawpixel',
           emoji: '👾',
-          cat: ['fun', 'tool'],
+          cat: ['merch', 'oc'],
           tag: 'GIF · 拼豆',
           zhName: 'PawPixel · 极简像素动图 & 拼豆色号工坊',
           enName: 'PawPixel · Pixel, GIF & Bead Studio',
-          zhDesc: '把照片做成像素图或动图。做拼豆时填入库存、份数和损耗，按色号算出缺多少，导出补货清单。',
-          enDesc: 'Make pixel art and GIFs. Check bead stock against copies and spare beads, then export a restock list.',
+          zhDesc: '把照片做成像素图或动图。做拼豆时填入库存、份数和损耗，按色号算出缺多少，导出补货清单与带 1:1 缩略图的拼豆蓝图。',
+          enDesc: 'Make pixel art and GIFs. Check bead stock against copies and spare beads, then export a restock list and perler blueprint.',
           keywords: '缺豆补货 缺豆 拼豆库存 像素表情包 采购清单 图纸 bead shortage inventory restock pixel art',
           url: 'https://lingxi-fur.github.io/pawpixel/',
           repo: 'https://github.com/LingXi-fur/pawpixel',
@@ -481,7 +489,7 @@
         {
           id: 'furweave',
           emoji: '🧶',
-          cat: ['tool', 'fun'],
+          cat: ['merch', 'oc'],
           tag: '印花 · 2K',
           zhName: 'FurWeave · 兽设无缝印花 & 2K 壁纸',
           enName: 'FurWeave · Seamless Wallpapers',
@@ -494,7 +502,7 @@
         {
           id: 'pawgotchi',
           emoji: '🕹️',
-          cat: ['fun'],
+          cat: ['oc'],
           tag: '宠物 · 分享',
           zhName: 'PawGotchi · 掌上电子兽崽养成机',
           enName: 'PawGotchi · Retro Furry Virtual Pet',
@@ -507,7 +515,7 @@
         {
           id: 'pawglow',
           emoji: '✨',
-          cat: ['fun', 'tool'],
+          cat: ['con'],
           tag: 'LED · 节奏',
           zhName: 'PawGlow · 兽聚应援荧光灯牌 & 声控棒',
           enName: 'PawGlow · Furcon LED & Glowstick',
@@ -520,7 +528,7 @@
         {
           id: 'pawtuber',
           emoji: '🎙️',
-          cat: ['fun'],
+          cat: ['oc'],
           tag: '8 物种 · OBS',
           zhName: 'PawTuber · 毛爪互动直播桌宠',
           enName: 'PawTuber · OBS Bongo Fursona',
@@ -533,7 +541,7 @@
         {
           id: 'furdex',
           emoji: '🃏',
-          cat: ['fun', 'photo'],
+          cat: ['merch', 'oc'],
           tag: '闪卡 · A4',
           zhName: 'FurDex · 3D 兽设镭射闪卡',
           enName: 'FurDex · 3D Holographic TCG Cards',
@@ -546,7 +554,7 @@
         {
           id: 'fursoul',
           emoji: '🧬',
-          cat: ['fun', 'photo'],
+          cat: ['con', 'photo'],
           tag: '测试 · Pose',
           zhName: 'FurSoul · 兽魂图谱 & 破冰转盘',
           enName: 'FurSoul · 16-Species Quiz & Wheel',
@@ -559,7 +567,7 @@
         {
           id: 'pawbeats',
           emoji: '🎵',
-          cat: ['fun'],
+          cat: ['con'],
           tag: 'BPM · WAV',
           zhName: 'PawBeats · 毛毛节奏乐队',
           enName: 'PawBeats · Furry Beatbox Sequencer',
@@ -585,10 +593,12 @@
 
       function renderFilters() {
         const cats = [
-          { id: 'all', zh: '全部', en: 'All' },
-          { id: 'tool', zh: '实用', en: 'Tools' },
-          { id: 'photo', zh: '拍摄', en: 'Photo' },
-          { id: 'fun', zh: '创意', en: 'Play' },
+          { id: 'all', zh: '全部 17', en: 'All 17' },
+          { id: 'con', zh: '逛展现场', en: 'At Cons' },
+          { id: 'merch', zh: '痛包无料', en: 'Merch' },
+          { id: 'comm', zh: '约稿约毛', en: 'Commissions' },
+          { id: 'photo', zh: '拍摄返图', en: 'Photo' },
+          { id: 'oc', zh: '捏脸桌宠', en: 'Avatar' },
         ]
         $('filters').innerHTML = cats
           .map(
@@ -610,24 +620,24 @@
       const TARGETS = [...APPS, {...HUB,id:'studio',zhName:'兽设联动',enName:'Fursona Studio',url:HUB.url+'studio/'},HUB]
       const tools = [
         ['studio/','兽设联动','Fursona Studio','一份配色，十三种玩法','One palette, 13 apps','桌宠 兽设 捏脸 色卡 像素 闪卡 毛料 痛包 集邮 量体 价目表 宾果 fursona colors'],
-        ['furkit/#furselect','拍摄与返图','Photo picks','现场亮码，按人选片','Field codes and picks','选片 找人 认领 Lightroom 相机 返图 RAW 摄影 毛摄 合照 挑图 短码 现场码牌 一人一份 交片 收片'],
+        ['furkit/#furselect','拍摄与返图','Photo picks','现场亮码，按人匹配 RAW','Field codes & RAW match','选片 找人 认领 Lightroom 相机 返图 RAW 摄影 毛摄 合照 挑图 短码 现场码牌 一人一份 交片 收片'],
+        ['pawbag/','痛包排阵算量','Itabag pins','A4/法棍/圆饼毫米级排阵','mm pin count & board','痛包 吧唧 排阵 扎板 食量痛 法棍痛 圆饼痛 58mm 75mm itabag pin'],
+        ['pawmenu/','约稿价目表','Price sheet','高清价目图与离线报价单','HD menu & HTML quote','约稿 价目表 报价单 橱窗 排单 画师 装师 commission price sheet'],
         ['furkit/#furcon','规划兽聚','Con planner','查撞期，导出日历','Conflicts and calendar','行程 档期 约拍 AA 预算 拼房 活动 ics'],
         ['furkit/#furprint','打印无料','Print sheets','徽章、闪卡排上 A4','Badges and cards on A4','打印 拼版 排版 吧唧 名片'],
         ['furkit/#furframe','画框防盗','Watermarks','水印','Frame','署名 GPS 隐私'],
         ['furkit/#furcomm','排单与报价','Commissions','约稿','Queue','价格 定金 稿件'],
         ['furkit/#furcard','电子名片','Badge','二维码','ID','返图认领'],
         ['furkit/#furpalette','毛料配色','Fabric','色号','Colors','毛料 色卡 毛色'],
-        ['furkit/#furref','兽设说明书','Ref sheet','约稿','Reference','参考 设定'],
+        ['furkit/#furref','兽设说明书','Ref sheet','约稿','Reference','参考 设定 互动网页 HTML'],
         ['furkit/#pawtalk','毛爪大字板','PawTalk','交流','Communication','语音 不说话 翻译'],
         ['furkit/#furavatar','护耳头像','Avatar','头像裁剪','Crop','圆形'],
         ['furkit/#furpack','出毛清单','Packing list','打包','Pack','行李 防忘带'],
         ['furkit/#furcare','兽装养护','Suit care','清洗','Cleaning','洗毛 养护 毛料 估算'],
         ['fursoul/#pose','抽拍照动作','Pose ideas','单人、双人或多人','Solo, duo and group shots','拍照动作 合照动作 拍照姿势 坐姿 无接触 拍摄清单 pose prompts group photo'],
         ['pawbeats/?practice=1','无声排练','Silent practice','跟着四拍提示练节奏','Practice with a visual count','练节奏 默拍 节奏板 四拍 无声 练习 silent beat counter'],
-        ['pawbag/','痛包排阵','Itabag pins','毫米级算吧唧数量与扎板尺寸','mm pin count & insert board','痛包 吧唧 排阵 扎板 食量痛 58mm 75mm itabag pin'],
         ['pawstamp/','兽聚集邮墙','Con stamp wall','合影拼贴与一键生成 @ 署名文案','Photo collage & auto @ credits','集邮图 集邮墙 返图九宫格 署名拼贴 手帐 recap collage'],
         ['furmeasure/','约毛量体卡','Fursuit sizing','头围三围图解、双单位与 DTD 安全核对','Interactive sizing, cm/in & DTD checks','约毛 量体 头围 尺寸表 装师 胶带假人 DTD 鞋码 fursuit measurements'],
-        ['pawmenu/','约稿价目表','Price sheet','一键排高清价目表 PNG 与离线互动报价网页','HD menu PNG & offline quote calculator','约稿 价目表 报价单 橱窗 排单 画师 装师 commission price sheet'],
         ['furdoll/','零 AI 兽设捏脸','Vector avatar','8 物种异瞳与配饰纯手工矢量捏脸','8-species non-AI vector avatar creator','捏脸 头像 纸娃娃 picrew 零AI 矢量 透明贴纸 avatar doll'],
         ['pawbingo/','兽聚打卡宾果','Furcon bingo','点格盖肉垫章自动连线与发群自定义题卡','Stamp cards, auto BINGO & group links','宾果 打卡 兽聚 集章 九宫格 破冰 bingo challenge']
       ]
@@ -642,7 +652,7 @@
         const match=text=>q.every(term=>normalize(text).includes(term))
         const sections=q.length ? tools.filter(row=>{
           const app=APPS.find(a=>row[0].startsWith(a.id+'/'))
-          const categories=app?app.cat:['tool','fun']
+          const categories=app?app.cat:['con','merch','comm','photo','oc']
           return (activeCat==='all'||categories.includes(activeCat))&&match(row.join(' '))
         }) : []
         const list=APPS.filter(a=>(activeCat==='all'||a.cat.includes(activeCat))&&
@@ -753,14 +763,16 @@
         btnOpenIssue:['在 GitHub 打开草稿 ↗','Draft a GitHub issue ↗'],btnNative:['分享反馈单','Share feedback'],
         fbHint:['复制反馈单无需登录，可自行转发。打开草稿会把内容交给 GitHub，提交需登录且会公开。请删掉联系方式、取件码和私人链接。','Copy without signing in. Opening a draft sends the text to GitHub. Posting requires sign-in and is public. Remove contacts, codes and private links.'],
         emptyText:['没有匹配项，试试其他关键词。','No matches. Try another term.'],clear:['查看全部','Show all'],
-        foot1:['LingXi · 纯静态网站 · MIT 开源','LingXi · Static web apps · MIT license'],
-        foot2:['更新订阅 RSS (feed.xml) · 欢迎在 GitHub 分享用法与建议','RSS feed (feed.xml) · Feedback welcome on GitHub']
+        foot1:['LingXi · 纯静态网站 · MIT 开源','LingXi · Static web apps · MIT license']
       }
       function render() {
         document.documentElement.lang=t('zh-CN','en')
         $('trial').href=t('./try/','./try/?lang=en')
         for(const [id,labels] of Object.entries(language))$(id).textContent=t(...labels)
-        $('query').placeholder=t('搜工具或用途，如选片、拼豆、行李','Find picks, beads, packing lists, signs...')
+        $('foot2').innerHTML=isZh
+          ?'<a href="./feed.xml" style="color:#fcd34d;text-decoration:underline;text-underline-offset:3px">RSS 订阅 (feed.xml)</a> · <a href="./llms.txt" style="color:#a1a1aa;text-decoration:underline;text-underline-offset:3px">llms.txt</a> · 欢迎在 GitHub 分享用法与建议'
+          :'<a href="./feed.xml" style="color:#fcd34d;text-decoration:underline;text-underline-offset:3px">RSS Feed (feed.xml)</a> · <a href="./llms.txt" style="color:#a1a1aa;text-decoration:underline;text-underline-offset:3px">llms.txt</a> · Feedback welcome on GitHub'
+        $('query').placeholder=t('搜工具或用途，如痛包、约稿、捏脸、选片、拼豆','Find itabag, menu, avatar, picks, beads, signs...')
         $('query').setAttribute('aria-label',t('查找工具','Find a tool'))
         Array.from($('fbType').options).forEach((o,i)=>o.textContent=t(['新功能建议','问题报告','相机兼容情况','使用体验'][i],['Feature request','Bug report','Camera compatibility','Experience'][i]))
         initFeedbackSelector();renderTasks();renderFilters();renderGrid();updateFeedback()
