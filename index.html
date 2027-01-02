@@ -16,14 +16,14 @@
     <meta property="og:site_name" content="LingXi Furry" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="LingXi Furry · 兽聚、毛摄与兽设创作工具" />
-    <meta property="og:description" content="12 个免费开源、免登录、100% 浏览器本地运行的 Furry 工具：按人选片返图、痛包排阵、兽设配色联动、闪卡拼版、拼豆备料与兽聚灯牌。" />
+    <meta property="og:description" content="13 个免费开源、免登录、100% 浏览器本地运行的 Furry 工具：按人选片返图、痛包排阵、兽设配色联动、闪卡拼版、拼豆备料与兽聚灯牌。" />
     <meta property="og:url" content="https://lingxi-fur.github.io/" />
     <meta property="og:image" content="https://lingxi-fur.github.io/og/hub.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="LingXi Furry · 兽聚、毛摄与兽设创作工具" />
-    <meta name="twitter:description" content="12 个免费开源、免登录、浏览器本地运行的 Furry 工具与兽设联动站。" />
+    <meta name="twitter:description" content="13 个免费开源、免登录、浏览器本地运行的 Furry 工具与兽设联动站。" />
     <meta name="twitter:image" content="https://lingxi-fur.github.io/og/hub.png" />
     <style>
       :root {
@@ -298,6 +298,19 @@
           repo: 'https://github.com/LingXi-fur/pawbag',
         },
         {
+          id: 'pawstamp',
+          emoji: '📮',
+          cat: ['photo', 'fun'],
+          tag: '集邮 · 署名',
+          zhName: 'PawStamp · 兽聚集邮墙 & 返图署名拼贴',
+          enName: 'PawStamp · Con Photo Stamp Wall',
+          zhDesc: '把 2~16 张兽聚合影排成小红书 3:4 集邮手帐、散落拍立得墙、35mm 胶片长图或九宫格，护耳防裁切并一键生成完整 @ 署名文案。',
+          enDesc: 'Turn 2–16 con photos into a 3:4 journal, polaroid wall, 35mm filmstrip or square grid with ear-safe framing and auto @ credit captions.',
+          keywords: '集邮 集邮图 集邮墙 兽聚返图 九宫格 拼图 署名 艾特 小红书 手帐 拍立得墙 stamp collage credits recap',
+          url: 'https://lingxi-fur.github.io/pawstamp/',
+          repo: 'https://github.com/LingXi-fur/pawstamp',
+        },
+        {
           id: 'pawsnap',
           emoji: '🎞️',
           cat: ['photo', 'fun'],
@@ -463,11 +476,11 @@
         })
       }
 
-      const englishTags={furkit:'12 tools · PWA',pawbag:'Itabag · mm',pawsnap:'CCD · PNG',pawboard:'Boards · GPL',pawpixel:'GIF · Beads',furweave:'Pattern · 2K',pawgotchi:'Virtual pets',pawglow:'LED · Sound',pawtuber:'8 species · OBS',furdex:'Cards · A4',fursoul:'Quiz · Pose',pawbeats:'BPM · WAV'}
+      const englishTags={furkit:'12 tools · PWA',pawbag:'Itabag · mm',pawstamp:'Recap · @',pawsnap:'CCD · PNG',pawboard:'Boards · GPL',pawpixel:'GIF · Beads',furweave:'Pattern · 2K',pawgotchi:'Virtual pets',pawglow:'LED · Sound',pawtuber:'8 species · OBS',furdex:'Cards · A4',fursoul:'Quiz · Pose',pawbeats:'BPM · WAV'}
       const HUB = {id:'hub',zhName:'总站',enName:'Home',emoji:'🐾',url:'https://lingxi-fur.github.io/',repo:'https://github.com/LingXi-fur/lingxi-fur.github.io'}
       const TARGETS = [...APPS, {...HUB,id:'studio',zhName:'兽设联动',enName:'Fursona Studio',url:HUB.url+'studio/'},HUB]
       const tools = [
-        ['studio/','兽设联动','Fursona Studio','一份配色，八种玩法','One palette, eight apps','桌宠 兽设 捏脸 色卡 像素 闪卡 毛料 痛包 fursona colors'],
+        ['studio/','兽设联动','Fursona Studio','一份配色，九种玩法','One palette, nine apps','桌宠 兽设 捏脸 色卡 像素 闪卡 毛料 痛包 集邮 fursona colors'],
         ['furkit/#furselect','拍摄与返图','Photo picks','现场亮码，按人选片','Field codes and picks','选片 找人 认领 Lightroom 相机 返图 RAW 摄影 毛摄 合照 挑图 短码 现场码牌 一人一份 交片 收片'],
         ['furkit/#furcon','规划兽聚','Con planner','查撞期，导出日历','Conflicts and calendar','行程 档期 约拍 AA 预算 拼房 活动 ics'],
         ['furkit/#furprint','打印无料','Print sheets','徽章、闪卡排上 A4','Badges and cards on A4','打印 拼版 排版 吧唧 名片'],
@@ -482,7 +495,8 @@
         ['furkit/#furcare','兽装养护','Suit care','清洗','Cleaning','洗毛 养护 毛料 估算'],
         ['fursoul/#pose','抽拍照动作','Pose ideas','单人、双人或多人','Solo, duo and group shots','拍照动作 合照动作 拍照姿势 坐姿 无接触 拍摄清单 pose prompts group photo'],
         ['pawbeats/?practice=1','无声排练','Silent practice','跟着四拍提示练节奏','Practice with a visual count','练节奏 默拍 节奏板 四拍 无声 练习 silent beat counter'],
-        ['pawbag/','痛包排阵','Itabag pins','毫米级算吧唧数量与扎板尺寸','mm pin count & insert board','痛包 吧唧 排阵 扎板 食量痛 58mm 75mm itabag pin']
+        ['pawbag/','痛包排阵','Itabag pins','毫米级算吧唧数量与扎板尺寸','mm pin count & insert board','痛包 吧唧 排阵 扎板 食量痛 58mm 75mm itabag pin'],
+        ['pawstamp/','兽聚集邮墙','Con stamp wall','合影拼贴与一键生成 @ 署名文案','Photo collage & auto @ credits','集邮图 集邮墙 返图九宫格 署名拼贴 手帐 recap collage']
       ]
       const t=(zh,en)=>isZh?zh:en
       function renderTasks() {
@@ -536,7 +550,7 @@
         })
       }
 
-      const projectLabels={furkit:'毛毛工具箱',pawbag:'痛包排阵',pawsnap:'拍照亭',pawboard:'参考画板',pawpixel:'像素与拼豆',furweave:'印花与壁纸',pawgotchi:'电子兽崽',pawglow:'灯牌',pawtuber:'桌宠',furdex:'闪卡',fursoul:'拍照转盘',pawbeats:'节奏板'}
+      const projectLabels={furkit:'毛毛工具箱',pawbag:'痛包排阵',pawstamp:'集邮墙',pawsnap:'拍照亭',pawboard:'参考画板',pawpixel:'像素与拼豆',furweave:'印花与壁纸',pawgotchi:'电子兽崽',pawglow:'灯牌',pawtuber:'桌宠',furdex:'闪卡',fursoul:'拍照转盘',pawbeats:'节奏板'}
       const promptExamples={
         furkit:['三张小样里，选错或漏了几张？哪一步最费时间？','With three proofs, were any missed or mismatched? Which step was slow?'],
         studio:['从色卡打开哪个工具后，又得重新填一遍？','Which app made you enter your details again?'],
@@ -585,8 +599,8 @@
       }
       $('btnCopyDiag').onclick=()=>copyText($('diagPreview').textContent)
       const intro=()=>t(
-        '我做了 12 个免费开源的 Furry 小工具。兽聚拍照能抽动作、亮短码、按人选片，逛展前能算痛包吧唧排阵，回家做人生四格、闪卡和拼豆清单。想试兽设联动，选一次配色直通 8 个工具。手机电脑直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n直接试试合照返图、兽设联动和拼豆补货 → https://lingxi-fur.github.io/try/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
-        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona across eight apps. No account needed.\nhttps://lingxi-fur.github.io/\nTry photos, palettes and beads → https://lingxi-fur.github.io/try/?lang=en\nFeedback → https://lingxi-fur.github.io/#feedback')
+        '我做了 13 个免费开源的 Furry 小工具。逛展前能算痛包吧唧排阵、测展馆灯光毛料色偏，现场抽动作亮短码、带防中暑计时，回家按人选片、拼集邮手帐自动生成 @ 署名。选一次兽设配色直通 9 个工具。手机电脑直接打开，不用注册。\nhttps://lingxi-fur.github.io/\n直接试试合照返图、兽设联动和拼豆补货 → https://lingxi-fur.github.io/try/\n用起来有哪里不顺手，欢迎告诉我 → https://lingxi-fur.github.io/#feedback',
+        'A free collection of furry tools for convention shoots, photo picks and creative projects. Try one fursona across nine apps. No account needed.\nhttps://lingxi-fur.github.io/\nTry photos, palettes and beads → https://lingxi-fur.github.io/try/?lang=en\nFeedback → https://lingxi-fur.github.io/#feedback')
       $('btnShareHub').onclick=()=>copyText(intro())
       $('btnNative').hidden=!navigator.share
       $('btnNative').onclick=async()=>{
