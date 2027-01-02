@@ -5,73 +5,146 @@
   <link href="https://lingxi-fur.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lingxi-fur.github.io/" rel="alternate" type="text/html"/>
   <id>https://lingxi-fur.github.io/</id>
-  <updated>2027-01-02T16:28:00Z</updated>
-  <author>
-    <name>LingXi-fur</name>
-    <uri>https://github.com/LingXi-fur</uri>
-  </author>
-
+  <updated>2027-01-02T16:20:22Z</updated>
+  <author><name>LingXi-fur</name><uri>https://github.com/LingXi-fur</uri></author>
   <entry>
-    <title>PawBingo v1.0.0 · 兽聚打卡宾果 &amp; 认亲集章卡工坊上线</title>
+    <title>PawBingo v1.0.0 · 兽聚打卡宾果 &amp; 认亲集章卡工坊</title>
     <link href="https://lingxi-fur.github.io/pawbingo/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/pawbingo/releases/tag/v1.0.0</id>
-    <updated>2027-01-02T16:21:00Z</updated>
-    <summary>零依赖上线 (14.4kB gzip)：内置兽聚/毛摄/养毛/痛包 4 套高共鸣模板，点格盖肉垫章自动判定 BINGO 连线，支持导出 3:4 成绩卡/空白题卡 PNG 及发群自制题卡链接。</summary>
+    <updated>2027-01-02T16:20:22Z</updated>
+    <summary>首次发布亮点 - 4 套高共鸣双语模板：兽聚逛展打卡 / 毛摄出片挑战 / 约毛 &amp; 养毛人 / 谷圈痛包人，支持 3×3 / 4×4 / 5×5 自由改词与随机洗牌。 - 盖章自动连线判 Bingo：支持肉垫 / 金星 / 红心 3 款印章，横行/竖列/对角线实时高亮连线。 - 天然适合发群和小红书互动：一键导出 1080×1440（3:4）打卡成绩卡或空白原题卡 PNG（二维码一键可关），还可复制 bingo= 自制题卡链接发给群友从零打卡。 - 零运行时依赖（JS 14</summary>
   </entry>
-
   <entry>
-    <title>FurDoll v1.0.0 · 零 AI 纯手工矢量兽设捏脸头像工坊上线</title>
+    <title>FurDoll v1.0.0 · 零 AI 纯手工矢量兽设捏脸头像工坊</title>
     <link href="https://lingxi-fur.github.io/furdoll/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/furdoll/releases/tag/v1.0.0</id>
-    <updated>2027-01-02T16:17:00Z</updated>
-    <summary>零依赖上线 (12.6kB gzip)：纯手工矢量图层自由搭配 8 物种耳角、异瞳、花纹与配饰，支持随机盲盒、1024px 透明贴纸 PNG 与矢量 SVG 导出，双向联动 13 款兽设工具。</summary>
+    <updated>2027-01-02T16:17:19Z</updated>
+    <summary>首次发布亮点 - 100% 纯手工几何矢量（零 AI）：8 物种耳角 × 6 刘海毛簇 × 6 裁剪花纹 × 7 异瞳眼型 × 7 表情 × 7 配饰 × 6 背景自由混搭，内置 6 套精选预设与一键随机盲盒。 - 即拿即用导出：支持圆形头像安全框预览，一键导出 1024×1024 高清头像 PNG、1024×1024 透明底贴纸 PNG 以及可编辑矢量 SVG。 - 生态双向联动：复制 doll= 链接发给朋友直接看同款或二改，一键「带去兽设联动站」将五色配色直接同步到全部</summary>
   </entry>
-
   <entry>
-    <title>PawPixel v1.4.0 · 拼豆图纸新增 1:1 成品缩略图与可选扫码入口</title>
+    <title>PawPixel v1.4.0 · 拼豆图纸新增成品缩略预览与可选扫码入口</title>
     <link href="https://lingxi-fur.github.io/pawpixel/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/pawpixel/releases/tag/v1.4.0</id>
-    <updated>2027-01-02T15:58:00Z</updated>
-    <summary>导出 Mard/Artkal 拼豆色号图纸 PNG 时新增右上角 1:1 成品缩略预览、底部网址与可选扫码入口开关。</summary>
+    <updated>2027-01-02T15:57:50Z</updated>
+    <summary>更新亮点 - 拼豆色号图纸升级：导出 Mard / Artkal 拼豆图纸 PNG 时，右上角自动附带 1:1 成品小缩略图预览，底部补齐 lingxi-fur.github.io/pawpixel 工具出处与可选的零依赖扫码入口开关（发小红书可一键取消勾选）。 - 修复页脚版本号显示，13/13 单测全过，保持 0 运行时依赖。</summary>
   </entry>
-
   <entry>
-    <title>PawMenu v1.0.0 · 画师/装师约稿价目表 &amp; 离线互动报价单工坊上线</title>
+    <title>PawMenu v1.0.0 · 画师/装师约稿价目表 &amp; 离线互动报价单</title>
     <link href="https://lingxi-fur.github.io/pawmenu/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/pawmenu/releases/tag/v1.0.0</id>
-    <updated>2027-01-02T15:23:00Z</updated>
-    <summary>零依赖上线：内置画师/装师/Q版无料 3 套模板，拖入例图秒出 1200px 高清约稿价目表 PNG，并支持导出单文件离线互动报价网页 (.html)，自动算加急/商用/定金并生成标准约稿申请单。</summary>
+    <updated>2027-01-02T15:22:59Z</updated>
+    <summary>首次发布亮点 - 高清约稿价目表 PNG 一键排版：内置 3 套即改模板（兽设画师 / 兽装娘约毛 / Q版头像与无料快车）和 4 套橱窗配色，拖入本地例图即可导出 1200px 清晰长图（含接稿状态、定金比例、擅长/婉拒、ToS 条款与可选扫码入口）。 - 单文件离线互动报价网页（.html 导出）：一键导出零外部依赖 HTML，金主点选档位与加价项（复杂花纹 +%、加急/商用倍率 ×），实时算出总价与定金，勾选同意条款后一键复制标准约稿申请单。 - 零运行时依赖（JS 2</summary>
   </entry>
-
   <entry>
-    <title>FurMeasure v1.0.0 · 约毛量体引导 &amp; 装师标准化尺寸卡上线</title>
+    <title>FurMeasure v1.0.0 · 约毛量体引导 &amp; 装师标准化尺寸卡</title>
     <link href="https://lingxi-fur.github.io/furmeasure/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/furmeasure/releases/tag/v1.0.0</id>
-    <updated>2027-01-02T14:15:00Z</updated>
-    <summary>零依赖上线：4 档约毛量体部位图解、cm/inch 双单位实时换算、EU/US/UK 鞋码换算、8 步 DTD 胶带假人防翻车安全清单与 1200×1600 高清装师规格卡 PNG 导出，并接入 Fursona Studio（十合一联动）。</summary>
+    <updated>2027-01-02T14:14:11Z</updated>
+    <summary>首次发布亮点 - 4 档约毛范围按需量体：简半装 / 全半装 / 直立全装 / 兽脚全装 (+DTD)，只填装师真正需要的部位。 - 交互式部位图解 + 实时 cm / inch 双单位：点击任意字段自动高亮 SVG 部位线并展示避坑要点，接国内/海外装师都无需手动换算；内置 EU / US / UK 运动鞋码换算与常见填错校核（英寸误填厘米、戴镜漏填镜宽、脚长鞋码偏差）。 - DTD 胶带假人 8 步防翻车安全清单：防裸贴、防厚卫衣、圆头绷带剪、短条平贴、对位线标记、包裹内</summary>
   </entry>
-
   <entry>
     <title>FurKit v1.9.0 · FurRef 单文件互动网页设卡 (.html) &amp; 扫码入口</title>
-    <link href="https://lingxi-fur.github.io/furkit/#furref" rel="alternate" type="text/html"/>
+    <link href="https://lingxi-fur.github.io/furkit/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/furkit/releases/tag/v1.9.0</id>
-    <updated>2027-01-02T14:04:00Z</updated>
-    <summary>FurRef 兽设说明书支持一键导出完全离线的单文件互动 HTML 设卡（画师点色块一键复制 HEX、点击图钉高亮不对称细节、切换亮暗房），高清 PNG 补齐直达网址与可选扫码入口。</summary>
+    <updated>2027-01-02T14:03:28Z</updated>
+    <summary>更新亮点 - 单文件互动网页设卡（.html 导出）：在 FurRef 兽设说明书 中一键导出完全离线、零外部依赖的单文件 HTML 设卡——画师和装师双击浏览器打开就能点色块一键复制 HEX 色号、悬停/点击编号图钉联动高亮易画反细节、切换亮/暗房底色并一键复制文字约稿说明。 - 高清 PNG 说明书底边升级：补齐 lingxi-fur.github.io/furkit/furref 直达网址，并新增可选的零依赖扫码入口开关（默认开启、一键可关）。 - 结构化索引 (JSO</summary>
   </entry>
-
   <entry>
-    <title>PawBag v1.1.0 · 痛包排阵模拟器新增晒包图可选扫码入口</title>
-    <link href="https://lingxi-fur.github.io/pawbag/" rel="alternate" type="text/html"/>
-    <id>https://github.com/LingXi-fur/pawbag/releases/tag/v1.1.0</id>
-    <updated>2027-01-02T13:58:00Z</updated>
-    <summary>3:4 小红书晒包预览卡内置零依赖 ISO/IEC 18004 原生二维码开关（默认开启、一键可关），分享痛包方案时方便直接扫码算同款。</summary>
-  </entry>
-
-  <entry>
-    <title>PawStamp v1.1.0 · 兽聚集邮墙新增底部扫码入口与配文出处开关</title>
+    <title>PawStamp v1.1.0 · 集邮图扫码入口与 SEO 结构化索引</title>
     <link href="https://lingxi-fur.github.io/pawstamp/" rel="alternate" type="text/html"/>
     <id>https://github.com/LingXi-fur/pawstamp/releases/tag/v1.1.0</id>
-    <updated>2027-01-02T13:59:00Z</updated>
-    <summary>导出集邮手帐/拍立得墙底边可选嵌入紧凑二维码，复制 @ 署名文案支持按需勾选极简工具出处。</summary>
+    <updated>2027-01-02T13:59:19Z</updated>
+    <summary>更新亮点 - 底部署名栏可选扫码入口：导出的集邮墙底边新增零依赖生成的清晰二维码开关（一键可关），发到小红书/QQ空间方便大家扫码自用。 - 署名配文可选附工具出处：默认关闭保持文案纯净，按需一键勾选。 - 结构化索引 (JSON-LD)：补充 SoftwareApplication 元数据。</summary>
+  </entry>
+  <entry>
+    <title>PawBag v1.1.0 · 晒包图扫码入口与 SEO 结构化索引</title>
+    <link href="https://lingxi-fur.github.io/pawbag/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawbag/releases/tag/v1.1.0</id>
+    <updated>2027-01-02T13:57:57Z</updated>
+    <summary>更新亮点 - 晒包图可选扫码入口：导出 1200×1600 3:4 小红书晒包预览卡时，右下角内置零依赖原生生成的清晰二维码（一键可关闭），方便分享痛包方案时大家直接扫码算同款。 - 结构化索引 (JSON-LD)：为搜索与 AI 检索补充 SoftwareApplication 元数据。 - 保持 0 运行时依赖，图片 100% 留在浏览器本地。</summary>
+  </entry>
+  <entry>
+    <title>🐾 FurKit v1.8.0 · 出毛防中暑散热计时器 &amp; 毛保静音手势卡</title>
+    <link href="https://lingxi-fur.github.io/furkit/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furkit/releases/tag/v1.8.0</id>
+    <updated>2027-01-02T13:37:01Z</updated>
+    <summary>本版新增（PawTalk 毛爪大字板安全升级） - 🛡️ 出毛防中暑散热计时器（FurGuard）：内置 20 分钟（高温/新手）/ 30 分钟（标准推荐）/ 45 分钟（空调展馆）/ 60 分钟（上限） 一键倒计时，剩余不足 5 分钟转琥珀预警，到点温和振动提醒并高亮提示回脱头间补水。 - 🧊 一键举「我去脱头间散热啦」全屏礼貌离场牌：计时到点或需要脱身时，一键切换全屏高对比中英日三语礼貌离场牌。 - 🫱 毛保静音手势速查卡：出毛前 10 秒和毛保核对 4 套常用静音手势（</summary>
+  </entry>
+  <entry>
+    <title>📮 PawStamp v1.0.0 · 兽聚集邮墙 &amp; 返图署名拼贴工坊</title>
+    <link href="https://lingxi-fur.github.io/pawstamp/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawstamp/releases/tag/v1.0.0</id>
+    <updated>2027-01-02T13:29:47Z</updated>
+    <summary>核心亮点（零运行时依赖 · 仅 11.9 kB gzip） - 4 套兽圈专属集邮版式：小红书 3:4 集邮手帐 (1200×1600)、散落拍立得回忆墙 (1400×1400)、35mm 胶片集邮长图 (1080×Auto)、紧凑九宫格 (1440×1440)，支持 2~16 张本地合影拖放或 Ctrl+V 粘贴。 - 护耳防裁切焦点：默认焦点偏上（22%），点击任意照片可微调纵向构图并排序，牢牢保住兽耳、龙角与配饰。 - 一键生成完整 @ 署名发帖文案：按图上 01 编号</summary>
+  </entry>
+  <entry>
+    <title>🎒 PawBag v1.0.0 · 痛包排阵模拟器 &amp; 吧唧矩阵算量器</title>
+    <link href="https://lingxi-fur.github.io/pawbag/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawbag/releases/tag/v1.0.0</id>
+    <updated>2027-01-02T12:57:03Z</updated>
+    <summary>核心亮点（零运行时依赖 · 仅 16.3 kB gzip） - 毫米级精确排阵对比：内置 A4 经典方痛 / A3 食量巨痛 / 迷你通勤痛 / B5 竖痛 / 双肩大窗 / 心形窗与自定义毫米尺寸，实时对比 整齐矩阵排 / 蜂窝错位排 / 半重叠食量痛（10%–35%） 三种排法各自可放几枚。 - 兽圈 + 谷圈常用谷子全内置：58mm / 75mm / 44mm 圆形吧唧、58mm 爱心吧唧、63×88mm 镭射闪卡、54×86mm 拍立得与自定义规格。 - 本地多图拖放</summary>
+  </entry>
+  <entry>
+    <title>🃏 FurDex v1.3.0 · 兽设 5 色矢量立绘直连与 PWA 清单</title>
+    <link href="https://lingxi-fur.github.io/furdex/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furdex/releases/tag/v1.3.0</id>
+    <updated>2027-01-02T12:42:37Z</updated>
+    <summary>本版更新 - 兽设联动 5 色矢量立绘 (studio=...)：从 LingXi 兽设联动页(https://lingxi-fur.github.io/studio/) 带着昵称、物种、嘴型与 5 色进入后，自动生成一张隐私洁净（装师/摄影/社媒全留空、独立新 ID）的 3D 镭射闪卡。 - 全导出链路一致：定制矢量立绘同步支持 3D 全息预览、300 DPI 单卡 PNG、双面 A4 9 拼打印与 3 秒扫光 WebM 录制；新建/切卡时自动清理旧立绘不串卡。 - PWA</summary>
+  </entry>
+  <entry>
+    <title>👾 PawPixel v1.3.0 · 雪豹/柴犬底稿、兽设 5 色联动与 PWA 清单</title>
+    <link href="https://lingxi-fur.github.io/pawpixel/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawpixel/releases/tag/v1.3.0</id>
+    <updated>2027-01-02T12:42:35Z</updated>
+    <summary>本版更新 - 新增 2 套双帧眨眼底稿：内置动画模板扩充至 8 套（新增「云绒雪豹」与「焦糖柴犬」）。 - 兽设联动直达 (studio=...)：支持从 LingXi 兽设联动页(https://lingxi-fur.github.io/studio/) 带着 6 物种 + 5 色（含异瞳）直出 2 帧眨眼像素头像，并自动置顶 5 色到画板色卡，一步导出透明 GIF89a 或计算 44 色 Mard/Artkal 拼豆缺口。 - PWA 与分享体验：补齐 manifest.</summary>
+  </entry>
+  <entry>
+    <title>🎵 PawBeats v1.2.0 · 无声排练和可撤销的手机节奏板</title>
+    <link href="https://lingxi-fur.github.io/pawbeats/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawbeats/releases/tag/v1.2.0</id>
+    <updated>2026-12-29T18:39:26Z</updated>
+    <summary>打开 PawBeats(https://lingxi-fur.github.io/pawbeats/?practice=1) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=pawbeatsfeedback) - 无声排练显示四拍提示和当前步数。点格和播放不启用实时音频，切后台停止，回到页面手动继续。 - 根据屏幕宽度显示 4、8 或 16 步。点橡皮擦清除，支持最近</summary>
+  </entry>
+  <entry>
+    <title>🐾 PawGotchi v1.1.0 · 带着兽崽换设备和串门</title>
+    <link href="https://lingxi-fur.github.io/pawgotchi/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawgotchi/releases/tag/v1.1.0</id>
+    <updated>2026-12-29T18:39:23Z</updated>
+    <summary>打开 PawGotchi(https://lingxi-fur.github.io/pawgotchi/) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=pawgotchifeedback) - 导出进度文件，换设备后先核对名字、经验和最高分再恢复。下一次照料或编辑前可撤销恢复。 - 收到朋友的链接时先以访客身份预览。确认套用造型只替换名字、物种和毛色，保留自己的游</summary>
+  </entry>
+  <entry>
+    <title>✨ PawGlow v1.1.0 · 多行静态集合牌和 PNG 导出</title>
+    <link href="https://lingxi-fur.github.io/pawglow/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawglow/releases/tag/v1.1.0</id>
+    <updated>2026-12-29T18:39:21Z</updated>
+    <summary>打开 PawGlow(https://lingxi-fur.github.io/pawglow/) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=pawglowfeedback) - 写下昵称、集合点和副标，横竖屏自动排版。分享链接会保留换行。 - 集合牌可以保存为 1600 × 900 PNG，之后从相册直接展示。请避免把私人号码放到公开链接里。 - 静态牌停止持</summary>
+  </entry>
+  <entry>
+    <title>🧶 FurWeave v1.1.0 · 按手机屏幕尺寸定制壁纸</title>
+    <link href="https://lingxi-fur.github.io/furweave/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furweave/releases/tag/v1.1.0</id>
+    <updated>2026-12-29T18:39:18Z</updated>
+    <summary>打开 FurWeave(https://lingxi-fur.github.io/furweave/) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=furweavefeedback) - 可以输入目标宽高、使用当前设备尺寸或交换横竖。支持导出壁纸、平铺纹样和横幅。 - 从兽设联动页带入毛色和纹样，或从自己的参考图取色。图案在本地生成。 - 动态预览移出视野、切到后</summary>
+  </entry>
+  <entry>
+    <title>🎙️ PawTuber v1.2.0 · 八种物种嘴型与六张表情贴纸</title>
+    <link href="https://lingxi-fur.github.io/pawtuber/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawtuber/releases/tag/v1.2.0</id>
+    <updated>2026-12-29T18:39:14Z</updated>
+    <summary>打开 PawTuber(https://lingxi-fur.github.io/pawtuber/) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=pawtuberfeedback) - 八个物种有各自的默认嘴型。也能选弯弯笑、吐舌、露牙、圆嘴和嘟嘴，试说话时无需麦克风。 - 分享链接和 OBS 舞台保留嘴型。可以从总站的兽设联动页直接带入设定。 - 一次打包六张</summary>
+  </entry>
+  <entry>
+    <title>🃏 FurDex v1.2.3 · 独立新卡、含图备份和混合拼版</title>
+    <link href="https://lingxi-fur.github.io/furdex/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furdex/releases/tag/v1.2.3</id>
+    <updated>2026-12-29T18:39:11Z</updated>
+    <summary>打开 FurDex(https://lingxi-fur.github.io/furdex/) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=furdexfeedback) - 从独立卡片开始，初始卡面由浏览器绘制。选择样卡才加载样片，也可以切回上一张编辑稿。 - 卡片链接和交换文件分别决定是否附带社媒账号。默认关闭，交换后重置。其他文字仍可能公开，分享前请检查。 </summary>
+  </entry>
+  <entry>
+    <title>🎨 PawBoard v1.2.1 · 约稿说明、私密参考和空白画板</title>
+    <link href="https://lingxi-fur.github.io/pawboard/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawboard/releases/tag/v1.2.1</id>
+    <updated>2026-12-29T18:39:08Z</updated>
+    <summary>打开 PawBoard(https://lingxi-fur.github.io/pawboard/) · 全部工具(https://lingxi-fur.github.io/) · 留下反馈(https://lingxi-fur.github.io/?app=pawboardfeedback) - 打开即是空白画板，点「看看示例」才下载样片。首次同时选择多张参考图会自动排开，手机支持双指缩放。 - 写清约稿用途和必须保留的细节，选择可以交付的项目。导出文字说明、PNG 和 </summary>
   </entry>
 </feed>
