@@ -8,13 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://lingxi-fur.github.io/studio/">
-<title>一份兽设，七种玩法 · 凌浠</title>
-<meta name="description" content="配好一次毛色、异瞳与表情，直通直播桌宠、电子兽崽、无缝印花、应援灯牌、像素拼豆、3D 镭射闪卡与装师毛料配对。免登录，本地处理。">
+<title>一份兽设，八种玩法 · 凌浠</title>
+<meta name="description" content="配好一次毛色、异瞳与表情，直通直播桌宠、电子兽崽、无缝印花、应援灯牌、像素拼豆、3D 镭射闪卡、装师毛料配对与痛包排阵。免登录，本地处理。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LingXi Furry">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="一份兽设，七种玩法 · 凌浠">
-<meta property="og:description" content="选一次毛色与嘴型，直通桌宠、兽崽、无缝印花、灯牌、像素拼豆、3D 闪卡与毛料配对。">
+<meta property="og:title" content="一份兽设，八种玩法 · 凌浠">
+<meta property="og:description" content="选一次毛色与嘴型，直通桌宠、兽崽、无缝印花、灯牌、像素拼豆、3D 闪卡、毛料配对与痛包排阵。">
 <meta property="og:url" content="https://lingxi-fur.github.io/studio/">
 <meta property="og:image" content="https://lingxi-fur.github.io/og/studio.png">
 <meta property="og:image:width" content="1200">
@@ -54,7 +54,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 .preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.preset button{font-size:13px;padding:7px 10px;flex:1 1 auto;border-radius:11px}
 #dest{display:grid;gap:12px}.tile{display:flex;gap:15px;align-items:center;padding:20px;min-width:0}
 .tile .glyph{flex:none;width:51px;height:51px;border-radius:15px;display:grid;place-items:center;background:#dcf6ed;color:#105855}
-.tile:nth-child(2) .glyph{background:#e4edff;color:#365ca6}.tile:nth-child(3) .glyph{background:#fce5ef;color:#903c63}.tile:nth-child(4) .glyph{background:#fff0cc;color:#85601c}.tile:nth-child(5) .glyph{background:#dff7ec;color:#11644d}.tile:nth-child(6) .glyph{background:#eee6ff;color:#5a379c}.tile:nth-child(7) .glyph{background:#ffebd9;color:#9a4618}
+.tile:nth-child(2) .glyph{background:#e4edff;color:#365ca6}.tile:nth-child(3) .glyph{background:#fce5ef;color:#903c63}.tile:nth-child(4) .glyph{background:#fff0cc;color:#85601c}.tile:nth-child(5) .glyph{background:#dff7ec;color:#11644d}.tile:nth-child(6) .glyph{background:#eee6ff;color:#5a379c}.tile:nth-child(7) .glyph{background:#ffebd9;color:#9a4618}.tile:nth-child(8) .glyph{background:#e3f5f8;color:#0e5e75}
 .glyph svg{width:31px;height:31px}
 .tile .body{flex:1;min-width:0}.tile h2{font-size:18px;letter-spacing:-.015em}.tile h2 span{display:inline-block;color:var(--muted);font-size:12px;margin-left:7px;font-weight:560}
 .tile p{color:var(--muted);font-size:14px;margin-top:5px}
@@ -92,8 +92,8 @@ header .row>*{font-size:13px;padding:7px 11px;min-height:38px}
 </style></head>
 <body><main>
 <header class="row"><div class="word"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#0e514f"/><path d="M6 18Q10 14 16 18T27 18T35 18M6 26Q10 22 16 26T27 26T35 26" fill="none" stroke="#a0ede1" stroke-linecap="round" stroke-width="2.8"/><circle cx="26" cy="10" r="4" fill="#ffacc4"/></svg>凌浠 · LingXi</div><div class="row"><a href="../" id="back">返回工具站</a><button id="lang">EN</button></div></header>
-<h1>一份兽设，七种玩法</h1>
-<p class="lead">改个昵称，选好毛色。带它去当桌宠、串门、做印花、举灯牌，还能直出像素拼豆、3D 闪卡和毛料色卡。</p>
+<h1>一份兽设，八种玩法</h1>
+<p class="lead">改个昵称，选好毛色。带它去当桌宠、串门、做印花、举灯牌，还能直出像素拼豆、3D 闪卡、毛料色卡和同色痛包排阵。</p>
 <div class="grid">
 <section class="panel" aria-label="兽设信息">
 <div class="poster"><div class="badge">配色预览</div>
@@ -157,7 +157,8 @@ const cards=[
  ['pawglow','兽聚灯牌','PawGlow','把昵称打上灯牌，用内置的近似色系。默认不开麦。','<rect x="3" y="7" width="30" height="20" rx="4"/><path d="m11 31 2-4m12 4-2-4M9 16h1m4 0h1m4 0h1m4 0h1M12 21h12"/>'],
  ['pawpixel','像素拼豆','PawPixel','自动套成同物种 2 帧眨眼像素头像，可导透明 GIF 或算拼豆缺口。','<rect x="6" y="6" width="8" height="8" rx="1.5"/><rect x="14" y="6" width="8" height="8" rx="1.5"/><rect x="22" y="6" width="8" height="8" rx="1.5"/><rect x="6" y="14" width="8" height="8" rx="1.5"/><rect x="14" y="14" width="8" height="8" rx="1.5"/><rect x="22" y="14" width="8" height="8" rx="1.5"/><rect x="14" y="22" width="8" height="8" rx="1.5"/>'],
  ['furdex','3D 闪卡','FurDex','带上嘴型与 5 色矢量立绘生成双面 3D 闪卡，可直接拼双面 A4。','<rect x="7" y="4" width="22" height="28" rx="4"/><rect x="11" y="9" width="14" height="11" rx="2"/><path d="M11 25h8m-8 3h14"/>'],
- ['furpalette','毛料配对','FurKit','把五个色号带进毛料库，按 CIE Lab ΔE 匹配最接近的人造毛料编号。','<path d="M7 6h8v24H7zM15 9l7-2 6 22-7 2z"/><circle cx="11" cy="25" r="1.4"/>']
+ ['furpalette','毛料配对','FurKit','把五个色号带进毛料库，按 CIE Lab ΔE 匹配最接近的人造毛料编号。','<path d="M7 6h8v24H7zM15 9l7-2 6 22-7 2z"/><circle cx="11" cy="25" r="1.4"/>'],
+ ['pawbag','痛包排阵','PawBag','用主毛、副毛和配饰配色预览痛包，毫米级算清 58mm/75mm 吧唧排阵。','<rect x="5" y="10" width="26" height="21" rx="4"/><path d="M13 10V8a5 5 0 0 1 10 0v2"/><circle cx="13" cy="20" r="2.5"/><circle cx="23" cy="20" r="2.5"/>']
 ]
 for(const [id,title,app,desc,path] of cards){
  const box=document.createElement('article');box.className='panel tile'
@@ -226,6 +227,7 @@ function refresh(){
  $('pawpixel').href=root+'pawpixel/#studio='+token({n,sp,c:colors})
  $('furdex').href=root+'furdex/#studio='+token({n,sp,ex:expression,c:colors})
  $('furpalette').href=root+'furkit/#furpalette?studio='+token({n,c:colors})
+ $('pawbag').href=root+'pawbag/#studio='+token({n,c:colors})
 }
 function apply(o){
  checked(o)
@@ -318,11 +320,11 @@ $('restore').onchange=async e=>{
 $('share').onclick=()=>{if(active)copyText(root+'studio/'+(en?'?lang=en':'')+'#v1='+token(active),tr('整套链接已复制，任何拿到链接的人都能读取。','Copied. Anyone with the link can see your profile.'))}
 $('lang').onclick=()=>{location.href=root+'studio/'+(en?'':'?lang=en')+(active?'#v1='+token(active):'')}
 if(en){
- document.documentElement.lang='en';document.title='One fursona, seven ways · LingXi'
+ document.documentElement.lang='en';document.title='One fursona, eight ways · LingXi'
  $('back').textContent='All tools';$('lang').textContent='中文';$('feedback').textContent='Feedback'
  const write=(sel,text)=>document.querySelector(sel).textContent=text
- write('h1','One fursona, seven ways')
- write('.lead','Pick a name and colors. Try a desk pet, pet visit, pattern, sign, pixel beads, 3D card or faux-fur swatch matcher.')
+ write('h1','One fursona, eight ways')
+ write('.lead','Pick a name and colors. Try a desk pet, pet visit, pattern, sign, pixel beads, 3D card, faux-fur swatches or itabag layout.')
  write('.badge','Palette preview');write('#manual summary','Enter HEX colors')
  document.querySelectorAll('.form label').forEach((label,i)=>label.firstChild.data=['Public name','Species'][i])
  document.querySelectorAll('.palette label').forEach((label,i)=>label.lastChild.data=labels[i])
@@ -331,7 +333,7 @@ if(en){
  const strings={'expression-label':'Expression','copy-palette':'Copy colors',share:'Copy profile link',png:'Download PNG',save:'Export profile',open:'Import profile',privacy:'Links and files contain only public name, species, expression and five colors. Anyone with the link can read it. Keep contact details out. No photos or personal saves are transferred.'}
  for(const [id,value] of Object.entries(strings))$(id).textContent=value
  write('.note','PawTuber and FurDex keep your mouth choice. Pixel, pattern and fur tools read your exact colors.')
- const english=[['Desk pet','A scarf, a camera and an interactive stage.'],['Pet visit','Visit as a guest without replacing your pet.'],['Print design','Turn your palette into a matching seamless pattern.'],['LED sign','An approximate palette and your name. Mic off by default.'],['Pixel & beads','2-frame blinking pixel fursona ready for GIF89a or bead stock math.'],['3D holo card','Double-sided 3D trading card with your vector portrait for A4 print.'],['Fur swatches','Match your five colors to 42 real faux-fur fabric codes via CIE Lab.']]
+ const english=[['Desk pet','A scarf, a camera and an interactive stage.'],['Pet visit','Visit as a guest without replacing your pet.'],['Print design','Turn your palette into a matching seamless pattern.'],['LED sign','An approximate palette and your name. Mic off by default.'],['Pixel & beads','2-frame blinking pixel fursona ready for GIF89a or bead stock math.'],['3D holo card','Double-sided 3D trading card with your vector portrait for A4 print.'],['Fur swatches','Match your five colors to 42 real faux-fur fabric codes via CIE Lab.'],['Itabag pins','Tint an itabag in your palette and calculate exact 58mm/75mm pin counts.']]
  cards.forEach(([id],i)=>{
   const tile=$(id).closest('article')
   tile.querySelector('h2').firstChild.data=english[i][0];tile.querySelector('p').textContent=english[i][1]
