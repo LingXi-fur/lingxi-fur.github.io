@@ -24,9 +24,9 @@ jobs:
 
           OWNER = "LingXi-fur"
           REPOS = [
-              "furkit", "pawbag", "pawmenu", "pawstamp", "furmeasure", "pawsnap",
-              "pawboard", "pawpixel", "furdex", "furweave", "pawtuber",
-              "pawglow", "pawgotchi", "fursoul", "pawbeats",
+              "furkit", "pawbag", "pawmenu", "furdoll", "pawbingo", "pawstamp",
+              "furmeasure", "pawsnap", "pawboard", "pawpixel", "furdex",
+              "furweave", "pawtuber", "pawglow", "pawgotchi", "fursoul", "pawbeats",
           ]
           headers = {"Accept": "application/vnd.github+json", "User-Agent": "lingxi-hub-sync"}
           if os.environ.get("GH_TOKEN"):

@@ -5,11 +5,35 @@
   <link href="https://lingxi-fur.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://lingxi-fur.github.io/" rel="alternate" type="text/html"/>
   <id>https://lingxi-fur.github.io/</id>
-  <updated>2027-01-02T15:25:00Z</updated>
+  <updated>2027-01-02T16:28:00Z</updated>
   <author>
     <name>LingXi-fur</name>
     <uri>https://github.com/LingXi-fur</uri>
   </author>
+
+  <entry>
+    <title>PawBingo v1.0.0 · 兽聚打卡宾果 &amp; 认亲集章卡工坊上线</title>
+    <link href="https://lingxi-fur.github.io/pawbingo/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawbingo/releases/tag/v1.0.0</id>
+    <updated>2027-01-02T16:21:00Z</updated>
+    <summary>零依赖上线 (14.4kB gzip)：内置兽聚/毛摄/养毛/痛包 4 套高共鸣模板，点格盖肉垫章自动判定 BINGO 连线，支持导出 3:4 成绩卡/空白题卡 PNG 及发群自制题卡链接。</summary>
+  </entry>
+
+  <entry>
+    <title>FurDoll v1.0.0 · 零 AI 纯手工矢量兽设捏脸头像工坊上线</title>
+    <link href="https://lingxi-fur.github.io/furdoll/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furdoll/releases/tag/v1.0.0</id>
+    <updated>2027-01-02T16:17:00Z</updated>
+    <summary>零依赖上线 (12.6kB gzip)：纯手工矢量图层自由搭配 8 物种耳角、异瞳、花纹与配饰，支持随机盲盒、1024px 透明贴纸 PNG 与矢量 SVG 导出，双向联动 13 款兽设工具。</summary>
+  </entry>
+
+  <entry>
+    <title>PawPixel v1.4.0 · 拼豆图纸新增 1:1 成品缩略图与可选扫码入口</title>
+    <link href="https://lingxi-fur.github.io/pawpixel/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawpixel/releases/tag/v1.4.0</id>
+    <updated>2027-01-02T15:58:00Z</updated>
+    <summary>导出 Mard/Artkal 拼豆色号图纸 PNG 时新增右上角 1:1 成品缩略预览、底部网址与可选扫码入口开关。</summary>
+  </entry>
 
   <entry>
     <title>PawMenu v1.0.0 · 画师/装师约稿价目表 &amp; 离线互动报价单工坊上线</title>
