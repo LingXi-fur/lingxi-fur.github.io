@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>LingXi Furry · 开源兽圈工具更新日志</title>
+  <subtitle>免费开源、免登录、100% 浏览器本地运行的 Furry 与谷圈创意工具生态</subtitle>
+  <link href="https://lingxi-fur.github.io/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://lingxi-fur.github.io/" rel="alternate" type="text/html"/>
+  <id>https://lingxi-fur.github.io/</id>
+  <updated>2027-01-02T14:20:00Z</updated>
+  <author>
+    <name>LingXi-fur</name>
+    <uri>https://github.com/LingXi-fur</uri>
+  </author>
+
+  <entry>
+    <title>FurMeasure v1.0.0 · 约毛量体引导 &amp; 装师标准化尺寸卡上线</title>
+    <link href="https://lingxi-fur.github.io/furmeasure/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furmeasure/releases/tag/v1.0.0</id>
+    <updated>2027-01-02T14:15:00Z</updated>
+    <summary>零依赖上线：4 档约毛量体部位图解、cm/inch 双单位实时换算、EU/US/UK 鞋码换算、8 步 DTD 胶带假人防翻车安全清单与 1200×1600 高清装师规格卡 PNG 导出，并接入 Fursona Studio（十合一联动）。</summary>
+  </entry>
+
+  <entry>
+    <title>FurKit v1.9.0 · FurRef 单文件互动网页设卡 (.html) &amp; 扫码入口</title>
+    <link href="https://lingxi-fur.github.io/furkit/#furref" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/furkit/releases/tag/v1.9.0</id>
+    <updated>2027-01-02T14:04:00Z</updated>
+    <summary>FurRef 兽设说明书支持一键导出完全离线的单文件互动 HTML 设卡（画师点色块一键复制 HEX、点击图钉高亮不对称细节、切换亮暗房），高清 PNG 补齐直达网址与可选扫码入口。</summary>
+  </entry>
+
+  <entry>
+    <title>PawBag v1.1.0 · 痛包排阵模拟器新增晒包图可选扫码入口</title>
+    <link href="https://lingxi-fur.github.io/pawbag/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawbag/releases/tag/v1.1.0</id>
+    <updated>2027-01-02T13:58:00Z</updated>
+    <summary>3:4 小红书晒包预览卡内置零依赖 ISO/IEC 18004 原生二维码开关（默认开启、一键可关），分享痛包方案时方便直接扫码算同款。</summary>
+  </entry>
+
+  <entry>
+    <title>PawStamp v1.1.0 · 兽聚集邮墙新增底部扫码入口与配文出处开关</title>
+    <link href="https://lingxi-fur.github.io/pawstamp/" rel="alternate" type="text/html"/>
+    <id>https://github.com/LingXi-fur/pawstamp/releases/tag/v1.1.0</id>
+    <updated>2027-01-02T13:59:00Z</updated>
+    <summary>导出集邮手帐/拍立得墙底边可选嵌入紧凑二维码，复制 @ 署名文案支持按需勾选极简工具出处。</summary>
+  </entry>
+</feed>

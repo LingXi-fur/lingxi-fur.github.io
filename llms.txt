@@ -1,0 +1,39 @@
+# LingXi Furry · 开源兽圈与二次元创意本地工具生态
+
+> 14 款永久免费、MIT 开源、免登录、无广告、100% 浏览器本地处理（零上传服务器）的纯前端网页工具，覆盖痛包排阵、兽聚摄影返图、集邮署名拼贴、约毛量体、兽设说明书与毛料配对、闪卡/拼豆/印花/直播挂件等高频刚需场景。
+
+- 总站导航 / Hub: https://lingxi-fur.github.io/
+- 一份兽设，十种玩法 / Fursona Studio (10-app palette hub): https://lingxi-fur.github.io/studio/
+- 免素材上手练习 / Interactive Try Sandbox: https://lingxi-fur.github.io/try/
+- 统一反馈与许愿池 / Feedback Center: https://lingxi-fur.github.io/#feedback
+- GitHub 主页 / Open Source Repos: https://github.com/LingXi-fur
+- Atom 更新订阅 / Feed: https://lingxi-fur.github.io/feed.xml
+
+## 破圈高频实用工具 / Core Utility Apps
+
+- [PawBag · 痛包排阵模拟器 & 吧唧矩阵算量器](https://lingxi-fur.github.io/pawbag/): 毫米级精确对比 A4/A3/迷你/B5/双肩/心形痛包可放多少枚 58mm/75mm/44mm 吧唧、心形吧唧、63×88mm 闪卡或拍立得；一键切换整齐矩阵、蜂窝错位、10%–35% 重叠食量排阵，拖图试摆并输出扎板裁切尺寸（-6mm）与 1200×1600 晒包预览卡 PNG。适用于谷圈、二次元痛包与 Furry 兽聚无料。
+- [FurKit · 毛毛工具箱 (12 合 1 PWA)](https://lingxi-fur.github.io/furkit/): 专为毛摄、Cos/漫展摄影师与兽装玩家打造的 12 合 1 离线工具箱。包含：
+  - **FurSelect 毛选片**: 现场亮短码、生成带编号小样、解析 QQ/微信选片回复、自动匹配同名 RAW (NEF/CR3/ARW/RAF) 与分组复制脚本，合照只修一次按人返图。
+  - **FurRef 兽设说明书**: 点图吸色、标记易画反的左右不对称图钉、导出 2400×1600 高清 PNG 以及**单文件离线互动 HTML 设卡**（画师点击色块一键复制 HEX）。
+  - **FurPalette 装师毛料配对**: CIE Lab ΔE 匹配 42 色人造毛料、**展馆灯光色偏模拟**（白炽/冷白/夜场霓虹）与 **60 英寸多色毛料码数/米数用料估算**。
+  - **PawTalk 毛爪大字板**: 超大触控快捷牌 + **FurGuard 穿毛防中暑计时器 & 代理静默手势卡**。
+  - **FurPrint / FurCon / FurComm / FurCard / FurFrame / FurAvatar / FurPack / FurCare**: A4 徽章/闪卡无料拼版、兽聚日程拼房 AA、约稿排单、电子名片、画框防盗去 GPS、护耳头像、出毛行李清单、兽装养护日志。
+- [PawStamp · 兽聚集邮墙 & 返图署名拼贴](https://lingxi-fur.github.io/pawstamp/): 将 2–16 张兽聚/漫展合影排成小红书 3:4 集邮手帐、散落拍立得墙、35mm 胶片长图或九宫格，护耳防裁切焦点滑块，自动生成带编号且去重装师/摄影的完整 `@` 署名发帖文案。
+- [FurMeasure · 约毛量体引导 & 装师标准化尺寸卡](https://lingxi-fur.github.io/furmeasure/): 按简半装/全半装/直立全装/兽脚全装筛选必测部位，交互式 SVG 人体测量线图解，实时 `cm / inch` 双单位换算与 EU/US/UK 鞋码换算，自动校核单位误填/眼镜框宽度/脚长偏差，内置 8 步 DTD 胶带假人防翻车安全清单，导出 1200×1600 高清装师规格卡 PNG。
+
+## 创意、周边与现场互动工具 / Creative & Convention Apps
+
+- [PawBoard · 网页版 PureRef 无限灵感画板](https://lingxi-fur.github.io/pawboard/): 整理约稿参考图与文字说明，勾除私密参考后导出高清合图与画师 GPL 色板。
+- [PawPixel · 像素动图 & 拼豆缺口算量工坊](https://lingxi-fur.github.io/pawpixel/): 8 物种眨眼像素模板、镜像绘制与透明 GIF89a 导出，按 44 色 Mard/Artkal 拼豆库存与损耗算出缺豆补货清单。
+- [FurDex · 3D 兽设镭射闪卡 & 双面 A4 混排](https://lingxi-fur.github.io/furdex/): 3D 全息反光双面交换卡，自选是否公开联系方式，不同角色混排 300DPI 双面 A4 打印稿。
+- [PawSnap · 复古 CCD 拍立得 & 人生四格](https://lingxi-fur.github.io/pawsnap/): 1–4 张照片逐格护耳构图，6 款胶片调色，单张/长条/四宫格无水印 PNG。
+- [FurWeave · 兽设无缝印花 & 2K 壁纸](https://lingxi-fur.github.io/furweave/): 自动提色生成 3×3 无缝平铺纹样与本机分辨率高清手机壁纸。
+- [PawTuber · 8 物种互动直播桌宠 (OBS)](https://lingxi-fur.github.io/pawtuber/): 声控口型、透明底 OBS 浏览器源与 6 表情 PNG 贴纸包导出。
+- [PawGlow · 兽聚 LED 荧光灯牌 & 集合大字牌](https://lingxi-fur.github.io/pawglow/): 滚动弹幕、静止多行集合找人牌、防息屏与 PNG 导出。
+- [PawGotchi · 复古掌上电子兽崽养成机](https://lingxi-fur.github.io/pawgotchi/): 6 物种异瞳养成、换机存档备份与链接串门。
+- [FurSoul · 拍照动作抽签 & 16 型兽魂测试](https://lingxi-fur.github.io/fursoul/): 单人/双人/多人不重复抽拍照姿势（可筛坐姿/无接触）与破冰转盘。
+- [PawBeats · 16 步毛毛节奏乐队](https://lingxi-fur.github.io/pawbeats/): 五声音阶节拍编曲、四拍视觉无声排练与 WAV 导出。
+
+## 隐私与技术原则 / Privacy & Architecture
+- **100% 浏览器本地处理**：所有照片、兽设图、身材量体数据与工程文件均在用户本地设备运算，绝不上传至任何服务器，零追踪、零广告、无需注册登录。
+- **极简轻量**：多数独立应用采用零运行时依赖 TypeScript + Canvas/SVG（单包 11–19 KB gzip），手机与桌面打开即用，支持 PWA 添加到主屏幕。

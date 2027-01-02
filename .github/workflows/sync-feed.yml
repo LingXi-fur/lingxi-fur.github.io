@@ -1,0 +1,122 @@
+name: Auto-Sync Atom Feed & Sitemap from Releases
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest public releases and update feed.xml + sitemap.xml
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYEOF'
+          import datetime, html, json, os, re, urllib.request
+
+          OWNER = "LingXi-fur"
+          REPOS = [
+              "furkit", "pawbag", "pawstamp", "furmeasure", "pawsnap",
+              "pawboard", "pawpixel", "furdex", "furweave", "pawtuber",
+              "pawglow", "pawgotchi", "fursoul", "pawbeats",
+          ]
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "lingxi-hub-sync"}
+          if os.environ.get("GH_TOKEN"):
+              headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
+
+          entries = []
+          latest_dates = {}
+          for repo in REPOS:
+              url = f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=2"
+              try:
+                  req = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      rels = json.loads(resp.read().decode("utf-8"))
+              except Exception:
+                  continue
+              for r in rels:
+                  if r.get("draft") or r.get("prerelease"):
+                      continue
+                  pub = r.get("published_at") or r.get("created_at") or ""
+                  if not pub:
+                      continue
+                  if repo not in latest_dates or pub > latest_dates[repo]:
+                      latest_dates[repo] = pub[:10]
+                  title = r.get("name") or f"{repo} {r.get('tag_name', '')}"
+                  raw_body = (r.get("body") or "").strip()
+                  clean = re.sub(r"[#*`>\[\]]+", "", raw_body)
+                  clean = re.sub(r"\s+", " ", clean).strip()[:240]
+                  entries.append({
+                      "title": title,
+                      "link": f"https://lingxi-fur.github.io/{repo}/",
+                      "id": r.get("html_url") or f"https://github.com/{OWNER}/{repo}/releases/tag/{r.get('tag_name', '')}",
+                      "updated": pub,
+                      "summary": clean or f"Release {r.get('tag_name', '')} of {repo}.",
+                  })
+
+          if not entries:
+              print("No releases fetched; keeping existing feed.xml")
+              raise SystemExit(0)
+
+          entries.sort(key=lambda e: e["updated"], reverse=True)
+          entries = entries[:20]
+          feed_updated = entries[0]["updated"]
+
+          parts = [
+              '<?xml version="1.0" encoding="utf-8"?>',
+              '<feed xmlns="http://www.w3.org/2005/Atom">',
+              '  <title>LingXi Furry · 开源兽圈工具更新日志</title>',
+              '  <subtitle>免费开源、免登录、100% 浏览器本地运行的 Furry 与谷圈创意工具生态</subtitle>',
+              '  <link href="https://lingxi-fur.github.io/feed.xml" rel="self" type="application/atom+xml"/>',
+              '  <link href="https://lingxi-fur.github.io/" rel="alternate" type="text/html"/>',
+              '  <id>https://lingxi-fur.github.io/</id>',
+              f'  <updated>{html.escape(feed_updated)}</updated>',
+              '  <author><name>LingXi-fur</name><uri>https://github.com/LingXi-fur</uri></author>',
+          ]
+          for e in entries:
+              parts.extend([
+                  '  <entry>',
+                  f'    <title>{html.escape(e["title"])}</title>',
+                  f'    <link href="{html.escape(e["link"])}" rel="alternate" type="text/html"/>',
+                  f'    <id>{html.escape(e["id"])}</id>',
+                  f'    <updated>{html.escape(e["updated"])}</updated>',
+                  f'    <summary>{html.escape(e["summary"])}</summary>',
+                  '  </entry>',
+              ])
+          parts.append('</feed>\n')
+          with open("feed.xml", "w", encoding="utf-8") as f:
+              f.write("\n".join(parts))
+
+          if os.path.exists("sitemap.xml") and latest_dates:
+              with open("sitemap.xml", "r", encoding="utf-8") as f:
+                  sm = f.read()
+              for repo, d in latest_dates.items():
+                  sm = re.sub(
+                      rf"(<loc>https://lingxi-fur\.github\.io/{re.escape(repo)}/</loc>\s*<lastmod>)[^<]+(</lastmod>)",
+                      rf"\g<1>{d}\g<2>",
+                      sm,
+                  )
+              with open("sitemap.xml", "w", encoding="utf-8") as f:
+                  f.write(sm)
+          print(f"Synced {len(entries)} release entries into feed.xml")
+          PYEOF
+
+      - name: Commit and push if updated
+        run: |
+          if [ -n "$(git status --porcelain feed.xml sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feed.xml sitemap.xml
+            git commit -m "chore: auto-sync Atom feed & sitemap from latest releases"
+            git push
+          else
+            echo "Feed and sitemap already up to date."
+          fi
